@@ -378,7 +378,8 @@ window.PE_DATA = {
           "summary_nl": "Honden aangelijnd in bijna de hele stad, behalve in aangegeven losloopgebieden. Ruim overal hondenpoep op, ook in losloopgebieden en op het strand. Geen honden op speelplaatsen en ligweiden.",
           "title_nl": "Aanlijnen en hondenpoep"
         }
-      ]
+      ],
+      "officialMap": "https://experience.arcgis.com/experience/f46891b3d56a48968854395e1f16a85a"
     },
     {
       "id": "utrecht",
@@ -519,7 +520,8 @@ window.PE_DATA = {
           "emergency_nl": "Buiten openingstijden (klanten): Kring Dierenartsen 0900 445 5555. Geen klant: bel eerst je eigen dierenarts."
         }
       ],
-      "rules": []
+      "rules": [],
+      "officialMap": "https://data.eindhoven.nl/explore/dataset/hondenlosloopterreinen/map/"
     },
     {
       "id": "demo-city",
