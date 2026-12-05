@@ -93,7 +93,7 @@ const I18N = {
   en: {
     title: "Pet Explorer", sub: "Parks, vets and local rules for dog and cat owners in the Netherlands.",
     parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Pet tips",
-    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. Confirm the zones on the posted signs.",
+    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map",
     dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
     offH: "Offline use", offNot: "Not downloaded. This works only with a connection.",
@@ -108,7 +108,7 @@ const I18N = {
   nl: {
     title: "Pet Explorer", sub: "Parken, dierenartsen en lokale regels voor hond- en kattenbezitters in Nederland.",
     parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Tips voor je huisdier",
-    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Controleer de zones op de bebording.",
+    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart",
     dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
     offH: "Offline gebruik", offNot: "Niet gedownload. Dit werkt alleen met verbinding.",
@@ -169,7 +169,7 @@ function renderCity(){
       <div class="row">${esc(tx(p,"address"))}</div>
       <div class="row">${esc(tx(p,"summary"))}</div>
       <div class="row"><span class="lbl">${t("dogs")}</span> ${esc(tx(p,"dogs"))}</div>
-      ${p.map ? `<img src="${esc((window.PE_MAPS && window.PE_MAPS[p.map]) || p.map)}" alt="${esc(p.name)} map" style="width:100%;border-radius:10px;margin-top:8px" loading="lazy"><div class="row lbl">${t("mapNote")}</div>` : ""}
+      ${p.map ? `<img src="${esc((window.PE_MAPS && window.PE_MAPS[p.map]) || p.map)}" alt="${esc(p.name)} map" style="width:100%;border-radius:10px;margin-top:8px" loading="lazy"><div class="row lbl">${t("mapNote")} <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.name + ", " + c.name)}" target="_blank" rel="noopener">${t("gmaps")}</a>${c.officialMap && /^https:\/\//.test(c.officialMap) ? ` · <a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}</a>` : ""}</div>` : ""}
       ${src(p.source)}${reviewed(p.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noParks")}</div>`;
   const vets = c.vets.map(v => `

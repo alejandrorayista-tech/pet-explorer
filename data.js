@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-06-1",
+  "version": "2026-12-06-2",
   "updated": "2026-12-06",
   "cities": [
     {
@@ -16,12 +16,12 @@ window.PE_DATA = {
           "map": "mapas/oude-warande-orientativo.webp",
           "address": "Access from Bredaseweg and Zwartvenseweg, Tilburg",
           "summary": "Large park with woodland and open fields.",
-          "dogs": "Reported: an off-lead area near Zwartvenseweg 55d, and dog waste must be picked up.",
-          "verified": false,
-          "source": "",
-          "reviewed": "",
+          "dogs": "The city's official map shows several off-leash zones in the north part of the park (woods and a meadow, towards Zwartvenseweg). Elsewhere dogs on a leash. Pick up dog waste.",
+          "verified": true,
+          "source": "https://tilburg.maps.arcgis.com/apps/instant/basic/index.html?appid=786eb69156474bb19dc6443136a75a21",
+          "reviewed": "2026-12-06",
           "summary_nl": "Groot park met bos en open velden.",
-          "dogs_nl": "Gemeld: een losloopgebied bij Zwartvenseweg 55d; hondenpoep moet worden opgeruimd.",
+          "dogs_nl": "Op de officiële kaart van de gemeente staan meerdere losloopzones in het noordelijke deel van het park (bos en een grasveld, richting de Zwartvenseweg). Elders honden aangelijnd. Ruim hondenpoep op.",
           "address_nl": "Ingang via de Bredaseweg en de Zwartvenseweg, Tilburg"
         },
         {
@@ -30,12 +30,12 @@ window.PE_DATA = {
           "map": "mapas/spoorpark-orientativo.webp",
           "address": "Spoorpark, 5038 LS Tilburg",
           "summary": "City park.",
-          "dogs": "Reported: pets are not allowed (assistance dogs excepted). An off-lead area is reported at the corner of Ringbaan West.",
-          "verified": false,
-          "source": "https://www.omroepbrabant.nl/nieuws/2820878/hondenverbod-in-het-tilburgse-spoorpark-wij-willen-een-schoon-park",
-          "reviewed": "",
+          "dogs": "Inside the built-up area, so dogs on a leash and waste picked up. The city's official map shows no off-leash zone in the park; the nearest is just north, near Pieter Postplein. Local news has reported a dog ban in the park: check the signs at the entrance.",
+          "verified": true,
+          "source": "https://tilburg.maps.arcgis.com/apps/instant/basic/index.html?appid=786eb69156474bb19dc6443136a75a21",
+          "reviewed": "2026-12-06",
           "summary_nl": "Stadspark.",
-          "dogs_nl": "Gemeld: huisdieren zijn niet toegestaan (hulphonden uitgezonderd). Er wordt een losloopgebied gemeld op de hoek van de Ringbaan-West."
+          "dogs_nl": "Binnen de bebouwde kom, dus honden aangelijnd en poep opruimen. Op de officiële kaart van de gemeente staat geen losloopzone in het park; de dichtstbijzijnde ligt net ten noorden, bij het Pieter Postplein. Lokaal nieuws meldde een hondenverbod in het park: let op de borden bij de ingang."
         },
         {
           "id": "het-wandelbos",
@@ -43,40 +43,42 @@ window.PE_DATA = {
           "map": "mapas/wandelbos-orientativo.webp",
           "address": "Stadsbos 013, Tilburg",
           "summary": "Forest park inside the Tilburg built-up area.",
-          "dogs": "Reported: dogs must stay on a leash at all times, and waste must be picked up. Dogs are not allowed in the fenced playground.",
-          "verified": false,
-          "source": "https://stadsbos013tilburg.nl/",
-          "reviewed": "",
+          "dogs": "Dogs on a leash: the city's official map shows no off-leash zone in Het Wandelbos. Pick up dog waste. Reported: no dogs in the fenced playground.",
+          "verified": true,
+          "source": "https://tilburg.maps.arcgis.com/apps/instant/basic/index.html?appid=786eb69156474bb19dc6443136a75a21",
+          "reviewed": "2026-12-06",
           "summary_nl": "Bospark binnen de bebouwde kom van Tilburg.",
-          "dogs_nl": "Gemeld: honden moeten altijd aangelijnd zijn en poep moet worden opgeruimd. Geen honden in de omheinde speeltuin."
+          "dogs_nl": "Honden aangelijnd: op de officiële kaart van de gemeente staat geen losloopzone in Het Wandelbos. Ruim hondenpoep op. Gemeld: geen honden in de omheinde speeltuin."
         }
       ],
       "vets": [
         {
           "id": "anicura-tilburg",
           "name": "AniCura Dierenziekenhuis Tilburg",
-          "address": "Koningsoordlaan 2, Berkel-Enschot",
+          "address": "Koningsoordlaan 2, 5056 DA Berkel-Enschot",
           "phone": "+31 13 540 0215",
           "web": "",
-          "hours": "Mon–Fri 08:30–19:00 · Sat 09:30–12:30 · Sun closed",
-          "emergency": "Out-of-hours line: 013 540 0215 (same number as the clinic; from a 2019 clinic brochure, confirm before relying on it).",
-          "verified": false,
-          "source": "https://www.openingstijden.nl/AniCura-Dierenziekenhuis-Tilburg/Berkel-Enschot/Koningsoordlaan-2/",
-          "reviewed": "2026-12-03",
-          "hours_nl": "ma–vr 08:30–19:00 · za 09:30–12:30 · zo gesloten",
-          "emergency_nl": "Buiten openingstijden: 013 540 0215 (hetzelfde nummer als de kliniek; uit een folder van 2019, controleer dit voordat je erop vertrouwt)."
+          "hours": "Mon–Thu 08:30–19:00 · Fri 08:30–18:00 · Sat 09:30–12:30 · Sun closed (phone Mon–Fri until 18:00)",
+          "emergency": "Emergencies 24/7: 013 540 0215.",
+          "verified": true,
+          "source": "https://www.anicura.nl/klinieken/noord-brabant/tilburg/contact/",
+          "reviewed": "2026-12-06",
+          "hours_nl": "ma–do 08:30–19:00 · vr 08:30–18:00 · za 09:30–12:30 · zo gesloten (telefonisch ma–vr tot 18:00)",
+          "emergency_nl": "Spoed 24/7: 013 540 0215."
         }
       ],
       "rules": [
         {
-          "title": "Dogs in public parks",
-          "summary": "Dogs in public parks follow the posted signs.",
-          "source": "",
-          "reviewed": "",
-          "summary_nl": "Voor honden in openbare parken gelden de regels op de borden.",
-          "title_nl": "Honden in openbare parken"
+          "id": "tilburg-leash",
+          "title": "Leash and dog waste",
+          "title_nl": "Aanlijnen en hondenpoep",
+          "summary": "Inside the built-up area dogs must in principle be on a leash, except in off-leash zones chosen by the city (see the official map). Dog waste must be picked up everywhere in Tilburg.",
+          "summary_nl": "Binnen de bebouwde kom moeten honden in principe aangelijnd zijn, behalve in losloopzones die de gemeente heeft aangewezen (zie de officiële kaart). In heel Tilburg moet hondenpoep worden opgeruimd.",
+          "source": "https://www.tilburg.nl/inwoners/belastingen/hondenbelasting/",
+          "reviewed": "2026-12-06"
         }
-      ]
+      ],
+      "officialMap": "https://tilburg.maps.arcgis.com/apps/instant/basic/index.html?appid=786eb69156474bb19dc6443136a75a21"
     },
     {
       "id": "breda",
@@ -216,7 +218,8 @@ window.PE_DATA = {
           "emergency_nl": "Spoedkliniek voor 's avonds, 's nachts en in het weekend (ook voor andere dierenartsen in Amsterdam). Bel eerst 020 740 0600."
         }
       ],
-      "rules": []
+      "rules": [],
+      "officialMap": "https://maps.amsterdam.nl/honden/"
     },
     {
       "id": "rotterdam",
@@ -282,7 +285,8 @@ window.PE_DATA = {
           "emergency_nl": "Buiten openingstijden: 010 420 6666 (AniCura Ommoord-Hillegersberg). Van 22:00 tot 08:30 gaan de gesprekken naar de dienstdoende dierenarts."
         }
       ],
-      "rules": []
+      "rules": [],
+      "officialMap": "https://kaartlaag.rotterdam.nl/hondenuitlaatzones"
     },
     {
       "id": "den-haag",
