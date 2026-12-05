@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Pet Explorer">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{--g:#2f5d46;--cream:#f7f3e9;--card:#fffdf7;--ink:#1d2a22;--mut:#6b766f;--line:#e4dfd0;--warn:#8a5a00;--warnbg:#fff3d6}
+:root{--g:#2f5d46;--cream:#f4f2e5;--card:#fffdf7;--ink:#1d2a22;--mut:#6b766f;--line:#e4dfd0;--warn:#8a5a00;--warnbg:#fff3d6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
 .wrap{max-width:560px;margin:0 auto;padding:16px}
@@ -56,7 +56,7 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img id="logoImg" alt="Patunela" style="height:48px;width:auto;display:block;mix-blend-mode:multiply"></div>
+    <div class="brand"><img id="logoImg" alt="Patunela" style="height:48px;width:auto;display:block"></div>
     <div class="lang"><select id="lang" aria-label="Language"><option value="en">English</option><option value="nl">Nederlands</option></select></div>
   </header>
 
@@ -92,7 +92,7 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 const I18N = {
   en: {
     title: "Pet Explorer", sub: "Parks, vets and local rules for dog and cat owners in the Netherlands.",
-    parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules",
+    parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Pet tips",
     notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. Confirm the zones on the posted signs.",
     dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
@@ -107,7 +107,7 @@ const I18N = {
   },
   nl: {
     title: "Pet Explorer", sub: "Parken, dierenartsen en lokale regels voor hond- en kattenbezitters in Nederland.",
-    parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels",
+    parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Tips voor je huisdier",
     notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Controleer de zones op de bebording.",
     dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
@@ -137,6 +137,8 @@ function cities(){ return DATA ? DATA.cities.filter(c => demo || !c.demo) : []; 
 const badge = v => v ? "" : `<div><span class="badge">${t("notVer")}</span></div>`;
 // Dutch phone numbers written in a text (e.g. "013 540 0215", "0900 445 5555") become tap-to-call links.
 const telify = s => esc(s).replace(/(?<![\d+])(\+31[\s\d]{9,13}\d|0\d{2,3}[\s-]?\d{3}[\s-]?\d{3,4})(?!\d)/g, m => `<a href="tel:${m.replace(/[\s-]/g,"").replace(/^0/,"+31")}">${m}</a>`);
+// Text of an entry in the chosen language (Dutch field when present, English otherwise).
+const tx = (x, f) => (L === "nl" && x[f + "_nl"]) || x[f] || "";
 const reviewed = r => `<div class="row lbl">${t("reviewed")}: ${esc(r || t("notYet"))}</div>`;
 const src = s => s && /^https:\/\//.test(s) ? `<div class="row"><a href="${esc(s)}" target="_blank" rel="noopener">${t("source")}</a></div>` : "";
 
@@ -164,9 +166,9 @@ function renderCity(){
   if (!c) { $("content").innerHTML = `<p class="panel">${t("noData")}</p>`; return; }
   const parks = c.parks.map(p => `
     <div class="item"><b>${esc(p.name)}</b>${badge(p.verified)}
-      <div class="row">${esc(p.address)}</div>
-      <div class="row">${esc(p.summary)}</div>
-      <div class="row"><span class="lbl">${t("dogs")}</span> ${esc(p.dogs)}</div>
+      <div class="row">${esc(tx(p,"address"))}</div>
+      <div class="row">${esc(tx(p,"summary"))}</div>
+      <div class="row"><span class="lbl">${t("dogs")}</span> ${esc(tx(p,"dogs"))}</div>
       ${p.map ? `<img src="${esc((window.PE_MAPS && window.PE_MAPS[p.map]) || p.map)}" alt="${esc(p.name)} map" style="width:100%;border-radius:10px;margin-top:8px" loading="lazy"><div class="row lbl">${t("mapNote")}</div>` : ""}
       ${src(p.source)}${reviewed(p.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noParks")}</div>`;
@@ -174,19 +176,23 @@ function renderCity(){
     <div class="item"><b>${esc(v.name)}</b>${badge(v.verified)}
       <div class="row">${esc(v.address)}</div>
       ${v.phone ? `<div class="row">${t("phone")} <a href="tel:${esc(v.phone.replace(/\s/g,""))}">${esc(v.phone)}</a> <span class="lbl">${t("callNote")}</span></div>` : ""}
-      ${v.hours ? `<div class="row"><span class="lbl">${t("hours")}</span> ${esc(v.hours)}</div>` : ""}
-      <div class="row"><span class="lbl">${t("emerg")}</span> ${telify(v.emergency || t("notConf"))}</div>
+      ${v.hours ? `<div class="row"><span class="lbl">${t("hours")}</span> ${esc(tx(v,"hours"))}</div>` : ""}
+      <div class="row"><span class="lbl">${t("emerg")}</span> ${telify(tx(v,"emergency") || t("notConf"))}</div>
       ${src(v.source)}${reviewed(v.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noVets")}</div>`;
   const rules = c.rules.map(r => `
-    <div class="item"><b>${esc(r.title)}</b>${badge(!!r.source)}
-      <div class="row">${esc(r.summary)}</div>
+    <div class="item"><b>${esc(tx(r,"title"))}</b>${badge(!!r.source)}
+      <div class="row">${esc(tx(r,"summary"))}</div>
       ${src(r.source)}${reviewed(r.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noRules")}</div>`;
+  const tipList = (DATA && DATA.tips) || [];
+  const tips = tipList.length ? `<details class="panel"><summary>${t("tips")}</summary>${tipList.map(x => `
+    <div class="item"><b>${esc(tx(x,"title"))}</b><div class="row">${esc(tx(x,"text"))}</div>${src(x.source)}</div>`).join("")}</details>` : "";
   $("content").innerHTML = `
     <details class="panel" open><summary>${t("parks")}</summary>${parks}</details>
     <details class="panel"><summary>${t("vets")}</summary>${vets}</details>
-    <details class="panel"><summary>${t("rules")}</summary>${rules}</details>`;
+    <details class="panel"><summary>${t("rules")}</summary>${rules}</details>
+    ${tips}`;
   try { localStorage.setItem("pe_city", c.id); } catch(e){}
 }
 

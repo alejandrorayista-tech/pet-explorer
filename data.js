@@ -2,8 +2,8 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-05-1",
-  "updated": "2026-12-05",
+  "version": "2026-12-06-1",
+  "updated": "2026-12-06",
   "cities": [
     {
       "id": "tilburg",
@@ -19,7 +19,10 @@ window.PE_DATA = {
           "dogs": "Reported: an off-lead area near Zwartvenseweg 55d, and dog waste must be picked up.",
           "verified": false,
           "source": "",
-          "reviewed": ""
+          "reviewed": "",
+          "summary_nl": "Groot park met bos en open velden.",
+          "dogs_nl": "Gemeld: een losloopgebied bij Zwartvenseweg 55d; hondenpoep moet worden opgeruimd.",
+          "address_nl": "Ingang via de Bredaseweg en de Zwartvenseweg, Tilburg"
         },
         {
           "id": "spoorpark",
@@ -30,7 +33,9 @@ window.PE_DATA = {
           "dogs": "Reported: pets are not allowed (assistance dogs excepted). An off-lead area is reported at the corner of Ringbaan West.",
           "verified": false,
           "source": "https://www.omroepbrabant.nl/nieuws/2820878/hondenverbod-in-het-tilburgse-spoorpark-wij-willen-een-schoon-park",
-          "reviewed": ""
+          "reviewed": "",
+          "summary_nl": "Stadspark.",
+          "dogs_nl": "Gemeld: huisdieren zijn niet toegestaan (hulphonden uitgezonderd). Er wordt een losloopgebied gemeld op de hoek van de Ringbaan-West."
         },
         {
           "id": "het-wandelbos",
@@ -41,7 +46,9 @@ window.PE_DATA = {
           "dogs": "Reported: dogs must stay on a leash at all times, and waste must be picked up. Dogs are not allowed in the fenced playground.",
           "verified": false,
           "source": "https://stadsbos013tilburg.nl/",
-          "reviewed": ""
+          "reviewed": "",
+          "summary_nl": "Bospark binnen de bebouwde kom van Tilburg.",
+          "dogs_nl": "Gemeld: honden moeten altijd aangelijnd zijn en poep moet worden opgeruimd. Geen honden in de omheinde speeltuin."
         }
       ],
       "vets": [
@@ -55,7 +62,9 @@ window.PE_DATA = {
           "emergency": "Out-of-hours line: 013 540 0215 (same number as the clinic; from a 2019 clinic brochure, confirm before relying on it).",
           "verified": false,
           "source": "https://www.openingstijden.nl/AniCura-Dierenziekenhuis-Tilburg/Berkel-Enschot/Koningsoordlaan-2/",
-          "reviewed": "2026-12-03"
+          "reviewed": "2026-12-03",
+          "hours_nl": "ma–vr 08:30–19:00 · za 09:30–12:30 · zo gesloten",
+          "emergency_nl": "Buiten openingstijden: 013 540 0215 (hetzelfde nummer als de kliniek; uit een folder van 2019, controleer dit voordat je erop vertrouwt)."
         }
       ],
       "rules": [
@@ -63,7 +72,9 @@ window.PE_DATA = {
           "title": "Dogs in public parks",
           "summary": "Dogs in public parks follow the posted signs.",
           "source": "",
-          "reviewed": ""
+          "reviewed": "",
+          "summary_nl": "Voor honden in openbare parken gelden de regels op de borden.",
+          "title_nl": "Honden in openbare parken"
         }
       ]
     },
@@ -79,9 +90,12 @@ window.PE_DATA = {
           "address": "Between Duivelsbruglaan and Huisdreef, Breda",
           "summary": "Large historic forest with a castle next to it.",
           "dogs": "Off-leash area in the marked red zone of the north part, with a dog pond and a dog route.",
-          "verified": true,
+          "verified": false,
           "source": "",
-          "reviewed": "2026-12-03"
+          "reviewed": "2026-12-03",
+          "summary_nl": "Groot historisch bos met een kasteel ernaast.",
+          "dogs_nl": "Losloopgebied in de gemarkeerde rode zone van het noordelijke deel, met een hondenvijver en een hondenroute.",
+          "address_nl": "Tussen de Duivelsbruglaan en de Huisdreef, Breda"
         },
         {
           "id": "valkenberg",
@@ -90,9 +104,12 @@ window.PE_DATA = {
           "address": "Near Breda station, Willemstraat and Kennedylaan, Breda",
           "summary": "Central city park with a large pond and the Valkenberg castle.",
           "dogs": "Dogs on leash along the marked recommended route. No dogs in the playground (Speeltuin).",
-          "verified": true,
+          "verified": false,
           "source": "",
-          "reviewed": "2026-12-03"
+          "reviewed": "2026-12-03",
+          "summary_nl": "Centraal stadspark met een grote vijver en het kasteel Valkenberg.",
+          "dogs_nl": "Honden aangelijnd op de aangegeven aanbevolen route. Geen honden in de speeltuin.",
+          "address_nl": "Bij station Breda, Willemstraat en Kennedylaan, Breda"
         },
         {
           "id": "asterdplas",
@@ -100,14 +117,41 @@ window.PE_DATA = {
           "map": "mapas/asterdplas-orientativo.webp",
           "address": "Rietdijk and Kesterenlaan, Breda",
           "summary": "Park around the Asterdplas lake.",
-          "dogs": "Fenced off-leash area next to the lake. No dogs on the Dagstrand beach.",
+          "dogs": "Official off-leash area (about 1,700 m²) at Rietdijk, by the car park near the lake. Here dogs may run off-leash and picking up waste is not required. Reported: no dogs on the Dagstrand beach.",
           "verified": true,
-          "source": "",
-          "reviewed": "2026-12-03"
+          "source": "https://lokaleregelgeving.overheid.nl/CVDR762814",
+          "reviewed": "2026-12-06",
+          "summary_nl": "Park rond de Asterdplas.",
+          "dogs_nl": "Officiële hondenlosloopplaats (ongeveer 1.700 m²) aan de Rietdijk, bij het parkeerterrein bij het meer. Hier mogen honden loslopen en is opruimen niet verplicht. Gemeld: geen honden op het Dagstrand.",
+          "address_nl": "Rietdijk en Kesterenlaan, Breda"
         }
       ],
-      "vets": [],
-      "rules": []
+      "vets": [
+        {
+          "id": "anicura-breda",
+          "name": "AniCura Dierenziekenhuis Breda",
+          "address": "Asselbergsstraat 10, 4815 AA Breda",
+          "phone": "+31 76 572 2999",
+          "hours": "By appointment only · Sat 08:00–12:00 · Sun closed · weekday hours not confirmed, check the website",
+          "hours_nl": "Alleen op afspraak · za 08:00–12:00 · zo gesloten · doordeweekse tijden niet bevestigd, kijk op de website",
+          "emergency": "24/7 emergency line: 076 572 2999 (you are put through to the vet on duty).",
+          "emergency_nl": "Spoedlijn 24/7: 076 572 2999 (je wordt doorverbonden met de dienstdoende dierenarts).",
+          "verified": true,
+          "source": "https://www.anicura.nl/klinieken/breda/dierenziekenhuisbreda/contact/",
+          "reviewed": "2026-12-06"
+        }
+      ],
+      "rules": [
+        {
+          "id": "breda-leash",
+          "title": "Leash and dog waste",
+          "title_nl": "Aanlijnen en hondenpoep",
+          "summary": "Dogs must be kept on a leash and dog waste must be picked up everywhere, except in officially designated off-leash areas (for example Rietdijk by the Asterdplas).",
+          "summary_nl": "Honden moeten overal aangelijnd zijn en hondenpoep moet worden opgeruimd, behalve in officieel aangewezen losloopgebieden (bijvoorbeeld de Rietdijk bij de Asterdplas).",
+          "source": "https://lokaleregelgeving.overheid.nl/CVDR762814",
+          "reviewed": "2026-12-06"
+        }
+      ]
     },
     {
       "id": "amsterdam",
@@ -123,7 +167,10 @@ window.PE_DATA = {
           "dogs": "City dog map: off-leash zones in parts of the park. One large area is off-leash from 1 October to 1 April and dog-free from 1 April to 1 October. Some areas are dog-free all year; follow the signs.",
           "verified": true,
           "source": "https://maps.amsterdam.nl/honden/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Het bekendste stadspark van Amsterdam, met vijvers en lange grasvelden.",
+          "dogs_nl": "Hondenkaart van de gemeente: losloopzones in delen van het park. Eén groot gebied is van 1 oktober tot 1 april losloopgebied en van 1 april tot 1 oktober verboden voor honden. Sommige gebieden zijn het hele jaar hondvrij; volg de borden.",
+          "address_nl": "Tussen de Stadhouderskade en de Amstelveenseweg, Amsterdam"
         },
         {
           "id": "rembrandtpark",
@@ -134,7 +181,9 @@ window.PE_DATA = {
           "dogs": "City dog map: several off-leash areas (not the fenced picnic strip). One zone is on-leash from 1 May to 31 October and off-leash from 1 November to 30 April. One area is dog-free.",
           "verified": true,
           "source": "https://maps.amsterdam.nl/honden/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Groot park in Amsterdam-West met grasvelden, vijvers en bosstroken.",
+          "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopgebieden (niet de omheinde picknickstrook). Eén zone is van 1 mei tot 31 oktober aanlijngebied en van 1 november tot 30 april losloopgebied. Eén gebied is hondvrij."
         },
         {
           "id": "flevopark",
@@ -145,7 +194,10 @@ window.PE_DATA = {
           "dogs": "City dog map: several off-leash areas; two zones are off-leash only from 1 October to 1 May. Some small areas are dog-free.",
           "verified": true,
           "source": "https://maps.amsterdam.nl/honden/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Groen park in Amsterdam-Oost met oude bomen en vijvers, naast het Nieuwe Diep.",
+          "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopgebieden; twee zones zijn alleen van 1 oktober tot 1 mei losloopgebied. Enkele kleine gebieden zijn hondvrij.",
+          "address_nl": "Flevopark, Amsterdam-Oost, naast het Nieuwe Diep"
         }
       ],
       "vets": [
@@ -159,7 +211,9 @@ window.PE_DATA = {
           "emergency": "Emergency clinic for evenings, nights and weekends (it covers other vets in Amsterdam). Call 020 740 0600 first.",
           "verified": false,
           "source": "https://mcvoordieren.nl/spoed/spoedkliniek/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "hours_nl": "Openingstijden niet bevestigd: bel voordat je langsgaat.",
+          "emergency_nl": "Spoedkliniek voor 's avonds, 's nachts en in het weekend (ook voor andere dierenartsen in Amsterdam). Bel eerst 020 740 0600."
         }
       ],
       "rules": []
@@ -178,7 +232,10 @@ window.PE_DATA = {
           "dogs": "Dogs on a leash unless signs say otherwise. Several off-leash zones are marked on the boards at the entrances; some are off-leash only from 1 October to 1 April. No dogs in the herb garden (heemtuin), on playgrounds or on the beach in summer. Pick up dog waste.",
           "verified": true,
           "source": "https://www.rotterdam.nl/kralingse-bos",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Het grootste stadspark van Rotterdam: bos en velden rond een meer.",
+          "dogs_nl": "Honden aangelijnd, tenzij de borden iets anders zeggen. Op de borden bij de ingangen staan meerdere losloopzones; sommige zijn alleen van 1 oktober tot 1 april losloopgebied. Geen honden in de heemtuin, op speelplaatsen of 's zomers op het strand. Ruim hondenpoep op.",
+          "address_nl": "Rond de Kralingse Plas, Rotterdam"
         },
         {
           "id": "het-park-rotterdam",
@@ -189,7 +246,10 @@ window.PE_DATA = {
           "dogs": "Dogs are allowed, but not everywhere. Off-leash zone on the Westzeedijk side (pick up waste). A dog-free area on the Kievitslaan side. Pick up dog waste everywhere.",
           "verified": true,
           "source": "https://www.rotterdam.nl/het-park",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Historisch landschapspark naast de Euromast en de rivier.",
+          "dogs_nl": "Honden zijn welkom, maar niet overal. Losloopzone aan de kant van de Westzeedijk (poep opruimen). Een hondvrij gebied aan de kant van de Kievitslaan. Ruim overal hondenpoep op.",
+          "address_nl": "Naast de Euromast, tussen de Westzeedijk en de Kievitslaan, Rotterdam"
         },
         {
           "id": "zuiderpark-rotterdam",
@@ -200,7 +260,10 @@ window.PE_DATA = {
           "dogs": "City dog map: several off-leash zones (for example along Ahoypad and Valkeniersweg) where waste pick-up is not required, and a dog beach (off-leash, pick up waste). Some areas are dog-free.",
           "verified": true,
           "source": "https://kaartlaag.rotterdam.nl/hondenuitlaatzones",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Een van de grootste stadsparken van Nederland, in Rotterdam-Zuid.",
+          "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopzones (bijvoorbeeld langs het Ahoypad en de Valkeniersweg) waar opruimen niet verplicht is, en een hondenstrand (loslopen, poep opruimen). Sommige gebieden zijn hondvrij.",
+          "address_nl": "Zuiderpark, Rotterdam-Zuid (rond het Ahoypad)"
         }
       ],
       "vets": [
@@ -214,7 +277,9 @@ window.PE_DATA = {
           "emergency": "Outside opening hours: 010 420 6666 (AniCura Ommoord-Hillegersberg). From 22:00 to 08:30 calls go to the vet on duty.",
           "verified": true,
           "source": "https://www.anicura.nl/klinieken/rotterdam/rotterdam-kralingen/contact/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "hours_nl": "ma 08:30–20:00 · di–do 08:30–17:00 · vr 08:30–16:30 · op afspraak",
+          "emergency_nl": "Buiten openingstijden: 010 420 6666 (AniCura Ommoord-Hillegersberg). Van 22:00 tot 08:30 gaan de gesprekken naar de dienstdoende dierenarts."
         }
       ],
       "rules": []
@@ -233,7 +298,10 @@ window.PE_DATA = {
           "dogs": "City data: off-leash all year between the Doorenbosheuvel and Marie Heinenweg, in the Landengebied (Noord-Europa) and behind restaurant Parkoers. No dogs in the rosarium, the perennial garden, the water playground and sunbathing lawn, the western playground and Ot en Sien.",
           "verified": true,
           "source": "https://data.overheid.nl/dataset/hondengebieden",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Groot stadspark in het zuiden van Den Haag.",
+          "dogs_nl": "Gegevens van de gemeente: het hele jaar losloopgebied tussen de Doorenbosheuvel en de Marie Heinenweg, in het Landengebied (Noord-Europa) en achter restaurant Parkoers. Geen honden in het rosarium, de vasteplantentuin, de waterspeeltuin en ligweide, de westelijke speeltuin en Ot en Sien.",
+          "address_nl": "Zuiderpark, Den Haag (bij de Marie Heinenweg)"
         },
         {
           "id": "scheveningse-bosjes",
@@ -244,7 +312,10 @@ window.PE_DATA = {
           "dogs": "City data: several off-leash zones all year, for example between Koninginnegracht and Aletta Jacobsweg, between Hogeweg and Prof. B.M. Teldersweg, at the Belvedère and between Duinweg and the Waterpartij. One area on the Teldersweg side is dog-free.",
           "verified": true,
           "source": "https://data.overheid.nl/dataset/hondengebieden",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Bospark tussen het centrum en Scheveningen.",
+          "dogs_nl": "Gegevens van de gemeente: meerdere losloopzones het hele jaar, bijvoorbeeld tussen de Koninginnegracht en de Aletta Jacobsweg, tussen de Hogeweg en de Prof. B.M. Teldersweg, bij de Belvedère en tussen de Duinweg en de Waterpartij. Eén gebied aan de kant van de Teldersweg is hondvrij.",
+          "address_nl": "Tussen de Koninginnegracht, de Prof. B.M. Teldersweg en de Scheveningseweg, Den Haag"
         },
         {
           "id": "madestein",
@@ -255,7 +326,9 @@ window.PE_DATA = {
           "dogs": "City data: off-leash all year along Madesteinweg (between Madepolderweg and the sports fields), on the Lozerlaan side and along Madepolderweg. No dogs in the bird reserve De Witte Vlek, the butterfly garden near Kraayensteinpad and the day camping by the water.",
           "verified": true,
           "source": "https://data.overheid.nl/dataset/hondengebieden",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Recreatiepark met bos, velden en water aan de rand van Loosduinen.",
+          "dogs_nl": "Gegevens van de gemeente: het hele jaar losloopgebied langs de Madesteinweg (tussen de Madepolderweg en de sportvelden), aan de kant van de Lozerlaan en langs de Madepolderweg. Geen honden in vogelreservaat De Witte Vlek, de vlindertuin bij het Kraayensteinpad en de dagcamping aan het water."
         }
       ],
       "vets": [
@@ -269,7 +342,9 @@ window.PE_DATA = {
           "emergency": "24/7 emergencies: 085 483 1300. Call before you go.",
           "verified": true,
           "source": "https://www.anicura.nl/klinieken/zuid-holland/haaglanden/contact/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "hours_nl": "Spoedkliniek 24/7 open (eerst bellen) · Verwijskliniek ma–vr 08:00–17:00, alleen op verwijzing",
+          "emergency_nl": "Spoed 24/7: 085 483 1300. Bel voordat je gaat."
         }
       ],
       "rules": [
@@ -277,7 +352,9 @@ window.PE_DATA = {
           "title": "Leash and dog waste",
           "summary": "Dogs on a leash in almost the whole city, except in marked off-leash areas. Pick up dog waste everywhere, also in off-leash areas and on the beach. No dogs on playgrounds and sunbathing lawns.",
           "source": "https://www.denhaag.nl/en/nature-and-environment/rules-for-walking-dogs-and-cleaning-up-dog-poop/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Honden aangelijnd in bijna de hele stad, behalve in aangegeven losloopgebieden. Ruim overal hondenpoep op, ook in losloopgebieden en op het strand. Geen honden op speelplaatsen en ligweiden.",
+          "title_nl": "Aanlijnen en hondenpoep"
         }
       ]
     },
@@ -295,7 +372,9 @@ window.PE_DATA = {
           "dogs": "City rule: dogs must be on a leash in the park. Off-leash only on the signed dog play meadows (hondenspeelweiden).",
           "verified": true,
           "source": "https://www.utrecht.nl/hondenuitlaten/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Groot nieuw stadspark tussen Leidsche Rijn en Vleuten-De Meern.",
+          "dogs_nl": "Regel van de gemeente: honden moeten in het park aangelijnd zijn. Loslopen alleen op de aangegeven hondenspeelweiden."
         },
         {
           "id": "amelisweerd",
@@ -306,7 +385,10 @@ window.PE_DATA = {
           "dogs": "City rule: dogs must be on a leash in this nature area, because badgers, foxes, squirrels and hares live there.",
           "verified": true,
           "source": "https://www.utrecht.nl/hondenuitlaten/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Historisch landgoed met oud bos langs de Kromme Rijn.",
+          "dogs_nl": "Regel van de gemeente: honden moeten in dit natuurgebied aangelijnd zijn, omdat er dassen, vossen, eekhoorns en hazen leven.",
+          "address_nl": "Landgoed Amelisweerd, ten oosten van Utrecht, langs de Kromme Rijn"
         },
         {
           "id": "griftpark",
@@ -317,7 +399,9 @@ window.PE_DATA = {
           "dogs": "City-wide rules apply: dogs on a leash in parks, off-leash only on signed dog play meadows, no dogs on playgrounds or in sandpits. The park page does not list dog areas; check the signs.",
           "verified": false,
           "source": "https://www.utrecht.nl/griftpark",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Stadspark in Utrecht-Noordoost.",
+          "dogs_nl": "De regels voor de hele stad gelden: honden aangelijnd in parken, loslopen alleen op aangegeven hondenspeelweiden, geen honden op speelplaatsen of in zandbakken. De parkpagina noemt geen hondengebieden; let op de borden."
         }
       ],
       "vets": [
@@ -331,7 +415,9 @@ window.PE_DATA = {
           "emergency": "24/7 emergency service for dogs and cats through your own vet (your vet calls the clinic). Exotic pets: call 030 253 9411.",
           "verified": true,
           "source": "https://diergeneeskunde.nl/wp-content/uploads/2026/03/Patienteninformatiefolder-UKG-2026.pdf",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "hours_nl": "ma–vr 08:00–18:00 · za–zo gesloten",
+          "emergency_nl": "24/7 spoeddienst voor honden en katten via je eigen dierenarts (je dierenarts belt de kliniek). Exotische dieren: bel 030 253 9411."
         }
       ],
       "rules": [
@@ -339,7 +425,9 @@ window.PE_DATA = {
           "title": "Leash rule",
           "summary": "Dogs on a leash in built-up areas and in municipal parks and recreation areas. Off-leash only on signed dog play meadows or off-leash areas. No dogs on playgrounds, in sandpits, on play lawns, in cemeteries or in Julianapark. Pick up dog waste.",
           "source": "https://www.utrecht.nl/hondenuitlaten/",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Honden aangelijnd in de bebouwde kom en in gemeentelijke parken en recreatiegebieden. Loslopen alleen op aangegeven hondenspeelweiden of losloopgebieden. Geen honden op speelplaatsen, in zandbakken, op speelweiden, op begraafplaatsen of in het Julianapark. Ruim hondenpoep op.",
+          "title_nl": "Aanlijnplicht"
         }
       ]
     },
@@ -357,7 +445,9 @@ window.PE_DATA = {
           "dogs": "City open data lists several off-leash fields (hondenlosloopterreinen) in the park. Follow the signs on site.",
           "verified": true,
           "source": "https://data.overheid.nl/dataset/22470-hondenlosloopterreinen",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Park rond een meer in de wijk Meerhoven.",
+          "dogs_nl": "Volgens open data van de gemeente zijn er meerdere hondenlosloopterreinen in het park. Volg de borden ter plaatse."
         },
         {
           "id": "henri-dunantpark",
@@ -368,7 +458,9 @@ window.PE_DATA = {
           "dogs": "City open data lists an off-leash field (about 3,400 m²) in the park. Follow the signs on site.",
           "verified": true,
           "source": "https://data.overheid.nl/dataset/22470-hondenlosloopterreinen",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Buurtpark in Woensel.",
+          "dogs_nl": "Volgens open data van de gemeente is er een hondenlosloopterrein (ongeveer 3.400 m²) in het park. Volg de borden ter plaatse."
         },
         {
           "id": "philips-van-lenneppark",
@@ -379,7 +471,9 @@ window.PE_DATA = {
           "dogs": "City open data lists two off-leash fields (about 2,800 m² and 400 m²) in the park. Follow the signs on site.",
           "verified": true,
           "source": "https://data.overheid.nl/dataset/22470-hondenlosloopterreinen",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "summary_nl": "Park in de wijk Strijp.",
+          "dogs_nl": "Volgens open data van de gemeente zijn er twee hondenlosloopterreinen (ongeveer 2.800 m² en 400 m²) in het park. Volg de borden ter plaatse."
         }
       ],
       "vets": [
@@ -393,7 +487,9 @@ window.PE_DATA = {
           "emergency": "Outside opening hours (clients): Kring Dierenartsen 0900 445 5555. Not a client: call your own vet first.",
           "verified": true,
           "source": "https://www.dierenziekenhuiseindhoven.nl/?p=18676",
-          "reviewed": "2026-12-05"
+          "reviewed": "2026-12-05",
+          "hours_nl": "ma–vr 08:30–19:30 · weekendtijden wisselen, kijk op de website",
+          "emergency_nl": "Buiten openingstijden (klanten): Kring Dierenartsen 0900 445 5555. Geen klant: bel eerst je eigen dierenarts."
         }
       ],
       "rules": []
@@ -429,6 +525,36 @@ window.PE_DATA = {
         }
       ],
       "rules": []
+    }
+  ],
+  "tips": [
+    {
+      "title": "Chip and register your dog",
+      "title_nl": "Chip en registreer je hond",
+      "text": "Every dog in the Netherlands must be chipped and registered. A new owner registers the dog within 2 weeks. Report a move, a lost dog or a death to the portal where your dog is registered.",
+      "text_nl": "Elke hond in Nederland moet gechipt en geregistreerd zijn. Een nieuwe eigenaar registreert de hond binnen 2 weken. Geef een verhuizing, vermissing of overlijden door bij het portaal waar je hond geregistreerd is.",
+      "source": "https://www.rvo.nl/onderwerpen/identificatie-en-registratie-honden/houders-van-honden"
+    },
+    {
+      "title": "Fireworks on New Year's Eve",
+      "title_nl": "Vuurwerk met oud en nieuw",
+      "text": "Dogs: walk them before 22:00 or after 02:00, in a place without fireworks, with a well-fitting harness and an up-to-date chip registration. Cats: bring them in early and close the cat flap. For both: close the curtains, play the radio softly and leave doors open so they can hide. Do not give calming pills without asking your vet.",
+      "text_nl": "Honden: laat ze uit voor 22:00 of na 02:00, op een plek zonder vuurwerk, met een goed passend tuig en een actuele chipregistratie. Katten: haal ze op tijd binnen en doe het kattenluik dicht. Voor allebei: gordijnen dicht, zachtjes de radio aan en deuren open zodat ze zich kunnen verstoppen. Geef geen kalmeringspillen zonder je dierenarts te vragen.",
+      "source": "https://www.nhnieuws.nl/nieuws/344286/tips-voor-huisdieren-tijdens-oudejaarsavond-kattenluik-dicht-radio-aan-en-geen-pilletjes"
+    },
+    {
+      "title": "Leash rules differ per city",
+      "title_nl": "Aanlijnregels verschillen per stad",
+      "text": "Each city decides where dogs may run off-leash and where they are not allowed. Check \"Local rules\" for your city and always follow the signs in the park.",
+      "text_nl": "Elke stad bepaalt waar honden los mogen en waar ze niet mogen komen. Kijk bij \"Lokale regels\" voor jouw stad en volg altijd de borden in het park.",
+      "source": ""
+    },
+    {
+      "title": "In an emergency, call first",
+      "title_nl": "Bij spoed: eerst bellen",
+      "text": "Call your own vet first, also at night: outside opening hours most clinics put you through to the vet on duty. Phone numbers in this app can be tapped to call.",
+      "text_nl": "Bel eerst je eigen dierenarts, ook 's nachts: buiten openingstijden verbinden de meeste klinieken je door met de dienstdoende dierenarts. Telefoonnummers in deze app kun je aantikken om te bellen.",
+      "source": ""
     }
   ]
 };
