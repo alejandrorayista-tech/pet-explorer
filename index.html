@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patunela Pet Explorer</title>
+<meta name="description" content="Parks, vets and local rules for dog and cat owners in the Netherlands.">
+<meta name="theme-color" content="#2f5d46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pet Explorer">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--g:#2f5d46;--cream:#f7f3e9;--card:#fffdf7;--ink:#1d2a22;--mut:#6b766f;--line:#e4dfd0;--warn:#8a5a00;--warnbg:#fff3d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.brand{color:var(--g);font-weight:800;font-size:18px}
+.lang select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+h1{font-size:22px;margin:4px 0 6px}
+.sub{color:var(--mut);margin:0 0 14px}
+select.city{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+select option{color:var(--ink);background:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:0 14px}
+summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;color:var(--g);font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--mut)}
+details[open] summary::after{content:"–"}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item b{font-size:16px}
+.row{font-size:14px;margin-top:4px}
+.lbl{color:var(--mut)}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--warnbg);color:var(--warn);margin-top:6px}
+a{color:var(--g)}
+.offline{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;margin-top:14px}
+button{background:var(--g);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;width:100%}
+.status{font-size:14px;color:var(--mut);margin:8px 0 0}
+footer{font-size:13px;color:var(--mut);margin:18px 0 40px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+form input,form select{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;box-sizing:border-box;margin:0}
+.small{width:auto;padding:6px 12px;font-size:13px}
+.danger{background:#a33;margin-top:12px}
+.sub{border-top:1px solid var(--line);padding:10px 0}
+.bar2{display:flex;gap:8px}
+.half{flex:1;text-align:center;display:block;cursor:pointer}
+.btnlike{background:var(--g);color:#fff;border-radius:999px;padding:11px 16px;font-size:15px;text-align:center;flex:1;cursor:pointer}
+.legend{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px;font-size:13px;margin:0 0 10px}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img id="logoImg" alt="Patunela" style="height:48px;width:auto;display:block"></div>
+    <div class="lang"><select id="lang" aria-label="Language"><option value="en">English</option><option value="nl">Nederlands</option></select></div>
+  </header>
+
+  <h1 id="tTitle"></h1>
+  <p class="sub" id="tSub"></p>
+
+  <select id="city" class="city" aria-label="City"></select>
+
+  <div id="content"></div>
+
+  <div id="pets"></div>
+
+  <div class="offline" id="install" hidden>
+    <strong id="tInstH"></strong>
+    <p class="status" id="tInstN"></p>
+    <button id="instBtn" hidden></button>
+  </div>
+
+  <div class="offline">
+    <strong id="tOffH"></strong>
+    <p class="status" id="offStatus"></p>
+    <button id="dl"></button>
+    <p class="status" id="tOffN"></p>
+  </div>
+
+  <footer id="tFoot"></footer>
+</div>
+
+<script src="logo.js"></script>
+<script src="mapas.js"></script>
+<script src="data.js"></script>
+<script>
+const I18N = {
+  en: {
+    title: "Pet Explorer", sub: "Parks, vets and local rules for dog and cat owners in the Netherlands.",
+    parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules",
+    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. Confirm the zones on the posted signs.",
+    dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
+    noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
+    offH: "Offline use", offNot: "Not downloaded. This works only with a connection.",
+    offCopy: "Offline copy saved: version {v} (saved {d}). Complete.",
+    offUpd: "Offline copy: version {v} (saved {d}). Update available: {c}. Save again to update.",
+    dlBtn: "Save full directory on this device", dlNote: "Saving the directory lets you read it without signal. Phone numbers can be read offline, but calling needs a connection. Maps are not included.",
+    dlOk: "Saved. You can read the directory without signal.", dlFail: "Could not download. Check your connection and try again.", dlErr: "Could not save on this device (storage is blocked or full).",
+    instH: "Install the app", instBtn: "Add Pet Explorer to my phone", instAndroid: "Install it on your home screen to open it like an app, also without signal.",
+    instIos: "On iPhone: tap the Share button, then “Add to Home Screen”.", instOk: "Installed. Open Pet Explorer from your home screen.",
+    foot: "Check local rules and posted signs before you go. Call the clinic before visiting. Information is reviewed manually; the date shown on each entry is the last review."
+  },
+  nl: {
+    title: "Pet Explorer", sub: "Parken, dierenartsen en lokale regels voor hond- en kattenbezitters in Nederland.",
+    parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels",
+    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Controleer de zones op de bebording.",
+    dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
+    noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
+    offH: "Offline gebruik", offNot: "Niet gedownload. Dit werkt alleen met verbinding.",
+    offCopy: "Offline kopie opgeslagen: versie {v} (opgeslagen {d}). Compleet.",
+    offUpd: "Offline kopie: versie {v} (opgeslagen {d}). Update beschikbaar: {c}. Sla opnieuw op om bij te werken.",
+    dlBtn: "Volledige map op dit apparaat opslaan", dlNote: "Door de map op te slaan, kun je hem zonder bereik lezen. Telefoonnummers zijn offline te lezen, maar bellen vereist een verbinding. Kaarten zijn niet inbegrepen.",
+    dlOk: "Opgeslagen. Je kunt de map nu lezen zonder bereik.", dlFail: "Downloaden mislukt. Controleer je verbinding en probeer opnieuw.", dlErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol).",
+    instH: "App installeren", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "Zet hem op je beginscherm om hem als app te openen, ook zonder bereik.",
+    instIos: "Op iPhone: tik op de Deel-knop en daarna op “Zet op beginscherm”.", instOk: "Geïnstalleerd. Open Pet Explorer vanaf je beginscherm.",
+    foot: "Controleer lokale regels en bebording voordat je gaat. Bel de kliniek voordat je langsgaat. De informatie wordt handmatig gecontroleerd; de datum bij elk item is de laatste controle."
+  }
+};
+
+const KEY = "pe_offline_v1";
+const demo = /[?&]demo=1/.test(location.search);
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L = "en";
+const t = k => I18N[L][k] || I18N.en[k] || k;
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+let DATA = window.PE_DATA || null;
+if (!DATA) { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) DATA = s.data; } catch(e){} }
+
+function cities(){ return DATA ? DATA.cities.filter(c => demo || !c.demo) : []; }
+const badge = () => "";
+const reviewed = r => `<div class="row lbl">${t("reviewed")}: ${esc(r || t("notYet"))}</div>`;
+const src = s => s && /^https:\/\//.test(s) ? `<div class="row"><a href="${esc(s)}" target="_blank" rel="noopener">${t("source")}</a></div>` : "";
+
+function applyStatic(){
+  $("tTitle").textContent = t("title");
+  $("tSub").textContent = t("sub");
+  $("tOffH").textContent = t("offH");
+  $("dl").textContent = t("dlBtn");
+  $("tOffN").textContent = t("dlNote");
+  $("tFoot").textContent = t("foot");
+  if (typeof installUI === "function") installUI();
+  document.documentElement.lang = L;
+  if (window.PE_LOGO) $("logoImg").src = window.PE_LOGO; else $("logoImg").replaceWith("Patunela");
+}
+
+function renderCityList(){
+  const list = cities();
+  const saved = $("city").value || localStorage.getItem("pe_city");
+  $("city").innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  if (list.some(c => c.id === saved)) $("city").value = saved;
+}
+
+function renderCity(){
+  const c = cities().find(x => x.id === $("city").value);
+  if (!c) { $("content").innerHTML = `<p class="panel">${t("noData")}</p>`; return; }
+  const parks = c.parks.map(p => `
+    <div class="item"><b>${esc(p.name)}</b>${badge(p.verified)}
+      <div class="row">${esc(p.address)}</div>
+      <div class="row">${esc(p.summary)}</div>
+      <div class="row"><span class="lbl">${t("dogs")}</span> ${esc(p.dogs)}</div>
+      ${p.map ? `<img src="${esc((window.PE_MAPS && window.PE_MAPS[p.map]) || p.map)}" alt="${esc(p.name)} map" style="width:100%;border-radius:10px;margin-top:8px" loading="lazy"><div class="row lbl">${t("mapNote")}</div>` : ""}
+      ${src(p.source)}${reviewed(p.reviewed)}
+    </div>`).join("") || `<div class="item lbl">${t("noParks")}</div>`;
+  const vets = c.vets.map(v => `
+    <div class="item"><b>${esc(v.name)}</b>${badge(v.verified)}
+      <div class="row">${esc(v.address)}</div>
+      ${v.phone ? `<div class="row">${t("phone")} <a href="tel:${esc(v.phone.replace(/\s/g,""))}">${esc(v.phone)}</a> <span class="lbl">${t("callNote")}</span></div>` : ""}
+      ${v.hours ? `<div class="row"><span class="lbl">${t("hours")}</span> ${esc(v.hours)}</div>` : ""}
+      <div class="row"><span class="lbl">${t("emerg")}</span> ${esc(v.emergency || t("notConf"))}</div>
+      ${src(v.source)}${reviewed(v.reviewed)}
+    </div>`).join("") || `<div class="item lbl">${t("noVets")}</div>`;
+  const rules = c.rules.map(r => `
+    <div class="item"><b>${esc(r.title)}</b>${badge(!!r.source)}
+      <div class="row">${esc(r.summary)}</div>
+      ${src(r.source)}${reviewed(r.reviewed)}
+    </div>`).join("") || `<div class="item lbl">${t("noRules")}</div>`;
+  $("content").innerHTML = `
+    <details class="panel" open><summary>${t("parks")}</summary>${parks}</details>
+    <details class="panel"><summary>${t("vets")}</summary>${vets}</details>`;
+  try { localStorage.setItem("pe_city", c.id); } catch(e){}
+}
+
+function offlineStatus(){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+  const cur = window.PE_DATA && window.PE_DATA.version;
+  if (!saved) { $("offStatus").textContent = t("offNot"); return; }
+  const v = saved.data.version;
+  $("offStatus").textContent = (cur && v !== cur)
+    ? fill(t("offUpd"), { v, d: saved.savedAt, c: cur })
+    : fill(t("offCopy"), { v, d: saved.savedAt });
+}
+
+$("dl").addEventListener("click", () => {
+  if (!window.PE_DATA) { $("offStatus").textContent = t("dlFail"); return; }
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ savedAt: new Date().toISOString().slice(0,10), data: window.PE_DATA }));
+    $("offStatus").textContent = t("dlOk");
+    offlineStatus();
+  } catch(e) { $("offStatus").textContent = t("dlErr"); }
+});
+
+$("city").addEventListener("change", () => { renderCity(); });
+$("lang").addEventListener("change", e => { L = e.target.value; try { localStorage.setItem("pe_lang", L); } catch(err){} applyStatic(); renderCity(); renderPets(); offlineStatus(); });
+
+try { const s = localStorage.getItem("pe_lang"); if (s && I18N[s]) L = s; } catch(e){}
+$("lang").value = L;
+applyStatic();
+renderCityList();
+renderCity();
+offlineStatus();
+
+
+// ---- My dog / My cat (stored only on this device) ----
+const PI = {
+  en: {
+    petsTitle: "My dog / My cat",
+    legend: "Your data is saved only in this browser, on this device. It is not sent to any server. Make a backup regularly with “Export backup”. If you clear the browser data or change phone, the data is lost unless you have a backup.",
+    addPet: "Add a pet", name: "Name", species: "Species", dog: "Dog", cat: "Cat", birth: "Date of birth", weight: "Weight (kg)", breed: "Breed (optional)", vet: "Vet (write it yourself)",
+    save: "Save", delPet: "Delete this pet", confirmDelPet: "Delete this pet and all its records?",
+    vaccines: "Vaccines & treatments", visits: "Vet visits", notes: "Notes", date: "Date", text: "Note", add: "Add", del: "Delete",
+    noEntries: "Nothing saved yet.", noPets: "No pets added yet.",
+    exp: "Export backup", imp: "Import backup", impOk: "Backup restored.", impErr: "This file is not a valid backup.", impConfirm: "Replace the pets saved on this device with the ones in this backup?",
+    expOk: "Backup downloaded. Keep it somewhere safe.", saved: "Saved.", saveErr: "Could not save on this device (storage is blocked or full)."
+  },
+  nl: {
+    petsTitle: "Mijn hond / Mijn kat",
+    legend: "Je gegevens worden alleen in deze browser op dit apparaat opgeslagen. Ze worden naar geen enkele server gestuurd. Maak regelmatig een back-up met “Back-up exporteren”. Als je de browsergegevens wist of van telefoon wisselt, gaan de gegevens verloren, tenzij je een back-up hebt.",
+    addPet: "Dier toevoegen", name: "Naam", species: "Soort", dog: "Hond", cat: "Kat", birth: "Geboortedatum", weight: "Gewicht (kg)", breed: "Ras (optioneel)", vet: "Dierenarts (zelf invullen)",
+    save: "Opslaan", delPet: "Dit dier verwijderen", confirmDelPet: "Dit dier en alle gegevens verwijderen?",
+    vaccines: "Vaccins & behandelingen", visits: "Bezoeken aan de dierenarts", notes: "Notities", date: "Datum", text: "Notitie", add: "Toevoegen", del: "Verwijderen",
+    noEntries: "Nog niets opgeslagen.", noPets: "Nog geen dieren toegevoegd.",
+    exp: "Back-up exporteren", imp: "Back-up importeren", impOk: "Back-up hersteld.", impErr: "Dit bestand is geen geldige back-up.", impConfirm: "De dieren die op dit apparaat zijn opgeslagen vervangen door die in deze back-up?",
+    expOk: "Back-up gedownload. Bewaar hem goed.", saved: "Opgeslagen.", saveErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol)."
+  }
+};
+const pt = k => (PI[L] && PI[L][k]) || PI.en[k] || k;
+const PET_KEY = "pe_pets_v1";
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const today = () => new Date().toISOString().slice(0, 10);
+function loadPets(){ try { const d = JSON.parse(localStorage.getItem(PET_KEY) || "null"); return d && Array.isArray(d.pets) ? d.pets : []; } catch(e){ return []; } }
+function persistPets(){ try { localStorage.setItem(PET_KEY, JSON.stringify({ version: 1, pets: PETS })); return true; } catch(e){ return false; } }
+let PETS = loadPets();
+let openPets = {};
+let petMsg = "";
+
+function entryList(pet, cat){
+  const items = (pet[cat] || []).map(e => `<div class="row" style="display:flex;gap:8px;align-items:flex-start"><span class="lbl" style="white-space:nowrap">${esc(e.date)}</span><span style="flex:1">${esc(e.text)}</span><button class="small" data-act="delentry" data-pet="${esc(pet.id)}" data-cat="${cat}" data-id="${esc(e.id)}">${pt("del")}</button></div>`).join("");
+  return items || `<div class="row lbl">${pt("noEntries")}</div>`;
+}
+function entryForm(pet, cat){
+  return `<form data-form="entry" data-pet="${esc(pet.id)}" data-cat="${cat}" style="margin-top:8px">
+    <div class="grid2"><input type="date" name="date" value="${today()}" required><input name="text" placeholder="${pt("text")}" required maxlength="300"></div>
+    <button class="small" type="submit">${pt("add")}</button></form>`;
+}
+function petBlock(pet){
+  const open = openPets[pet.id] ? " open" : "";
+  return `<details class="item" data-pet="${esc(pet.id)}"${open}>
+    <summary style="padding:8px 0;font-weight:700;color:var(--g)">${esc(pet.name)} · ${pet.species === "cat" ? pt("cat") : pt("dog")}</summary>
+    <div class="row lbl">${pt("birth")}: ${esc(pet.birth || "-")} · ${pt("weight")}: ${esc(pet.weight || "-")}${pet.breed ? " · " + esc(pet.breed) : ""}</div>
+    <div class="row lbl">${pt("vet")}: ${esc(pet.vet || "-")}</div>
+    ${["vaccines","visits","notes"].map(cat => `<div class="sub"><b>${pt(cat)}</b>${entryList(pet, cat)}${entryForm(pet, cat)}</div>`).join("")}
+    <button class="danger" data-act="delpet" data-pet="${esc(pet.id)}">${pt("delPet")}</button>
+  </details>`;
+}
+function renderPets(){
+  $("pets").innerHTML = `<details class="panel" open><summary>${pt("petsTitle")}</summary>
+    <div class="legend">${pt("legend")}</div>
+    ${PETS.length ? PETS.map(petBlock).join("") : `<div class="row lbl">${pt("noPets")}</div>`}
+    <div class="item"><b>${pt("addPet")}</b>
+      <form data-form="pet" style="margin-top:8px">
+        <div class="grid2">
+          <input name="name" placeholder="${pt("name")}" required maxlength="40">
+          <select name="species"><option value="dog">${pt("dog")}</option><option value="cat">${pt("cat")}</option></select>
+          <input type="date" name="birth" aria-label="${pt("birth")}">
+          <input name="weight" placeholder="${pt("weight")}" inputmode="decimal" maxlength="6">
+          <input name="breed" placeholder="${pt("breed")}" maxlength="40">
+          <input name="vet" placeholder="${pt("vet")}" maxlength="80">
+        </div>
+        <button type="submit">${pt("save")}</button>
+      </form>
+    </div>
+    <div class="item">
+      <div class="bar2">
+        <button class="half" data-act="export">${pt("exp")}</button>
+        <label class="btnlike">${pt("imp")}<input type="file" id="impFile" accept=".json,application/json" hidden></label>
+      </div>
+      <p class="status" id="petMsg">${esc(petMsg)}</p>
+    </div>
+  </details>`;
+  petMsg = "";
+}
+function commit(msg){
+  if (!persistPets()) msg = pt("saveErr");
+  petMsg = msg || "";
+  renderPets();
+}
+function exportBackup(){
+  const blob = new Blob([JSON.stringify({ app: "patunela-pet-explorer", version: 1, exported: today(), pets: PETS }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "patunela-copia-mascotas-" + today() + ".json";
+  a.click();
+  petMsg = pt("expOk");
+  $("petMsg") && ($("petMsg").textContent = petMsg);
+}
+$("pets").addEventListener("toggle", e => {
+  const d = e.target; if (d && d.dataset && d.dataset.pet) openPets[d.dataset.pet] = d.open;
+}, true);
+$("pets").addEventListener("submit", e => {
+  const f = e.target; if (!f.dataset || !f.dataset.form) return;
+  e.preventDefault();
+  const fd = new FormData(f);
+  if (f.dataset.form === "pet") {
+    const newId = uid();
+    PETS.push({
+      id: newId, name: String(fd.get("name") || "").trim(),
+      species: fd.get("species") === "cat" ? "cat" : "dog",
+      birth: String(fd.get("birth") || ""), weight: String(fd.get("weight") || "").trim(),
+      breed: String(fd.get("breed") || "").trim(), vet: String(fd.get("vet") || "").trim(),
+      vaccines: [], visits: [], notes: []
+    });
+    openPets[newId] = true;
+    return commit(pt("saved"));
+  }
+  if (f.dataset.form === "entry") {
+    const pet = PETS.find(p => p.id === f.dataset.pet); if (!pet) return;
+    pet[f.dataset.cat].push({ id: uid(), date: String(fd.get("date") || today()), text: String(fd.get("text") || "").trim() });
+    openPets[pet.id] = true;
+    commit(pt("saved"));
+  }
+});
+$("pets").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act;
+  if (a === "delpet") {
+    if (!confirm(pt("confirmDelPet"))) return;
+    PETS = PETS.filter(p => p.id !== b.dataset.pet); delete openPets[b.dataset.pet];
+    return commit();
+  }
+  if (a === "delentry") {
+    const pet = PETS.find(p => p.id === b.dataset.pet); if (!pet) return;
+    pet[b.dataset.cat] = pet[b.dataset.cat].filter(x => x.id !== b.dataset.id);
+    openPets[pet.id] = true;
+    return commit();
+  }
+  if (a === "export") return exportBackup();
+});
+$("pets").addEventListener("change", e => {
+  if (e.target.id !== "impFile") return;
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(txt => {
+    const d = JSON.parse(txt);
+    if (!d || !Array.isArray(d.pets) || !d.pets.every(p => p && typeof p.id === "string" && typeof p.name === "string")) throw new Error("bad");
+    if (!confirm(pt("impConfirm"))) return;
+    PETS = d.pets.map(p => ({ id: p.id, name: p.name, species: p.species === "cat" ? "cat" : "dog", birth: p.birth || "", weight: p.weight || "", breed: p.breed || "", vet: p.vet || "", vaccines: p.vaccines || [], visits: p.visits || [], notes: p.notes || [] }));
+    commit(pt("impOk"));
+  }).catch(() => { petMsg = pt("impErr"); renderPets(); });
+});
+renderPets();
+
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+// Install card: Android/desktop Chrome get a button; iPhone gets the Share > Add to Home Screen hint.
+var deferredInstall = null, installedNow = false;
+var standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function installUI(){
+  const box = $("install");
+  if (typeof standalone !== "function") return;
+  if (standalone()) { box.hidden = true; return; }
+  $("tInstH").textContent = t("instH");
+  $("instBtn").textContent = t("instBtn");
+  if (installedNow) { $("tInstN").textContent = t("instOk"); $("instBtn").hidden = true; box.hidden = false; return; }
+  if (deferredInstall) { $("tInstN").textContent = t("instAndroid"); $("instBtn").hidden = false; box.hidden = false; return; }
+  if (isIos) { $("tInstN").textContent = t("instIos"); $("instBtn").hidden = true; box.hidden = false; return; }
+  box.hidden = true;
+}
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; installUI(); });
+window.addEventListener("appinstalled", () => { deferredInstall = null; installedNow = true; installUI(); });
+$("instBtn").addEventListener("click", () => {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  deferredInstall.userChoice.finally(() => { deferredInstall = null; installUI(); });
+});
+installUI();
+</script>
+</body>
+</html>
