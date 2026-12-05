@@ -6,6 +6,7 @@
 <title>Patunela Pet Explorer</title>
 <meta name="description" content="Parks, vets and local rules for dog and cat owners in the Netherlands.">
 <meta name="theme-color" content="#2f5d46">
+<meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -44,7 +45,7 @@ footer{font-size:13px;color:var(--mut);margin:18px 0 40px;line-height:1.5}
 form input,form select{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;box-sizing:border-box;margin:0}
 .small{width:auto;padding:6px 12px;font-size:13px}
 .danger{background:#a33;margin-top:12px}
-.sub{border-top:1px solid var(--line);padding:10px 0}
+.subsec{border-top:1px solid var(--line);padding:10px 0}
 .bar2{display:flex;gap:8px}
 .half{flex:1;text-align:center;display:block;cursor:pointer}
 .btnlike{background:var(--g);color:#fff;border-radius:999px;padding:11px 16px;font-size:15px;text-align:center;flex:1;cursor:pointer}
@@ -55,7 +56,7 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img id="logoImg" alt="Patunela" style="height:48px;width:auto;display:block"></div>
+    <div class="brand"><img id="logoImg" alt="Patunela" style="height:48px;width:auto;display:block;mix-blend-mode:multiply"></div>
     <div class="lang"><select id="lang" aria-label="Language"><option value="en">English</option><option value="nl">Nederlands</option></select></div>
   </header>
 
@@ -98,7 +99,7 @@ const I18N = {
     offH: "Offline use", offNot: "Not downloaded. This works only with a connection.",
     offCopy: "Offline copy saved: version {v} (saved {d}). Complete.",
     offUpd: "Offline copy: version {v} (saved {d}). Update available: {c}. Save again to update.",
-    dlBtn: "Save full directory on this device", dlNote: "Saving the directory lets you read it without signal. Phone numbers can be read offline, but calling needs a connection. Maps are not included.",
+    dlBtn: "Save full directory on this device", dlNote: "Saving the directory lets you read it without signal. Phone numbers can be read offline, but calling needs a connection. Maps are stored once the app has been opened online.",
     dlOk: "Saved. You can read the directory without signal.", dlFail: "Could not download. Check your connection and try again.", dlErr: "Could not save on this device (storage is blocked or full).",
     instH: "Install the app", instBtn: "Add Pet Explorer to my phone", instAndroid: "Install it on your home screen to open it like an app, also without signal.",
     instIos: "On iPhone: tap the Share button, then “Add to Home Screen”.", instOk: "Installed. Open Pet Explorer from your home screen.",
@@ -113,7 +114,7 @@ const I18N = {
     offH: "Offline gebruik", offNot: "Niet gedownload. Dit werkt alleen met verbinding.",
     offCopy: "Offline kopie opgeslagen: versie {v} (opgeslagen {d}). Compleet.",
     offUpd: "Offline kopie: versie {v} (opgeslagen {d}). Update beschikbaar: {c}. Sla opnieuw op om bij te werken.",
-    dlBtn: "Volledige map op dit apparaat opslaan", dlNote: "Door de map op te slaan, kun je hem zonder bereik lezen. Telefoonnummers zijn offline te lezen, maar bellen vereist een verbinding. Kaarten zijn niet inbegrepen.",
+    dlBtn: "Volledige map op dit apparaat opslaan", dlNote: "Door de map op te slaan, kun je hem zonder bereik lezen. Telefoonnummers zijn offline te lezen, maar bellen vereist een verbinding. Kaarten worden opgeslagen zodra de app een keer online is geopend.",
     dlOk: "Opgeslagen. Je kunt de map nu lezen zonder bereik.", dlFail: "Downloaden mislukt. Controleer je verbinding en probeer opnieuw.", dlErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol).",
     instH: "App installeren", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "Zet hem op je beginscherm om hem als app te openen, ook zonder bereik.",
     instIos: "Op iPhone: tik op de Deel-knop en daarna op “Zet op beginscherm”.", instOk: "Geïnstalleerd. Open Pet Explorer vanaf je beginscherm.",
@@ -133,7 +134,9 @@ let DATA = window.PE_DATA || null;
 if (!DATA) { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) DATA = s.data; } catch(e){} }
 
 function cities(){ return DATA ? DATA.cities.filter(c => demo || !c.demo) : []; }
-const badge = () => "";
+const badge = v => v ? "" : `<div><span class="badge">${t("notVer")}</span></div>`;
+// Dutch phone numbers written in a text (e.g. "013 540 0215", "0900 445 5555") become tap-to-call links.
+const telify = s => esc(s).replace(/(?<![\d+])(\+31[\s\d]{9,13}\d|0\d{2,3}[\s-]?\d{3}[\s-]?\d{3,4})(?!\d)/g, m => `<a href="tel:${m.replace(/[\s-]/g,"").replace(/^0/,"+31")}">${m}</a>`);
 const reviewed = r => `<div class="row lbl">${t("reviewed")}: ${esc(r || t("notYet"))}</div>`;
 const src = s => s && /^https:\/\//.test(s) ? `<div class="row"><a href="${esc(s)}" target="_blank" rel="noopener">${t("source")}</a></div>` : "";
 
@@ -172,7 +175,7 @@ function renderCity(){
       <div class="row">${esc(v.address)}</div>
       ${v.phone ? `<div class="row">${t("phone")} <a href="tel:${esc(v.phone.replace(/\s/g,""))}">${esc(v.phone)}</a> <span class="lbl">${t("callNote")}</span></div>` : ""}
       ${v.hours ? `<div class="row"><span class="lbl">${t("hours")}</span> ${esc(v.hours)}</div>` : ""}
-      <div class="row"><span class="lbl">${t("emerg")}</span> ${esc(v.emergency || t("notConf"))}</div>
+      <div class="row"><span class="lbl">${t("emerg")}</span> ${telify(v.emergency || t("notConf"))}</div>
       ${src(v.source)}${reviewed(v.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noVets")}</div>`;
   const rules = c.rules.map(r => `
@@ -182,7 +185,8 @@ function renderCity(){
     </div>`).join("") || `<div class="item lbl">${t("noRules")}</div>`;
   $("content").innerHTML = `
     <details class="panel" open><summary>${t("parks")}</summary>${parks}</details>
-    <details class="panel"><summary>${t("vets")}</summary>${vets}</details>`;
+    <details class="panel"><summary>${t("vets")}</summary>${vets}</details>
+    <details class="panel"><summary>${t("rules")}</summary>${rules}</details>`;
   try { localStorage.setItem("pe_city", c.id); } catch(e){}
 }
 
@@ -264,7 +268,7 @@ function petBlock(pet){
     <summary style="padding:8px 0;font-weight:700;color:var(--g)">${esc(pet.name)} · ${pet.species === "cat" ? pt("cat") : pt("dog")}</summary>
     <div class="row lbl">${pt("birth")}: ${esc(pet.birth || "-")} · ${pt("weight")}: ${esc(pet.weight || "-")}${pet.breed ? " · " + esc(pet.breed) : ""}</div>
     <div class="row lbl">${pt("vet")}: ${esc(pet.vet || "-")}</div>
-    ${["vaccines","visits","notes"].map(cat => `<div class="sub"><b>${pt(cat)}</b>${entryList(pet, cat)}${entryForm(pet, cat)}</div>`).join("")}
+    ${["vaccines","visits","notes"].map(cat => `<div class="subsec"><b>${pt(cat)}</b>${entryList(pet, cat)}${entryForm(pet, cat)}</div>`).join("")}
     <button class="danger" data-act="delpet" data-pet="${esc(pet.id)}">${pt("delPet")}</button>
   </details>`;
 }
