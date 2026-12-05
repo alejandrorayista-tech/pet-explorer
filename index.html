@@ -169,7 +169,7 @@ function renderCity(){
       <div class="row">${esc(tx(p,"address"))}</div>
       <div class="row">${esc(tx(p,"summary"))}</div>
       <div class="row"><span class="lbl">${t("dogs")}</span> ${esc(tx(p,"dogs"))}</div>
-      ${p.map ? `<img src="${esc((window.PE_MAPS && window.PE_MAPS[p.map]) || p.map)}" alt="${esc(p.name)} map" style="width:100%;border-radius:10px;margin-top:8px" loading="lazy"><div class="row lbl">${t("mapNote")} <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.name + ", " + c.name)}" target="_blank" rel="noopener">${t("gmaps")}</a>${c.officialMap && /^https:\/\//.test(c.officialMap) ? ` · <a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}</a>` : ""}</div>` : ""}
+      ${p.map ? `<img src="${esc((window.PE_MAPS && window.PE_MAPS[p.map]) || p.map)}" alt="${esc(p.name)} map" style="width:100%;border-radius:10px;margin-top:8px" loading="lazy"><div class="row lbl">${t("mapNote")} <a href="${p.gmaps && /^https:\/\//.test(p.gmaps) ? esc(p.gmaps) : "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(p.name + ", " + c.name)}" target="_blank" rel="noopener">${t("gmaps")}</a>${c.officialMap && /^https:\/\//.test(c.officialMap) ? ` · <a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}</a>` : ""}</div>` : ""}
       ${src(p.source)}${reviewed(p.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noParks")}</div>`;
   const vets = c.vets.map(v => `

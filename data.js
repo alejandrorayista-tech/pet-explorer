@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-06-2",
+  "version": "2026-12-06-3",
   "updated": "2026-12-06",
   "cities": [
     {
@@ -75,7 +75,8 @@ window.PE_DATA = {
           "summary": "Inside the built-up area dogs must in principle be on a leash, except in off-leash zones chosen by the city (see the official map). Dog waste must be picked up everywhere in Tilburg.",
           "summary_nl": "Binnen de bebouwde kom moeten honden in principe aangelijnd zijn, behalve in losloopzones die de gemeente heeft aangewezen (zie de officiële kaart). In heel Tilburg moet hondenpoep worden opgeruimd.",
           "source": "https://www.tilburg.nl/inwoners/belastingen/hondenbelasting/",
-          "reviewed": "2026-12-06"
+          "reviewed": "2026-12-06",
+          "verified": true
         }
       ],
       "officialMap": "https://tilburg.maps.arcgis.com/apps/instant/basic/index.html?appid=786eb69156474bb19dc6443136a75a21"
@@ -89,15 +90,16 @@ window.PE_DATA = {
           "id": "mastbos",
           "name": "Mastbos (north part)",
           "map": "mapas/mastbos-orientativo.webp",
-          "address": "Between Duivelsbruglaan and Huisdreef, Breda",
+          "address": "Between Duivelsbruglaan, Bouvignedreef and Huisdreef, Breda",
           "summary": "Large historic forest with a castle next to it.",
-          "dogs": "Off-leash area in the marked red zone of the north part, with a dog pond and a dog route.",
-          "verified": false,
-          "source": "",
-          "reviewed": "2026-12-03",
+          "dogs": "Off-leash area in the north part, between Duivelsbruglaan, Bouvignedreef and Huisdreef (about 82 ha, not fenced), with the Snuffelroute (4 km) and a dog pond. Your dog must come when called. Keep it on a leash at car parks and road crossings, and everywhere south of Bouvignedreef.",
+          "verified": true,
+          "source": "https://www.breda.nl/honden-uitlaten",
+          "reviewed": "2026-12-06",
           "summary_nl": "Groot historisch bos met een kasteel ernaast.",
-          "dogs_nl": "Losloopgebied in de gemarkeerde rode zone van het noordelijke deel, met een hondenvijver en een hondenroute.",
-          "address_nl": "Tussen de Duivelsbruglaan en de Huisdreef, Breda"
+          "dogs_nl": "Losloopgebied in het noordelijke deel, tussen de Duivelsbruglaan, de Bouvignedreef en de Huisdreef (ongeveer 82 ha, niet omheind), met de Snuffelroute (4 km) en een hondenvijver. Je hond moet onder appel staan. Houd hem aangelijnd bij parkeerplaatsen en oversteken, en overal ten zuiden van de Bouvignedreef.",
+          "address_nl": "Tussen de Duivelsbruglaan, de Bouvignedreef en de Huisdreef, Breda",
+          "gmaps": "https://www.google.com/maps/search/?api=1&query=Snuffelroute+Mastbos+Breda"
         },
         {
           "id": "valkenberg",
@@ -105,13 +107,14 @@ window.PE_DATA = {
           "map": "mapas/valkenberg-orientativo.webp",
           "address": "Near Breda station, Willemstraat and Kennedylaan, Breda",
           "summary": "Central city park with a large pond and the Valkenberg castle.",
-          "dogs": "Dogs on leash along the marked recommended route. No dogs in the playground (Speeltuin).",
-          "verified": false,
-          "source": "",
-          "reviewed": "2026-12-03",
+          "dogs": "Dogs are welcome but must be on a leash (Breda's rule inside the built-up area). Pick up dog waste. No dogs in the playground. There are ducks and swans by the water: keep your dog close.",
+          "verified": true,
+          "source": "https://www.breda.nl/honden-uitlaten",
+          "reviewed": "2026-12-06",
           "summary_nl": "Centraal stadspark met een grote vijver en het kasteel Valkenberg.",
-          "dogs_nl": "Honden aangelijnd op de aangegeven aanbevolen route. Geen honden in de speeltuin.",
-          "address_nl": "Bij station Breda, Willemstraat en Kennedylaan, Breda"
+          "dogs_nl": "Honden zijn welkom maar moeten aangelijnd zijn (regel van Breda binnen de bebouwde kom). Ruim hondenpoep op. Geen honden in de speeltuin. Bij het water zitten eenden en zwanen: houd je hond dichtbij.",
+          "address_nl": "Bij station Breda, Willemstraat en Kennedylaan, Breda",
+          "gmaps": "https://maps.app.goo.gl/AydGDKZorgM4sTWe7"
         },
         {
           "id": "asterdplas",
@@ -151,9 +154,11 @@ window.PE_DATA = {
           "summary": "Dogs must be kept on a leash and dog waste must be picked up everywhere, except in officially designated off-leash areas (for example Rietdijk by the Asterdplas).",
           "summary_nl": "Honden moeten overal aangelijnd zijn en hondenpoep moet worden opgeruimd, behalve in officieel aangewezen losloopgebieden (bijvoorbeeld de Rietdijk bij de Asterdplas).",
           "source": "https://lokaleregelgeving.overheid.nl/CVDR762814",
-          "reviewed": "2026-12-06"
+          "reviewed": "2026-12-06",
+          "verified": true
         }
-      ]
+      ],
+      "officialMap": "https://experience.arcgis.com/experience/0f0cdd61ebe94e8fb5438438f8254fd4"
     },
     {
       "id": "amsterdam",
@@ -208,14 +213,14 @@ window.PE_DATA = {
           "name": "Medisch Centrum voor Dieren (AniCura MCD)",
           "address": "Isolatorweg 45, 1014 AS Amsterdam",
           "phone": "+31 20 740 0600",
-          "web": "https://mcvoordieren.nl",
-          "hours": "Opening hours not confirmed: call before visiting.",
-          "emergency": "Emergency clinic for evenings, nights and weekends (it covers other vets in Amsterdam). Call 020 740 0600 first.",
-          "verified": false,
-          "source": "https://mcvoordieren.nl/spoed/spoedkliniek/",
-          "reviewed": "2026-12-05",
-          "hours_nl": "Openingstijden niet bevestigd: bel voordat je langsgaat.",
-          "emergency_nl": "Spoedkliniek voor 's avonds, 's nachts en in het weekend (ook voor andere dierenartsen in Amsterdam). Bel eerst 020 740 0600."
+          "web": "https://www.anicura.nl/klinieken/noord-holland/mcd/",
+          "hours": "Specialist referral clinic 09:00–18:00, appointments only with a referral from your own vet.",
+          "emergency": "Emergency clinic open 24/7: 020 740 0600. During the day, emergencies only with a referral.",
+          "verified": true,
+          "source": "https://www.anicura.nl/klinieken/noord-holland/mcd/",
+          "reviewed": "2026-12-06",
+          "hours_nl": "Specialistische verwijskliniek 09:00–18:00, afspraak alleen met verwijzing van je eigen dierenarts.",
+          "emergency_nl": "Spoedkliniek 24/7 open: 020 740 0600. Overdag spoed alleen op verwijzing."
         }
       ],
       "rules": [],
@@ -285,7 +290,18 @@ window.PE_DATA = {
           "emergency_nl": "Buiten openingstijden: 010 420 6666 (AniCura Ommoord-Hillegersberg). Van 22:00 tot 08:30 gaan de gesprekken naar de dienstdoende dierenarts."
         }
       ],
-      "rules": [],
+      "rules": [
+        {
+          "id": "rotterdam-leash",
+          "title": "Leash and dog waste",
+          "title_nl": "Aanlijnen en hondenpoep",
+          "summary": "Everywhere in Rotterdam dogs must be on a leash, except in off-leash zones marked with signs. Pick up dog waste straight away, except in zones with signs saying you don't have to. No dogs on playgrounds or in sandpits. Fines apply. The zones are on the official map.",
+          "summary_nl": "Overal in Rotterdam moeten honden aangelijnd zijn, behalve in losloopzones met borden. Ruim hondenpoep meteen op, behalve in zones met borden dat het niet hoeft. Geen honden op speelplaatsen of in zandbakken. Er staan boetes op. De zones staan op de officiële kaart.",
+          "verified": true,
+          "source": "https://www.rotterdam.nl/honden",
+          "reviewed": "2026-12-06"
+        }
+      ],
       "officialMap": "https://kaartlaag.rotterdam.nl/hondenuitlaatzones"
     },
     {
@@ -305,7 +321,8 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Groot stadspark in het zuiden van Den Haag.",
           "dogs_nl": "Gegevens van de gemeente: het hele jaar losloopgebied tussen de Doorenbosheuvel en de Marie Heinenweg, in het Landengebied (Noord-Europa) en achter restaurant Parkoers. Geen honden in het rosarium, de vasteplantentuin, de waterspeeltuin en ligweide, de westelijke speeltuin en Ot en Sien.",
-          "address_nl": "Zuiderpark, Den Haag (bij de Marie Heinenweg)"
+          "address_nl": "Zuiderpark, Den Haag (bij de Marie Heinenweg)",
+          "gmaps": "https://maps.app.goo.gl/idCMTJKKktWijv4u7"
         },
         {
           "id": "scheveningse-bosjes",
@@ -319,7 +336,8 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Bospark tussen het centrum en Scheveningen.",
           "dogs_nl": "Gegevens van de gemeente: meerdere losloopzones het hele jaar, bijvoorbeeld tussen de Koninginnegracht en de Aletta Jacobsweg, tussen de Hogeweg en de Prof. B.M. Teldersweg, bij de Belvedère en tussen de Duinweg en de Waterpartij. Eén gebied aan de kant van de Teldersweg is hondvrij.",
-          "address_nl": "Tussen de Koninginnegracht, de Prof. B.M. Teldersweg en de Scheveningseweg, Den Haag"
+          "address_nl": "Tussen de Koninginnegracht, de Prof. B.M. Teldersweg en de Scheveningseweg, Den Haag",
+          "gmaps": "https://maps.app.goo.gl/XKsoLyvHPuuvLd1CA"
         },
         {
           "id": "madestein",
@@ -378,7 +396,8 @@ window.PE_DATA = {
           "source": "https://www.utrecht.nl/hondenuitlaten/",
           "reviewed": "2026-12-05",
           "summary_nl": "Groot nieuw stadspark tussen Leidsche Rijn en Vleuten-De Meern.",
-          "dogs_nl": "Regel van de gemeente: honden moeten in het park aangelijnd zijn. Loslopen alleen op de aangegeven hondenspeelweiden."
+          "dogs_nl": "Regel van de gemeente: honden moeten in het park aangelijnd zijn. Loslopen alleen op de aangegeven hondenspeelweiden.",
+          "gmaps": "https://maps.app.goo.gl/K1mWYcURdEM5EMSa8"
         },
         {
           "id": "amelisweerd",
@@ -392,7 +411,8 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Historisch landgoed met oud bos langs de Kromme Rijn.",
           "dogs_nl": "Regel van de gemeente: honden moeten in dit natuurgebied aangelijnd zijn, omdat er dassen, vossen, eekhoorns en hazen leven.",
-          "address_nl": "Landgoed Amelisweerd, ten oosten van Utrecht, langs de Kromme Rijn"
+          "address_nl": "Landgoed Amelisweerd, ten oosten van Utrecht, langs de Kromme Rijn",
+          "gmaps": "https://maps.app.goo.gl/GqoPvixYJ43WPkkd7"
         },
         {
           "id": "griftpark",
@@ -400,12 +420,12 @@ window.PE_DATA = {
           "map": "mapas/griftpark-orientativo.webp",
           "address": "Van Swindenstraat 129, Utrecht",
           "summary": "City park in Utrecht-Noordoost.",
-          "dogs": "City-wide rules apply: dogs on a leash in parks, off-leash only on signed dog play meadows, no dogs on playgrounds or in sandpits. The park page does not list dog areas; check the signs.",
-          "verified": false,
-          "source": "https://www.utrecht.nl/griftpark",
-          "reviewed": "2026-12-05",
+          "dogs": "Dogs on a leash in the park (Utrecht rule for parks). Off-leash only on the signed dog play meadow (hondenspeelweide) on the north-west side, by Stieltjesstraat, if your dog listens well. No dogs on playgrounds or in sandpits. Pick up dog waste, except in signed dog toilets.",
+          "verified": true,
+          "source": "https://www.utrecht.nl/wonen-en-leven/parken-en-groen/dieren/huisdieren/honden-uitlaten",
+          "reviewed": "2026-12-06",
           "summary_nl": "Stadspark in Utrecht-Noordoost.",
-          "dogs_nl": "De regels voor de hele stad gelden: honden aangelijnd in parken, loslopen alleen op aangegeven hondenspeelweiden, geen honden op speelplaatsen of in zandbakken. De parkpagina noemt geen hondengebieden; let op de borden."
+          "dogs_nl": "Honden aangelijnd in het park (regel van Utrecht voor parken). Loslopen alleen op de aangegeven hondenspeelweide aan de noordwestkant, bij de Stieltjesstraat, als je hond goed luistert. Geen honden op speelplaatsen of in zandbakken. Ruim hondenpoep op, behalve in aangegeven hondentoiletten."
         }
       ],
       "vets": [
@@ -433,7 +453,8 @@ window.PE_DATA = {
           "summary_nl": "Honden aangelijnd in de bebouwde kom en in gemeentelijke parken en recreatiegebieden. Loslopen alleen op aangegeven hondenspeelweiden of losloopgebieden. Geen honden op speelplaatsen, in zandbakken, op speelweiden, op begraafplaatsen of in het Julianapark. Ruim hondenpoep op.",
           "title_nl": "Aanlijnplicht"
         }
-      ]
+      ],
+      "officialMap": "https://gu-geo.maps.arcgis.com/apps/instant/sidebar/index.html?appid=b596ed8e5efb49ceaf0dda5559f0a082"
     },
     {
       "id": "eindhoven",
@@ -451,7 +472,8 @@ window.PE_DATA = {
           "source": "https://data.overheid.nl/dataset/22470-hondenlosloopterreinen",
           "reviewed": "2026-12-05",
           "summary_nl": "Park rond een meer in de wijk Meerhoven.",
-          "dogs_nl": "Volgens open data van de gemeente zijn er meerdere hondenlosloopterreinen in het park. Volg de borden ter plaatse."
+          "dogs_nl": "Volgens open data van de gemeente zijn er meerdere hondenlosloopterreinen in het park. Volg de borden ter plaatse.",
+          "gmaps": "https://maps.app.goo.gl/F1xZ8HcGtwKT2uj16"
         },
         {
           "id": "henri-dunantpark",
@@ -464,7 +486,8 @@ window.PE_DATA = {
           "source": "https://data.overheid.nl/dataset/22470-hondenlosloopterreinen",
           "reviewed": "2026-12-05",
           "summary_nl": "Buurtpark in Woensel.",
-          "dogs_nl": "Volgens open data van de gemeente is er een hondenlosloopterrein (ongeveer 3.400 m²) in het park. Volg de borden ter plaatse."
+          "dogs_nl": "Volgens open data van de gemeente is er een hondenlosloopterrein (ongeveer 3.400 m²) in het park. Volg de borden ter plaatse.",
+          "gmaps": "https://maps.app.goo.gl/UPjU5p3T8YomYPBp8"
         },
         {
           "id": "philips-van-lenneppark",
