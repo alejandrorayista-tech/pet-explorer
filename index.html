@@ -50,7 +50,12 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 .half{flex:1;text-align:center;display:block;cursor:pointer}
 .btnlike{background:var(--g);color:#fff;border-radius:999px;padding:11px 16px;font-size:15px;text-align:center;flex:1;cursor:pointer}
 .sos{background:#fff4f2;border:1px solid #efc9c2;border-radius:14px;margin:12px 0;padding:12px 14px}
-.sos h2{margin:0 0 8px;font-size:18px;color:#8a2a1c}
+.sos{padding:0 14px}
+.sos>summary{list-style:none;cursor:pointer;padding:14px 0;font-size:17px;font-weight:700;color:#8a2a1c;display:flex;justify-content:space-between;align-items:center}
+.sos>summary::-webkit-details-marker{display:none}
+.sos>summary::after{content:"+";font-size:22px;line-height:1}
+.sos[open]>summary::after{content:"−"}
+.sosbody{padding-bottom:12px}
 .sos .call{display:block;background:#b3361f;color:#fff;text-decoration:none;border-radius:999px;padding:12px 16px;text-align:center;font-weight:700;margin:8px 0}
 .sos .call.alt{background:#fff;color:#8a2a1c;border:1px solid #b3361f}
 .sos ol{margin:6px 0 0 18px;padding:0}
@@ -92,9 +97,9 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
   <footer id="tFoot"></footer>
 </div>
 
-<script src="logo.js?v=9"></script>
-<script src="mapas.js?v=9"></script>
-<script src="data.js?v=9"></script>
+<script src="logo.js?v=10"></script>
+<script src="mapas.js?v=10"></script>
+<script src="data.js?v=10"></script>
 <script>
 const I18N = {
   en: {
@@ -198,10 +203,11 @@ function renderSos(c){
   const vets = c.vets.map(v => v.sosPhone
     ? `<a class="call" href="${telHref(v.sosPhone)}">📞 ${st("vet")} · ${esc(v.sosPhone)}</a><div class="row lbl">${esc(v.name)}: ${esc(tx(v,"emergency"))}</div>`
     : `<div class="row">${st("noDirect")} ${telify(tx(v,"emergency"))}</div>`).join("");
-  box.innerHTML = `<section class="sos"><h2>🚨 ${st("h")} · ${esc(c.name)}</h2>${vets}
+  const wasOpen = !!(box.querySelector("details.sos") || {}).open;
+  box.innerHTML = `<details class="sos"${wasOpen ? " open" : ""}><summary>🚨 ${st("h")} · ${esc(c.name)}</summary><div class="sosbody">${vets}
     <a class="call alt" href="tel:144">${st("red")}</a>
     <details><summary><b>${st("lostH")}</b></summary><ol><li>${st("lost1")}</li><li>${st("lost2")}</li><li>${st("lost3")}</li></ol></details>
-    <div class="row lbl">${t("source")}: RVO · Rijksoverheid · Amivedi</div></section>`;
+    <div class="row lbl">${t("source")}: RVO · Rijksoverheid · Amivedi</div></div></details>`;
 }
 
 function renderCity(){
