@@ -77,15 +77,19 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 
   <div id="sos"></div>
 
+  <details class="panel" id="install" hidden>
+    <summary id="tInstH"></summary>
+    <p class="row" id="tInstWhy"></p>
+    <button id="instBtn" hidden></button>
+    <p class="status" id="tInstN"></p>
+    <div class="row"><b>Android</b>: <span id="tInstA"></span></div>
+    <div class="row" style="padding-bottom:12px"><b>iPhone</b>: <span id="tInstI"></span></div>
+  </details>
+
   <div id="content"></div>
 
   <div id="pets"></div>
 
-  <div class="offline" id="install" hidden>
-    <strong id="tInstH"></strong>
-    <p class="status" id="tInstN"></p>
-    <button id="instBtn" hidden></button>
-  </div>
 
   <div class="offline">
     <strong id="tOffH"></strong>
@@ -97,9 +101,9 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
   <footer id="tFoot"></footer>
 </div>
 
-<script src="logo.js?v=12"></script>
-<script src="mapas.js?v=12"></script>
-<script src="data.js?v=12"></script>
+<script src="logo.js?v=13"></script>
+<script src="mapas.js?v=13"></script>
+<script src="data.js?v=13"></script>
 <script>
 const I18N = {
   en: {
@@ -113,8 +117,8 @@ const I18N = {
     offUpd: "Offline copy: version {v} (saved {d}). Update available: {c}. Save again to update.",
     dlBtn: "Save full directory on this device", dlNote: "Saving the directory lets you read it without signal. Phone numbers can be read offline, but calling needs a connection. Maps are stored once the app has been opened online.",
     dlOk: "Saved. You can read the directory without signal.", dlFail: "Could not download. Check your connection and try again.", dlErr: "Could not save on this device (storage is blocked or full).",
-    instH: "Install the app", instBtn: "Add Pet Explorer to my phone", instAndroid: "Install it on your home screen to open it like an app, also without signal.",
-    instIos: "On iPhone: tap the Share button, then “Add to Home Screen”.", instOk: "Installed. Open Pet Explorer from your home screen.",
+    instH: "📲 Put Pet Explorer on your phone", instBtn: "Add Pet Explorer to my phone", instAndroid: "", instWhy: "Add it to your home screen once and it opens like an app, whenever you want: no need to scan the QR code again. After the first time it also works without signal.", instStepBtn: "tap the button above, or ", instStepA: "open the Chrome menu (⋮) and choose “Install app” / “Add to Home screen”.",
+    instIos: "in Safari tap the Share button (square with arrow), then “Add to Home Screen”.", instOk: "Installed. Open Pet Explorer from your home screen.",
     foot: "Check local rules and posted signs before you go. Call the clinic before visiting. Information is reviewed manually; the date shown on each entry is the last review."
   },
   nl: {
@@ -128,8 +132,8 @@ const I18N = {
     offUpd: "Offline kopie: versie {v} (opgeslagen {d}). Update beschikbaar: {c}. Sla opnieuw op om bij te werken.",
     dlBtn: "Volledige map op dit apparaat opslaan", dlNote: "Door de map op te slaan, kun je hem zonder bereik lezen. Telefoonnummers zijn offline te lezen, maar bellen vereist een verbinding. Kaarten worden opgeslagen zodra de app een keer online is geopend.",
     dlOk: "Opgeslagen. Je kunt de map nu lezen zonder bereik.", dlFail: "Downloaden mislukt. Controleer je verbinding en probeer opnieuw.", dlErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol).",
-    instH: "App installeren", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "Zet hem op je beginscherm om hem als app te openen, ook zonder bereik.",
-    instIos: "Op iPhone: tik op de Deel-knop en daarna op “Zet op beginscherm”.", instOk: "Geïnstalleerd. Open Pet Explorer vanaf je beginscherm.",
+    instH: "📲 Zet Pet Explorer op je telefoon", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "", instWhy: "Zet hem één keer op je beginscherm en hij opent als een app, wanneer je maar wilt: je hoeft de QR-code niet opnieuw te scannen. Na de eerste keer werkt hij ook zonder bereik.", instStepBtn: "tik op de knop hierboven, of ", instStepA: "open het Chrome-menu (⋮) en kies “App installeren” / “Toevoegen aan startscherm”.",
+    instIos: "tik in Safari op de Deel-knop (vierkant met pijl) en daarna op “Zet op beginscherm”.", instOk: "Geïnstalleerd. Open Pet Explorer vanaf je beginscherm.",
     foot: "Controleer lokale regels en bebording voordat je gaat. Bel de kliniek voordat je langsgaat. De informatie wordt handmatig gecontroleerd; de datum bij elk item is de laatste controle."
   }
 };
@@ -346,11 +350,13 @@ function installUI(){
   if (typeof standalone !== "function") return;
   if (standalone()) { box.hidden = true; return; }
   $("tInstH").textContent = t("instH");
+  $("tInstWhy").textContent = t("instWhy");
+  $("tInstA").textContent = (deferredInstall ? t("instStepBtn") : "") + t("instStepA");
+  $("tInstI").textContent = t("instIos");
   $("instBtn").textContent = t("instBtn");
-  if (installedNow) { $("tInstN").textContent = t("instOk"); $("instBtn").hidden = true; box.hidden = false; return; }
-  if (deferredInstall) { $("tInstN").textContent = t("instAndroid"); $("instBtn").hidden = false; box.hidden = false; return; }
-  if (isIos) { $("tInstN").textContent = t("instIos"); $("instBtn").hidden = true; box.hidden = false; return; }
-  box.hidden = true;
+  $("instBtn").hidden = !deferredInstall;
+  $("tInstN").textContent = installedNow ? t("instOk") : "";
+  box.hidden = false;
 }
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; installUI(); });
 window.addEventListener("appinstalled", () => { deferredInstall = null; installedNow = true; installUI(); });
