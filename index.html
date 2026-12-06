@@ -77,15 +77,6 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 
   <div id="sos"></div>
 
-  <details class="panel" id="install" hidden>
-    <summary id="tInstH"></summary>
-    <p class="row" id="tInstWhy"></p>
-    <button id="instBtn" hidden></button>
-    <p class="status" id="tInstN"></p>
-    <div class="row"><b>Android</b>: <span id="tInstA"></span></div>
-    <div class="row" style="padding-bottom:12px"><b>iPhone</b>: <span id="tInstI"></span></div>
-  </details>
-
   <div id="content"></div>
 
   <div id="pets"></div>
@@ -96,14 +87,22 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
     <p class="status" id="offStatus"></p>
     <button id="dl"></button>
     <p class="status" id="tOffN"></p>
+    <div class="subsec" id="install" hidden>
+      <strong id="tInstH"></strong>
+      <p class="status" id="tInstWhy"></p>
+      <button id="instBtn" hidden></button>
+      <p class="status" id="tInstN"></p>
+      <div class="row"><b>Android</b>: <span id="tInstA"></span></div>
+      <div class="row"><b>iPhone</b>: <span id="tInstI"></span></div>
+    </div>
   </div>
 
   <footer id="tFoot"></footer>
 </div>
 
-<script src="logo.js?v=13"></script>
-<script src="mapas.js?v=13"></script>
-<script src="data.js?v=13"></script>
+<script src="logo.js?v=14"></script>
+<script src="mapas.js?v=14"></script>
+<script src="data.js?v=14"></script>
 <script>
 const I18N = {
   en: {
@@ -117,7 +116,7 @@ const I18N = {
     offUpd: "Offline copy: version {v} (saved {d}). Update available: {c}. Save again to update.",
     dlBtn: "Save full directory on this device", dlNote: "Saving the directory lets you read it without signal. Phone numbers can be read offline, but calling needs a connection. Maps are stored once the app has been opened online.",
     dlOk: "Saved. You can read the directory without signal.", dlFail: "Could not download. Check your connection and try again.", dlErr: "Could not save on this device (storage is blocked or full).",
-    instH: "📲 Put Pet Explorer on your phone", instBtn: "Add Pet Explorer to my phone", instAndroid: "", instWhy: "Add it to your home screen once and it opens like an app, whenever you want: no need to scan the QR code again. After the first time it also works without signal.", instStepBtn: "tap the button above, or ", instStepA: "open the Chrome menu (⋮) and choose “Install app” / “Add to Home screen”.",
+    instH: "📲 Or put Pet Explorer on your phone", instBtn: "Add Pet Explorer to my phone", instAndroid: "", instWhy: "Add it to your home screen once and it opens like an app, whenever you want: no need to scan the QR code again. After the first time it also works without signal.", instStepBtn: "tap the button above, or ", instStepA: "open the Chrome menu (⋮) and choose “Install app” / “Add to Home screen”.",
     instIos: "in Safari tap the Share button (square with arrow), then “Add to Home Screen”.", instOk: "Installed. Open Pet Explorer from your home screen.",
     foot: "Check local rules and posted signs before you go. Call the clinic before visiting. Information is reviewed manually; the date shown on each entry is the last review."
   },
@@ -132,7 +131,7 @@ const I18N = {
     offUpd: "Offline kopie: versie {v} (opgeslagen {d}). Update beschikbaar: {c}. Sla opnieuw op om bij te werken.",
     dlBtn: "Volledige map op dit apparaat opslaan", dlNote: "Door de map op te slaan, kun je hem zonder bereik lezen. Telefoonnummers zijn offline te lezen, maar bellen vereist een verbinding. Kaarten worden opgeslagen zodra de app een keer online is geopend.",
     dlOk: "Opgeslagen. Je kunt de map nu lezen zonder bereik.", dlFail: "Downloaden mislukt. Controleer je verbinding en probeer opnieuw.", dlErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol).",
-    instH: "📲 Zet Pet Explorer op je telefoon", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "", instWhy: "Zet hem één keer op je beginscherm en hij opent als een app, wanneer je maar wilt: je hoeft de QR-code niet opnieuw te scannen. Na de eerste keer werkt hij ook zonder bereik.", instStepBtn: "tik op de knop hierboven, of ", instStepA: "open het Chrome-menu (⋮) en kies “App installeren” / “Toevoegen aan startscherm”.",
+    instH: "📲 Of zet Pet Explorer op je telefoon", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "", instWhy: "Zet hem één keer op je beginscherm en hij opent als een app, wanneer je maar wilt: je hoeft de QR-code niet opnieuw te scannen. Na de eerste keer werkt hij ook zonder bereik.", instStepBtn: "tik op de knop hierboven, of ", instStepA: "open het Chrome-menu (⋮) en kies “App installeren” / “Toevoegen aan startscherm”.",
     instIos: "tik in Safari op de Deel-knop (vierkant met pijl) en daarna op “Zet op beginscherm”.", instOk: "Geïnstalleerd. Open Pet Explorer vanaf je beginscherm.",
     foot: "Controleer lokale regels en bebording voordat je gaat. Bel de kliniek voordat je langsgaat. De informatie wordt handmatig gecontroleerd; de datum bij elk item is de laatste controle."
   }
