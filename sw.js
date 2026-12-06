@@ -1,7 +1,7 @@
 // Pet Explorer service worker: makes the app installable and lets it open without a connection.
 // Only works when the site is served over HTTPS (not when the file is opened directly).
 // Bump CACHE when any file changes so phones pick up the new version.
-const CACHE = "pet-explorer-v8";
+const CACHE = "pet-explorer-v9";
 const SHELL = [
   "./", "./index.html", "./data.js", "./logo.js", "./mapas.js", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png",
@@ -22,7 +22,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(e.request, { cache: "no-cache" }).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
       return res;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("./index.html")))
