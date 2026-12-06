@@ -30,7 +30,7 @@ select option{color:var(--ink);background:#fff}
 summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;color:var(--g);font-size:17px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;color:var(--mut)}
-details[open] summary::after{content:"–"}
+details[open]>summary::after{content:"–"}
 .item{border-top:1px solid var(--line);padding:12px 0}
 .item b{font-size:16px}
 .row{font-size:14px;margin-top:4px}
@@ -97,9 +97,9 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
   <footer id="tFoot"></footer>
 </div>
 
-<script src="logo.js?v=11"></script>
-<script src="mapas.js?v=11"></script>
-<script src="data.js?v=11"></script>
+<script src="logo.js?v=12"></script>
+<script src="mapas.js?v=12"></script>
+<script src="data.js?v=12"></script>
 <script>
 const I18N = {
   en: {
