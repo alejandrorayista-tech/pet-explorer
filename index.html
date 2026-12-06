@@ -140,7 +140,23 @@ const telify = s => esc(s).replace(/(?<![\d+])(\+31[\s\d]{9,13}\d|0\d{2,3}[\s-]?
 // Text of an entry in the chosen language (Dutch field when present, English otherwise).
 const tx = (x, f) => (L === "nl" && x[f + "_nl"]) || x[f] || "";
 const reviewed = r => `<div class="row lbl">${t("reviewed")}: ${esc(r || t("notYet"))}</div>`;
-const src = s => s && /^https:\/\//.test(s) ? `<div class="row"><a href="${esc(s)}" target="_blank" rel="noopener">${t("source")}</a></div>` : "";
+// Source shown as plain text (who published it), not as a link.
+const SRC_NAMES = [
+  [/tilburg\.maps\.arcgis\.com/, {en:"Gemeente Tilburg (official dog map)", nl:"Gemeente Tilburg (officiële hondenkaart)"}],
+  [/kaartlaag\.rotterdam\.nl/, {en:"Gemeente Rotterdam (official dog map)", nl:"Gemeente Rotterdam (officiële hondenkaart)"}],
+  [/maps\.amsterdam\.nl/, {en:"Gemeente Amsterdam (official dog map)", nl:"Gemeente Amsterdam (officiële hondenkaart)"}],
+  [/data\.overheid\.nl\/dataset\/hondengebieden/, "Gemeente Den Haag (open data)"],
+  [/data\.overheid\.nl\/dataset\/22470|data\.eindhoven\.nl/, "Gemeente Eindhoven (open data)"],
+  [/lokaleregelgeving\.overheid\.nl/, {en:"Gemeente Breda (local regulations)", nl:"Gemeente Breda (lokale regelgeving)"}],
+  [/(^|\.)tilburg\.nl$/, "Gemeente Tilburg"], [/(^|\.)breda\.nl$/, "Gemeente Breda"], [/(^|\.)rotterdam\.nl$/, "Gemeente Rotterdam"],
+  [/(^|\.)denhaag\.nl$/, "Gemeente Den Haag"], [/(^|\.)utrecht\.nl$/, "Gemeente Utrecht"], [/(^|\.)amsterdam\.nl$/, "Gemeente Amsterdam"],
+  [/anicura\.nl/, "AniCura"], [/dierenziekenhuiseindhoven\.nl/, "Dierenziekenhuis Eindhoven"], [/diergeneeskunde\.nl/, "Diergeneeskunde.nl"],
+  [/rvo\.nl/, "RVO (Rijksdienst voor Ondernemend Nederland)"], [/nhnieuws\.nl/, "NH Nieuws"]
+];
+const srcName = s => { let h; try { h = new URL(s).hostname; } catch(e) { return ""; }
+  const m = SRC_NAMES.find(([re]) => re.test(re.source.includes("\\/") ? s : h)); const n = m ? m[1] : h.replace(/^www\./, "");
+  return typeof n === "string" ? n : (n[L] || n.en); };
+const src = s => s && /^https:\/\//.test(s) && srcName(s) ? `<div class="row lbl">${t("source")}: ${esc(srcName(s))}</div>` : "";
 
 function applyStatic(){
   $("tTitle").textContent = t("title");
