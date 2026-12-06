@@ -49,6 +49,11 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 .bar2{display:flex;gap:8px}
 .half{flex:1;text-align:center;display:block;cursor:pointer}
 .btnlike{background:var(--g);color:#fff;border-radius:999px;padding:11px 16px;font-size:15px;text-align:center;flex:1;cursor:pointer}
+.sos{background:#fff4f2;border:1px solid #efc9c2;border-radius:14px;margin:12px 0;padding:12px 14px}
+.sos h2{margin:0 0 8px;font-size:18px;color:#8a2a1c}
+.sos .call{display:block;background:#b3361f;color:#fff;text-decoration:none;border-radius:999px;padding:12px 16px;text-align:center;font-weight:700;margin:8px 0}
+.sos .call.alt{background:#fff;color:#8a2a1c;border:1px solid #b3361f}
+.sos ol{margin:6px 0 0 18px;padding:0}
 .legend{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px;font-size:13px;margin:0 0 10px}
 @media (max-width:420px){.grid2{grid-template-columns:1fr}}
 </style>
@@ -64,6 +69,8 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
   <p class="sub" id="tSub"></p>
 
   <select id="city" class="city" aria-label="City"></select>
+
+  <div id="sos"></div>
 
   <div id="content"></div>
 
@@ -136,7 +143,7 @@ if (!DATA) { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if
 function cities(){ return DATA ? DATA.cities.filter(c => demo || !c.demo) : []; }
 const badge = v => v ? "" : `<div><span class="badge">${t("notVer")}</span></div>`;
 // Dutch phone numbers written in a text (e.g. "013 540 0215", "0900 445 5555") become tap-to-call links.
-const telify = s => esc(s).replace(/(?<![\d+])(\+31[\s\d]{9,13}\d|0\d{2,3}[\s-]?\d{3}[\s-]?\d{3,4})(?!\d)/g, m => `<a href="tel:${m.replace(/[\s-]/g,"").replace(/^0/,"+31")}">${m}</a>`);
+const telify = s => esc(s).replace(/(?<![\d+])(\+31[\s\d]{9,13}\d|0\d{2,3}[\s-]?\d{3}[\s-]?\d{3,4})(?!\d)/g, m => `<a href="tel:${m.replace(/[\s-]/g,"").replace(/^0(?!900)/,"+31")}">${m}</a>`);
 // Text of an entry in the chosen language (Dutch field when present, English otherwise).
 const tx = (x, f) => (L === "nl" && x[f + "_nl"]) || x[f] || "";
 const reviewed = r => `<div class="row lbl">${t("reviewed")}: ${esc(r || t("notYet"))}</div>`;
@@ -177,8 +184,29 @@ function renderCityList(){
   if (list.some(c => c.id === saved)) $("city").value = saved;
 }
 
+// Emergency block for the chosen city: 24/7 vet (tap to call), 144 and what to do if a pet is lost.
+const SI = {
+  en: { h: "Emergency", vet: "Emergency vet", noDirect: "No direct emergency number for dogs and cats here:", red: "Animal in distress or being mistreated: call 144 (Red een Dier)", lostH: "Lost your pet?",
+        lost1: "Report it straight away at the registration portal where your pet's chip is registered (you need the chip number).", lost2: "Report it on Amivedi, the Dutch lost and found register for pets: amivedi.nl", lost3: "Call local vets and the animal shelter, and check the found-animals reports of the municipality." },
+  nl: { h: "Spoed", vet: "Spoeddierenarts", noDirect: "Hier is er geen direct spoednummer voor honden en katten:", red: "Dier in nood of mishandeld: bel 144 (Red een Dier)", lostH: "Huisdier kwijt?",
+        lost1: "Meld het meteen bij het registratieportaal waar de chip van je dier geregistreerd is (je hebt het chipnummer nodig).", lost2: "Meld het bij Amivedi, het Nederlandse register voor vermiste en gevonden huisdieren: amivedi.nl", lost3: "Bel dierenartsen in de buurt en het dierenasiel, en kijk bij de meldingen van gevonden dieren van de gemeente." }
+};
+const st = k => (SI[L] && SI[L][k]) || SI.en[k];
+const telHref = p => "tel:" + p.replace(/[\s-]/g, "").replace(/^0(?!900)/, "+31");
+function renderSos(c){
+  const box = $("sos"); if (!c) { box.innerHTML = ""; return; }
+  const vets = c.vets.map(v => v.sosPhone
+    ? `<a class="call" href="${telHref(v.sosPhone)}">📞 ${st("vet")} · ${esc(v.sosPhone)}</a><div class="row lbl">${esc(v.name)}: ${esc(tx(v,"emergency"))}</div>`
+    : `<div class="row">${st("noDirect")} ${telify(tx(v,"emergency"))}</div>`).join("");
+  box.innerHTML = `<section class="sos"><h2>🚨 ${st("h")} · ${esc(c.name)}</h2>${vets}
+    <a class="call alt" href="tel:144">${st("red")}</a>
+    <details><summary><b>${st("lostH")}</b></summary><ol><li>${st("lost1")}</li><li>${st("lost2")}</li><li>${st("lost3")}</li></ol></details>
+    <div class="row lbl">${t("source")}: RVO · Rijksoverheid · Amivedi</div></section>`;
+}
+
 function renderCity(){
   const c = cities().find(x => x.id === $("city").value);
+  renderSos(c);
   if (!c) { $("content").innerHTML = `<p class="panel">${t("noData")}</p>`; return; }
   const parks = c.parks.map(p => `
     <div class="item"><b>${esc(p.name)}</b>${badge(p.verified)}
@@ -242,151 +270,60 @@ renderCity();
 offlineStatus();
 
 
-// ---- My dog / My cat (stored only on this device) ----
+// ---- My pet card (stored only on this device): name, chip number and own vet, to show when needed ----
 const PI = {
-  en: {
-    petsTitle: "My dog / My cat",
-    legend: "Your data is saved only in this browser, on this device. It is not sent to any server. Make a backup regularly with “Export backup”. If you clear the browser data or change phone, the data is lost unless you have a backup.",
-    addPet: "Add a pet", name: "Name", species: "Species", dog: "Dog", cat: "Cat", birth: "Date of birth", weight: "Weight (kg)", breed: "Breed (optional)", vet: "Vet (write it yourself)",
-    save: "Save", delPet: "Delete this pet", confirmDelPet: "Delete this pet and all its records?",
-    vaccines: "Vaccines & treatments", visits: "Vet visits", notes: "Notes", date: "Date", text: "Note", add: "Add", del: "Delete",
-    noEntries: "Nothing saved yet.", noPets: "No pets added yet.",
-    exp: "Export backup", imp: "Import backup", impOk: "Backup restored.", impErr: "This file is not a valid backup.", impConfirm: "Replace the pets saved on this device with the ones in this backup?",
-    expOk: "Backup downloaded. Keep it somewhere safe.", saved: "Saved.", saveErr: "Could not save on this device (storage is blocked or full)."
-  },
-  nl: {
-    petsTitle: "Mijn hond / Mijn kat",
-    legend: "Je gegevens worden alleen in deze browser op dit apparaat opgeslagen. Ze worden naar geen enkele server gestuurd. Maak regelmatig een back-up met “Back-up exporteren”. Als je de browsergegevens wist of van telefoon wisselt, gaan de gegevens verloren, tenzij je een back-up hebt.",
-    addPet: "Dier toevoegen", name: "Naam", species: "Soort", dog: "Hond", cat: "Kat", birth: "Geboortedatum", weight: "Gewicht (kg)", breed: "Ras (optioneel)", vet: "Dierenarts (zelf invullen)",
-    save: "Opslaan", delPet: "Dit dier verwijderen", confirmDelPet: "Dit dier en alle gegevens verwijderen?",
-    vaccines: "Vaccins & behandelingen", visits: "Bezoeken aan de dierenarts", notes: "Notities", date: "Datum", text: "Notitie", add: "Toevoegen", del: "Verwijderen",
-    noEntries: "Nog niets opgeslagen.", noPets: "Nog geen dieren toegevoegd.",
-    exp: "Back-up exporteren", imp: "Back-up importeren", impOk: "Back-up hersteld.", impErr: "Dit bestand is geen geldige back-up.", impConfirm: "De dieren die op dit apparaat zijn opgeslagen vervangen door die in deze back-up?",
-    expOk: "Back-up gedownload. Bewaar hem goed.", saved: "Opgeslagen.", saveErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol)."
-  }
+  en: { petsTitle: "My pet card", legend: "Saved only on this phone, never sent anywhere. Handy if your pet gets lost or you go to an emergency vet.",
+        name: "Name", dog: "Dog", cat: "Cat", chip: "Chip number", vet: "Your vet (name)", vetL: "Vet", vetPhone: "Your vet's phone", addPet: "Add a pet", save: "Save",
+        del: "Delete", confirmDel: "Delete this card?", noPets: "No card yet.", call: "Call", saveErr: "Could not save on this device." },
+  nl: { petsTitle: "Kaart van mijn huisdier", legend: "Alleen op deze telefoon bewaard, nergens naartoe gestuurd. Handig als je dier kwijt is of als je naar een spoeddierenarts gaat.",
+        name: "Naam", dog: "Hond", cat: "Kat", chip: "Chipnummer", vet: "Je dierenarts (naam)", vetL: "Dierenarts", vetPhone: "Telefoon van je dierenarts", addPet: "Dier toevoegen", save: "Opslaan",
+        del: "Verwijderen", confirmDel: "Deze kaart verwijderen?", noPets: "Nog geen kaart.", call: "Bellen", saveErr: "Kon niet opslaan op dit apparaat." }
 };
 const pt = k => (PI[L] && PI[L][k]) || PI.en[k] || k;
-const PET_KEY = "pe_pets_v1";
+const CARD_KEY = "pe_cards_v1";
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const today = () => new Date().toISOString().slice(0, 10);
-function loadPets(){ try { const d = JSON.parse(localStorage.getItem(PET_KEY) || "null"); return d && Array.isArray(d.pets) ? d.pets : []; } catch(e){ return []; } }
-function persistPets(){ try { localStorage.setItem(PET_KEY, JSON.stringify({ version: 1, pets: PETS })); return true; } catch(e){ return false; } }
-let PETS = loadPets();
-let openPets = {};
-let petMsg = "";
-
-function entryList(pet, cat){
-  const items = (pet[cat] || []).map(e => `<div class="row" style="display:flex;gap:8px;align-items:flex-start"><span class="lbl" style="white-space:nowrap">${esc(e.date)}</span><span style="flex:1">${esc(e.text)}</span><button class="small" data-act="delentry" data-pet="${esc(pet.id)}" data-cat="${cat}" data-id="${esc(e.id)}">${pt("del")}</button></div>`).join("");
-  return items || `<div class="row lbl">${pt("noEntries")}</div>`;
+function loadCards(){
+  try { const d = JSON.parse(localStorage.getItem(CARD_KEY) || "null"); if (d && Array.isArray(d.cards)) return d.cards; } catch(e){}
+  // First run after the update: take name, species and vet from the old "My dog / My cat" data (left untouched).
+  try { const o = JSON.parse(localStorage.getItem("pe_pets_v1") || "null");
+    if (o && Array.isArray(o.pets)) return o.pets.map(p => ({ id: p.id || uid(), name: p.name || "", species: p.species === "cat" ? "cat" : "dog", chip: "", vet: p.vet || "", vetPhone: "" })); } catch(e){}
+  return [];
 }
-function entryForm(pet, cat){
-  return `<form data-form="entry" data-pet="${esc(pet.id)}" data-cat="${cat}" style="margin-top:8px">
-    <div class="grid2"><input type="date" name="date" value="${today()}" required><input name="text" placeholder="${pt("text")}" required maxlength="300"></div>
-    <button class="small" type="submit">${pt("add")}</button></form>`;
-}
-function petBlock(pet){
-  const open = openPets[pet.id] ? " open" : "";
-  return `<details class="item" data-pet="${esc(pet.id)}"${open}>
-    <summary style="padding:8px 0;font-weight:700;color:var(--g)">${esc(pet.name)} · ${pet.species === "cat" ? pt("cat") : pt("dog")}</summary>
-    <div class="row lbl">${pt("birth")}: ${esc(pet.birth || "-")} · ${pt("weight")}: ${esc(pet.weight || "-")}${pet.breed ? " · " + esc(pet.breed) : ""}</div>
-    <div class="row lbl">${pt("vet")}: ${esc(pet.vet || "-")}</div>
-    ${["vaccines","visits","notes"].map(cat => `<div class="subsec"><b>${pt(cat)}</b>${entryList(pet, cat)}${entryForm(pet, cat)}</div>`).join("")}
-    <button class="danger" data-act="delpet" data-pet="${esc(pet.id)}">${pt("delPet")}</button>
-  </details>`;
-}
-function renderPets(){
-  $("pets").innerHTML = `<details class="panel" open><summary>${pt("petsTitle")}</summary>
+let CARDS = loadCards();
+function saveCards(){ try { localStorage.setItem(CARD_KEY, JSON.stringify({ version: 1, cards: CARDS })); return true; } catch(e){ return false; } }
+function renderPets(msg){
+  const cards = CARDS.map(c => `<div class="item"><b>${esc(c.name)}</b> <span class="lbl">· ${c.species === "cat" ? pt("cat") : pt("dog")}</span>
+      <div class="row"><span class="lbl">${pt("chip")}:</span> <b style="font-size:18px;letter-spacing:1px">${esc(c.chip || "-")}</b></div>
+      <div class="row"><span class="lbl">${pt("vetL")}:</span> ${esc(c.vet || "-")}${c.vetPhone ? ` · <a href="${telHref(c.vetPhone)}">${esc(c.vetPhone)}</a>` : ""}</div>
+      <button class="small danger" data-act="del" data-id="${esc(c.id)}">${pt("del")}</button></div>`).join("");
+  $("pets").innerHTML = `<details class="panel"${CARDS.length ? " open" : ""}><summary>${pt("petsTitle")}</summary>
     <div class="legend">${pt("legend")}</div>
-    ${PETS.length ? PETS.map(petBlock).join("") : `<div class="row lbl">${pt("noPets")}</div>`}
+    ${cards || `<div class="row lbl">${pt("noPets")}</div>`}
     <div class="item"><b>${pt("addPet")}</b>
-      <form data-form="pet" style="margin-top:8px">
+      <form data-form="card" style="margin-top:8px">
         <div class="grid2">
           <input name="name" placeholder="${pt("name")}" required maxlength="40">
           <select name="species"><option value="dog">${pt("dog")}</option><option value="cat">${pt("cat")}</option></select>
-          <input type="date" name="birth" aria-label="${pt("birth")}">
-          <input name="weight" placeholder="${pt("weight")}" inputmode="decimal" maxlength="6">
-          <input name="breed" placeholder="${pt("breed")}" maxlength="40">
-          <input name="vet" placeholder="${pt("vet")}" maxlength="80">
+          <input name="chip" placeholder="${pt("chip")}" inputmode="numeric" maxlength="20">
+          <input name="vet" placeholder="${pt("vet")}" maxlength="60">
+          <input name="vetPhone" placeholder="${pt("vetPhone")}" inputmode="tel" maxlength="20">
         </div>
         <button type="submit">${pt("save")}</button>
       </form>
-    </div>
-    <div class="item">
-      <div class="bar2">
-        <button class="half" data-act="export">${pt("exp")}</button>
-        <label class="btnlike">${pt("imp")}<input type="file" id="impFile" accept=".json,application/json" hidden></label>
-      </div>
-      <p class="status" id="petMsg">${esc(petMsg)}</p>
+      ${msg ? `<p class="status">${esc(msg)}</p>` : ""}
     </div>
   </details>`;
-  petMsg = "";
 }
-function commit(msg){
-  if (!persistPets()) msg = pt("saveErr");
-  petMsg = msg || "";
-  renderPets();
-}
-function exportBackup(){
-  const blob = new Blob([JSON.stringify({ app: "patunela-pet-explorer", version: 1, exported: today(), pets: PETS }, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "patunela-copia-mascotas-" + today() + ".json";
-  a.click();
-  petMsg = pt("expOk");
-  $("petMsg") && ($("petMsg").textContent = petMsg);
-}
-$("pets").addEventListener("toggle", e => {
-  const d = e.target; if (d && d.dataset && d.dataset.pet) openPets[d.dataset.pet] = d.open;
-}, true);
 $("pets").addEventListener("submit", e => {
-  const f = e.target; if (!f.dataset || !f.dataset.form) return;
-  e.preventDefault();
-  const fd = new FormData(f);
-  if (f.dataset.form === "pet") {
-    const newId = uid();
-    PETS.push({
-      id: newId, name: String(fd.get("name") || "").trim(),
-      species: fd.get("species") === "cat" ? "cat" : "dog",
-      birth: String(fd.get("birth") || ""), weight: String(fd.get("weight") || "").trim(),
-      breed: String(fd.get("breed") || "").trim(), vet: String(fd.get("vet") || "").trim(),
-      vaccines: [], visits: [], notes: []
-    });
-    openPets[newId] = true;
-    return commit(pt("saved"));
-  }
-  if (f.dataset.form === "entry") {
-    const pet = PETS.find(p => p.id === f.dataset.pet); if (!pet) return;
-    pet[f.dataset.cat].push({ id: uid(), date: String(fd.get("date") || today()), text: String(fd.get("text") || "").trim() });
-    openPets[pet.id] = true;
-    commit(pt("saved"));
-  }
+  const f = e.target; if (!f.dataset || f.dataset.form !== "card") return;
+  e.preventDefault(); const fd = new FormData(f); const g = k => String(fd.get(k) || "").trim();
+  CARDS.push({ id: uid(), name: g("name"), species: fd.get("species") === "cat" ? "cat" : "dog", chip: g("chip").replace(/[^\d]/g, ""), vet: g("vet"), vetPhone: g("vetPhone") });
+  renderPets(saveCards() ? "" : pt("saveErr"));
 });
 $("pets").addEventListener("click", e => {
-  const b = e.target.closest("[data-act]"); if (!b) return;
-  const a = b.dataset.act;
-  if (a === "delpet") {
-    if (!confirm(pt("confirmDelPet"))) return;
-    PETS = PETS.filter(p => p.id !== b.dataset.pet); delete openPets[b.dataset.pet];
-    return commit();
-  }
-  if (a === "delentry") {
-    const pet = PETS.find(p => p.id === b.dataset.pet); if (!pet) return;
-    pet[b.dataset.cat] = pet[b.dataset.cat].filter(x => x.id !== b.dataset.id);
-    openPets[pet.id] = true;
-    return commit();
-  }
-  if (a === "export") return exportBackup();
-});
-$("pets").addEventListener("change", e => {
-  if (e.target.id !== "impFile") return;
-  const f = e.target.files[0]; if (!f) return;
-  f.text().then(txt => {
-    const d = JSON.parse(txt);
-    if (!d || !Array.isArray(d.pets) || !d.pets.every(p => p && typeof p.id === "string" && typeof p.name === "string")) throw new Error("bad");
-    if (!confirm(pt("impConfirm"))) return;
-    PETS = d.pets.map(p => ({ id: p.id, name: p.name, species: p.species === "cat" ? "cat" : "dog", birth: p.birth || "", weight: p.weight || "", breed: p.breed || "", vet: p.vet || "", vaccines: p.vaccines || [], visits: p.visits || [], notes: p.notes || [] }));
-    commit(pt("impOk"));
-  }).catch(() => { petMsg = pt("impErr"); renderPets(); });
+  const b = e.target.closest("[data-act='del']"); if (!b) return;
+  if (!confirm(pt("confirmDel"))) return;
+  CARDS = CARDS.filter(c => c.id !== b.dataset.id); renderPets(saveCards() ? "" : pt("saveErr"));
 });
 renderPets();
 

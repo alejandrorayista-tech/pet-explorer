@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-06-3",
+  "version": "2026-12-06-4",
   "updated": "2026-12-06",
   "cities": [
     {
@@ -64,7 +64,8 @@ window.PE_DATA = {
           "source": "https://www.anicura.nl/klinieken/noord-brabant/tilburg/contact/",
           "reviewed": "2026-12-06",
           "hours_nl": "ma–do 08:30–19:00 · vr 08:30–18:00 · za 09:30–12:30 · zo gesloten (telefonisch ma–vr tot 18:00)",
-          "emergency_nl": "Spoed 24/7: 013 540 0215."
+          "emergency_nl": "Spoed 24/7: 013 540 0215.",
+          "sosPhone": "013 540 0215"
         }
       ],
       "rules": [
@@ -143,7 +144,8 @@ window.PE_DATA = {
           "emergency_nl": "Spoedlijn 24/7: 076 572 2999 (je wordt doorverbonden met de dienstdoende dierenarts).",
           "verified": true,
           "source": "https://www.anicura.nl/klinieken/breda/dierenziekenhuisbreda/contact/",
-          "reviewed": "2026-12-06"
+          "reviewed": "2026-12-06",
+          "sosPhone": "076 572 2999"
         }
       ],
       "rules": [
@@ -220,7 +222,8 @@ window.PE_DATA = {
           "source": "https://www.anicura.nl/klinieken/noord-holland/mcd/",
           "reviewed": "2026-12-06",
           "hours_nl": "Specialistische verwijskliniek 09:00–18:00, afspraak alleen met verwijzing van je eigen dierenarts.",
-          "emergency_nl": "Spoedkliniek 24/7 open: 020 740 0600. Overdag spoed alleen op verwijzing."
+          "emergency_nl": "Spoedkliniek 24/7 open: 020 740 0600. Overdag spoed alleen op verwijzing.",
+          "sosPhone": "020 740 0600"
         }
       ],
       "rules": [],
@@ -287,7 +290,8 @@ window.PE_DATA = {
           "source": "https://www.anicura.nl/klinieken/rotterdam/rotterdam-kralingen/contact/",
           "reviewed": "2026-12-05",
           "hours_nl": "ma 08:30–20:00 · di–do 08:30–17:00 · vr 08:30–16:30 · op afspraak",
-          "emergency_nl": "Buiten openingstijden: 010 420 6666 (AniCura Ommoord-Hillegersberg). Van 22:00 tot 08:30 gaan de gesprekken naar de dienstdoende dierenarts."
+          "emergency_nl": "Buiten openingstijden: 010 420 6666 (AniCura Ommoord-Hillegersberg). Van 22:00 tot 08:30 gaan de gesprekken naar de dienstdoende dierenarts.",
+          "sosPhone": "010 420 6666"
         }
       ],
       "rules": [
@@ -366,7 +370,8 @@ window.PE_DATA = {
           "source": "https://www.anicura.nl/klinieken/zuid-holland/haaglanden/contact/",
           "reviewed": "2026-12-05",
           "hours_nl": "Spoedkliniek 24/7 open (eerst bellen) · Verwijskliniek ma–vr 08:00–17:00, alleen op verwijzing",
-          "emergency_nl": "Spoed 24/7: 085 483 1300. Bel voordat je gaat."
+          "emergency_nl": "Spoed 24/7: 085 483 1300. Bel voordat je gaat.",
+          "sosPhone": "085 483 1300"
         }
       ],
       "rules": [
@@ -517,7 +522,8 @@ window.PE_DATA = {
           "source": "https://www.dierenziekenhuiseindhoven.nl/?p=18676",
           "reviewed": "2026-12-05",
           "hours_nl": "ma–vr 08:30–19:30 · weekendtijden wisselen, kijk op de website",
-          "emergency_nl": "Buiten openingstijden (klanten): Kring Dierenartsen 0900 445 5555. Geen klant: bel eerst je eigen dierenarts."
+          "emergency_nl": "Buiten openingstijden (klanten): Kring Dierenartsen 0900 445 5555. Geen klant: bel eerst je eigen dierenarts.",
+          "sosPhone": "0900 445 5555"
         }
       ],
       "rules": [],
@@ -585,5 +591,18 @@ window.PE_DATA = {
       "text_nl": "Bel eerst je eigen dierenarts, ook 's nachts: buiten openingstijden verbinden de meeste klinieken je door met de dienstdoende dierenarts. Telefoonnummers in deze app kun je aantikken om te bellen.",
       "source": ""
     }
-  ]
+  ],
+  "sos": {
+    "redEenDier": {
+      "phone": "144",
+      "source": "https://www.rijksoverheid.nl/onderwerpen/dierenwelzijn/regels-dierenmishandeling"
+    },
+    "lost": {
+      "sources": [
+        "https://www.rvo.nl/onderwerpen/identificatie-en-registratie-honden/houders-van-honden",
+        "https://www.amivedi.nl/"
+      ]
+    },
+    "reviewed": "2026-12-06"
+  }
 };
