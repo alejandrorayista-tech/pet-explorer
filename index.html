@@ -100,14 +100,14 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
   <footer id="tFoot"></footer>
 </div>
 
-<script src="logo.js?v=14"></script>
-<script src="mapas.js?v=14"></script>
-<script src="data.js?v=14"></script>
+<script src="logo.js?v=15"></script>
+<script src="mapas.js?v=15"></script>
+<script src="data.js?v=15"></script>
 <script>
 const I18N = {
   en: {
     title: "Pet Explorer", sub: "Parks, vets and local rules for dog and cat owners in the Netherlands.",
-    parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Pet tips",
+    parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Pet tips", inCity: "Good to know in {c}", cityRulesMap: "Check the official map for where your dog may run off-leash and follow the signs.",
     notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map",
     dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
@@ -122,7 +122,7 @@ const I18N = {
   },
   nl: {
     title: "Pet Explorer", sub: "Parken, dierenartsen en lokale regels voor hond- en kattenbezitters in Nederland.",
-    parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Tips voor je huisdier",
+    parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Tips voor je huisdier", inCity: "Goed om te weten in {c}", cityRulesMap: "Kijk op de officiële kaart waar je hond los mag en volg de borden.",
     notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart",
     dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
@@ -233,18 +233,16 @@ function renderCity(){
       <div class="row"><span class="lbl">${t("emerg")}</span> ${telify(tx(v,"emergency") || t("notConf"))}</div>
       ${src(v.source)}${reviewed(v.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noVets")}</div>`;
-  const rules = c.rules.map(r => `
-    <div class="item"><b>${esc(tx(r,"title"))}</b>${badge(!!r.source)}
-      <div class="row">${esc(tx(r,"summary"))}</div>
-      ${src(r.source)}${reviewed(r.reviewed)}
-    </div>`).join("") || `<div class="item lbl">${t("noRules")}</div>`;
   const tipList = (DATA && DATA.tips) || [];
-  const tips = tipList.length ? `<details class="panel"><summary>${t("tips")}</summary>${tipList.map(x => `
+  const lt = c.localTip;
+  const offA = c.officialMap && /^https:\/\//.test(c.officialMap) ? `<div class="row"><a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}</a></div>` : "";
+  const cityTip = (lt || offA) ? `
+    <div class="item"><b>${fill(t("inCity"), { c: esc(c.name) })}</b>${lt ? `<div class="row">${esc(tx(lt,"text"))}</div>` : `<div class="row">${t("cityRulesMap")}</div>`}${offA}${lt ? src(lt.source) + reviewed(lt.reviewed) : ""}</div>` : "";
+  const tips = (tipList.length || cityTip) ? `<details class="panel"><summary>${t("tips")}</summary>${cityTip}${tipList.map(x => `
     <div class="item"><b>${esc(tx(x,"title"))}</b><div class="row">${esc(tx(x,"text"))}</div>${src(x.source)}</div>`).join("")}</details>` : "";
   $("content").innerHTML = `
     <details class="panel" open><summary>${t("parks")}</summary>${parks}</details>
     <details class="panel"><summary>${t("vets")}</summary>${vets}</details>
-    <details class="panel"><summary>${t("rules")}</summary>${rules}</details>
     ${tips}`;
   try { localStorage.setItem("pe_city", c.id); } catch(e){}
 }

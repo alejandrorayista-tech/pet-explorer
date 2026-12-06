@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-06-4",
+  "version": "2026-12-06-5",
   "updated": "2026-12-06",
   "cities": [
     {
@@ -80,7 +80,13 @@ window.PE_DATA = {
           "verified": true
         }
       ],
-      "officialMap": "https://tilburg.maps.arcgis.com/apps/instant/basic/index.html?appid=786eb69156474bb19dc6443136a75a21"
+      "officialMap": "https://tilburg.maps.arcgis.com/apps/instant/basic/index.html?appid=786eb69156474bb19dc6443136a75a21",
+      "localTip": {
+        "text": "Dogs may only run off-leash in the off-leash zones chosen by the city.",
+        "text_nl": "Honden mogen alleen los in de losloopzones die de gemeente heeft aangewezen.",
+        "source": "https://www.tilburg.nl/inwoners/belastingen/hondenbelasting/",
+        "reviewed": "2026-12-06"
+      }
     },
     {
       "id": "breda",
@@ -160,7 +166,13 @@ window.PE_DATA = {
           "verified": true
         }
       ],
-      "officialMap": "https://experience.arcgis.com/experience/0f0cdd61ebe94e8fb5438438f8254fd4"
+      "officialMap": "https://experience.arcgis.com/experience/0f0cdd61ebe94e8fb5438438f8254fd4",
+      "localTip": {
+        "text": "Dogs may only run off-leash in designated areas, for example the Rietdijk by the Asterdplas.",
+        "text_nl": "Honden mogen alleen los in aangewezen losloopgebieden, bijvoorbeeld de Rietdijk bij de Asterdplas.",
+        "source": "https://lokaleregelgeving.overheid.nl/CVDR762814",
+        "reviewed": "2026-12-06"
+      }
     },
     {
       "id": "amsterdam",
@@ -306,7 +318,13 @@ window.PE_DATA = {
           "reviewed": "2026-12-06"
         }
       ],
-      "officialMap": "https://kaartlaag.rotterdam.nl/hondenuitlaatzones"
+      "officialMap": "https://kaartlaag.rotterdam.nl/hondenuitlaatzones",
+      "localTip": {
+        "text": "No dogs on playgrounds or in sandpits. In some zones signs say you don't have to pick up dog waste. Fines apply.",
+        "text_nl": "Geen honden op speelplaatsen of in zandbakken. In sommige zones staat op borden dat je poep niet hoeft op te ruimen. Er staan boetes op.",
+        "source": "https://www.rotterdam.nl/honden",
+        "reviewed": "2026-12-06"
+      }
     },
     {
       "id": "den-haag",
@@ -384,7 +402,13 @@ window.PE_DATA = {
           "title_nl": "Aanlijnen en hondenpoep"
         }
       ],
-      "officialMap": "https://experience.arcgis.com/experience/f46891b3d56a48968854395e1f16a85a"
+      "officialMap": "https://experience.arcgis.com/experience/f46891b3d56a48968854395e1f16a85a",
+      "localTip": {
+        "text": "Pick up dog waste also in off-leash areas and on the beach. No dogs on playgrounds or sunbathing lawns.",
+        "text_nl": "Ruim poep ook op in losloopgebieden en op het strand. Geen honden op speelplaatsen en ligweiden.",
+        "source": "https://www.denhaag.nl/en/nature-and-environment/rules-for-walking-dogs-and-cleaning-up-dog-poop/",
+        "reviewed": "2026-12-05"
+      }
     },
     {
       "id": "utrecht",
@@ -460,7 +484,13 @@ window.PE_DATA = {
           "title_nl": "Aanlijnplicht"
         }
       ],
-      "officialMap": "https://gu-geo.maps.arcgis.com/apps/instant/sidebar/index.html?appid=b596ed8e5efb49ceaf0dda5559f0a082"
+      "officialMap": "https://gu-geo.maps.arcgis.com/apps/instant/sidebar/index.html?appid=b596ed8e5efb49ceaf0dda5559f0a082",
+      "localTip": {
+        "text": "Also on a leash in municipal parks. No dogs on playgrounds, in sandpits, on play lawns, in cemeteries or in Julianapark.",
+        "text_nl": "Ook in gemeentelijke parken aanlijnen. Geen honden op speelplaatsen, in zandbakken, op speelweiden, op begraafplaatsen of in het Julianapark.",
+        "source": "https://www.utrecht.nl/hondenuitlaten/",
+        "reviewed": "2026-12-05"
+      }
     },
     {
       "id": "eindhoven",
@@ -576,13 +606,6 @@ window.PE_DATA = {
       "text": "Dogs: walk them before 22:00 or after 02:00, in a place without fireworks, with a well-fitting harness and an up-to-date chip registration. Cats: bring them in early and close the cat flap. For both: close the curtains, play the radio softly and leave doors open so they can hide. Do not give calming pills without asking your vet.",
       "text_nl": "Honden: laat ze uit voor 22:00 of na 02:00, op een plek zonder vuurwerk, met een goed passend tuig en een actuele chipregistratie. Katten: haal ze op tijd binnen en doe het kattenluik dicht. Voor allebei: gordijnen dicht, zachtjes de radio aan en deuren open zodat ze zich kunnen verstoppen. Geef geen kalmeringspillen zonder je dierenarts te vragen.",
       "source": "https://www.nhnieuws.nl/nieuws/344286/tips-voor-huisdieren-tijdens-oudejaarsavond-kattenluik-dicht-radio-aan-en-geen-pilletjes"
-    },
-    {
-      "title": "Leash rules differ per city",
-      "title_nl": "Aanlijnregels verschillen per stad",
-      "text": "Each city decides where dogs may run off-leash and where they are not allowed. Check \"Local rules\" for your city and always follow the signs in the park.",
-      "text_nl": "Elke stad bepaalt waar honden los mogen en waar ze niet mogen komen. Kijk bij \"Lokale regels\" voor jouw stad en volg altijd de borden in het park.",
-      "source": ""
     },
     {
       "title": "In an emergency, call first",
