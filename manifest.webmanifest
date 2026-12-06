@@ -1,7 +1,7 @@
 {
   "name": "Patunela Pet Explorer",
   "short_name": "Pet Explorer",
-  "description": "Parks, vets and local rules for dog and cat owners in the Netherlands.",
+  "description": "Parken, dierenartsen en lokale regels voor hond- en kattenbezitters in Nederland.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,7 @@
   "orientation": "portrait",
   "background_color": "#f7f3e9",
   "theme_color": "#2f5d46",
-  "lang": "en",
+  "lang": "nl",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

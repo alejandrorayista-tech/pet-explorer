@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Patunela Pet Explorer</title>
-<meta name="description" content="Parks, vets and local rules for dog and cat owners in the Netherlands.">
+<meta name="description" content="Parken, dierenartsen en lokale regels voor hond- en kattenbezitters in Nederland.">
 <meta name="theme-color" content="#2f5d46">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
@@ -67,7 +67,7 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 <div class="wrap">
   <header>
     <div class="brand"><img id="logoImg" alt="Patunela" style="height:48px;width:auto;display:block"></div>
-    <div class="lang"><select id="lang" aria-label="Language"><option value="en">English</option><option value="nl">Nederlands</option></select></div>
+    <div class="lang"><select id="lang" aria-label="Language"><option value="nl">Nederlands</option><option value="en">English</option></select></div>
   </header>
 
   <h1 id="tTitle"></h1>
@@ -97,9 +97,9 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
   <footer id="tFoot"></footer>
 </div>
 
-<script src="logo.js?v=10"></script>
-<script src="mapas.js?v=10"></script>
-<script src="data.js?v=10"></script>
+<script src="logo.js?v=11"></script>
+<script src="mapas.js?v=11"></script>
+<script src="data.js?v=11"></script>
 <script>
 const I18N = {
   en: {
@@ -138,7 +138,7 @@ const KEY = "pe_offline_v1";
 const demo = /[?&]demo=1/.test(location.search);
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let L = "en";
+let L = "nl";
 const t = k => I18N[L][k] || I18N.en[k] || k;
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 
