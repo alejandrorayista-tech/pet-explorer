@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-10-2",
+  "version": "2026-12-10-3",
   "updated": "2026-12-06",
   "cities": [
     {
@@ -651,7 +651,8 @@ window.PE_DATA = {
           "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-poisons-and-toxins",
           "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/my-dog-has-eaten-something-harmful",
           "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs"
-        ]
+        ],
+        "species": "both"
       },
       {
         "id": "breath",
@@ -672,7 +673,8 @@ window.PE_DATA = {
         "sources": [
           "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-collapsed-pets",
           "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs"
-        ]
+        ],
+        "species": "both"
       },
       {
         "id": "heat",
@@ -693,7 +695,8 @@ window.PE_DATA = {
         "sources": [
           "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/seasonal/hot-weather",
           "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs"
-        ]
+        ],
+        "species": "dog"
       },
       {
         "id": "hit",
@@ -714,7 +717,8 @@ window.PE_DATA = {
         "sources": [
           "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs",
           "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-collapsed-pets"
-        ]
+        ],
+        "species": "both"
       },
       {
         "id": "urine",
@@ -722,20 +726,22 @@ window.PE_DATA = {
         "level": "now",
         "title": "Trying to pee but can't",
         "title_nl": "Probeert te plassen maar het lukt niet",
-        "see": "Goes to the litter tray often with little or no urine, strains, cries, licks its back end a lot, blood in the urine, eats less, tense painful belly, vomiting, hides, low energy. Especially serious in cats.",
-        "see_nl": "Gaat vaak naar de bak met weinig of geen plas, perst, miauwt of piept, likt veel aan de achterkant, bloed in de plas, eet minder, gespannen pijnlijke buik, braken, verstopt zich, weinig energie. Vooral bij katten ernstig.",
-        "when": "This is an emergency: call your vet now. Do not wait to see if it gets better.",
-        "when_nl": "Dit is spoed: bel nu je dierenarts. Wacht niet af of het beter wordt.",
+        "see": "Keeps trying to pee with little or nothing coming out, strains, cries, licks its back end a lot, blood in the urine, eats less, tense painful belly, vomiting, hides, low energy. Cats go to the litter tray again and again.",
+        "see_nl": "Probeert steeds te plassen terwijl er weinig of niets uitkomt, perst, piept of miauwt, likt veel aan de achterkant, bloed in de plas, eet minder, gespannen pijnlijke buik, braken, verstopt zich, weinig energie. Katten gaan steeds opnieuw naar de bak.",
+        "when": "Dogs and cats: this is an emergency, call your vet now. Especially serious in cats (most often male cats). Do not wait to see if it gets better.",
+        "when_nl": "Hond en kat: dit is spoed, bel nu je dierenarts. Vooral bij katten (meestal katers) ernstig. Wacht niet af of het beter wordt.",
         "do": "Call and go: there are no safe home measures.",
         "do_nl": "Bellen en gaan: er zijn geen veilige maatregelen voor thuis.",
-        "dont": "Do not treat it as a training problem and do not first try a new litter tray.",
-        "dont_nl": "Zie het niet als een opvoedprobleem en probeer niet eerst een andere kattenbak.",
+        "dont": "Do not treat it as a training problem and do not first try a new litter tray or walking routine.",
+        "dont_nl": "Zie het niet als een opvoedprobleem en probeer niet eerst een andere kattenbak of uitlaatroutine.",
         "tell": "Since when it is trying, whether any urine came out and what colour, whether it vomits or eats.",
         "tell_nl": "Sinds wanneer het probeert, of er plas uitkwam en welke kleur, of het braakt of eet.",
         "sources": [
           "https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/blocked-bladder-in-cats",
-          "https://icatcare.org/articles/soiling-indoors"
-        ]
+          "https://icatcare.org/articles/soiling-indoors",
+          "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs"
+        ],
+        "species": "both"
       },
       {
         "id": "soiling",
@@ -743,8 +749,8 @@ window.PE_DATA = {
         "level": "soon",
         "title": "Peeing or pooping in the wrong place",
         "title_nl": "Plast of poept op de verkeerde plek",
-        "see": "Urine or poo outside the litter tray or indoors, again and again. In cats, spraying (standing, squirting on walls, tail quivering) is different from peeing on the floor. If it tries to pee and can't: see \"Trying to pee but can't\", that is urgent.",
-        "see_nl": "Plas of poep buiten de bak of in huis, steeds opnieuw. Bij katten is sproeien (staand, tegen muren, trillende staart) iets anders dan op de vloer plassen. Probeert je dier te plassen en lukt het niet: zie \"Probeert te plassen maar het lukt niet\", dat is spoed.",
+        "see": "Your cat pees or poos outside the litter tray, again and again. Spraying (standing, squirting on walls, tail quivering) is different from peeing on the floor. Trying to pee and nothing comes out: see \"Trying to pee but can't\", that is urgent. A house-trained dog that suddenly pees indoors: see \"Drinking or peeing more than usual\".",
+        "see_nl": "Je kat plast of poept buiten de bak, steeds opnieuw. Sproeien (staand, tegen muren, trillende staart) is iets anders dan op de vloer plassen. Probeert te plassen en er komt niets: zie \"Probeert te plassen maar het lukt niet\", dat is spoed. Zindelijke hond die ineens in huis plast: zie \"Drinkt of plast meer dan normaal\".",
         "when": "If it is new, book a vet visit: medical causes need to be ruled out first.",
         "when_nl": "Is het nieuw, maak dan een afspraak bij de dierenarts: eerst moeten medische oorzaken worden uitgesloten.",
         "do": "Check the litter trays: number, cleanliness, type of litter, place, open or covered. Clean spots with an enzyme cleaner.",
@@ -755,7 +761,8 @@ window.PE_DATA = {
         "tell_nl": "Wanneer het begon, waar het gebeurt en wat er thuis veranderd is.",
         "sources": [
           "https://icatcare.org/articles/soiling-indoors"
-        ]
+        ],
+        "species": "cat"
       },
       {
         "id": "eating",
@@ -776,7 +783,8 @@ window.PE_DATA = {
         "sources": [
           "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/my-cats-not-eating",
           "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/my-dog-isn-t-eating-properly"
-        ]
+        ],
+        "species": "both"
       },
       {
         "id": "thirst",
@@ -797,7 +805,8 @@ window.PE_DATA = {
         "sources": [
           "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/is-my-dog-drinking-and-weeing-too-much",
           "https://icatcare.org/articles/increased-thirst-and-drinking"
-        ]
+        ],
+        "species": "both"
       },
       {
         "id": "home",
@@ -818,7 +827,8 @@ window.PE_DATA = {
         "sources": [
           "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/destructive",
           "https://icatcare.org/articles/problem-behaviour-in-cats"
-        ]
+        ],
+        "species": "both"
       },
       {
         "id": "walk",
@@ -838,7 +848,8 @@ window.PE_DATA = {
         "tell_nl": "Wanneer het begon, wat het uitlokt, signalen van pijn of ziekte, veranderingen in de routine. Een filmpje of je notities helpen.",
         "sources": [
           "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/reactive-dog"
-        ]
+        ],
+        "species": "dog"
       },
       {
         "id": "limp",
@@ -858,7 +869,8 @@ window.PE_DATA = {
         "tell_nl": "Welke poot, sinds wanneer, of het erger is na rust of na de wandeling, een val of klap.",
         "sources": [
           "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/limping-and-stiffness-in-dogs"
-        ]
+        ],
+        "species": "dog"
       },
       {
         "id": "pull",
@@ -878,7 +890,8 @@ window.PE_DATA = {
         "tell_nl": "Of het nieuw is of altijd al zo was, verandering in tempo, wanneer en waar het gebeurt, leeftijd van je hond.",
         "sources": [
           "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/pulling-on-lead"
-        ]
+        ],
+        "species": "dog"
       },
       {
         "id": "lost",
@@ -905,7 +918,8 @@ window.PE_DATA = {
           "https://www.rvo.nl/onderwerpen/identificatie-en-registratie-honden/houders-van-honden",
           "https://www.amivedi.nl",
           "https://www.bnnvara.nl/kassa/artikelen/kat-of-hond-vermist-dit-kun-je-doen-als-je-huisdier-is-weggelopen"
-        ]
+        ],
+        "species": "both"
       },
       {
         "id": "found",
@@ -925,7 +939,8 @@ window.PE_DATA = {
         "sources": [
           "https://www.utrecht.nl/wonen-en-leven/parken-en-groen/dieren/",
           "https://www.amivedi.nl"
-        ]
+        ],
+        "species": "both"
       }
     ]
   }

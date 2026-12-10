@@ -121,9 +121,9 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 </div>
 <button id="findVet" hidden></button>
 
-<script src="logo.js?v=17"></script>
-<script src="mapas.js?v=17"></script>
-<script src="data.js?v=17"></script>
+<script src="logo.js?v=18"></script>
+<script src="mapas.js?v=18"></script>
+<script src="data.js?v=18"></script>
 <script>
 const I18N = {
   en: {
@@ -226,7 +226,7 @@ const telHref = p => "tel:" + p.replace(/[\s-]/g, "").replace(/^0(?!900)/, "+31"
 function renderSos(c){
   const box = $("sos"); if (!c) { box.innerHTML = ""; return; }
   const vets = c.vets.map(v => v.sosPhone
-    ? `<a class="call" href="${telHref(v.sosPhone)}">📞 ${st("vet")} · ${esc(v.sosPhone)}</a><div class="row lbl">${esc(v.name)}: ${esc(tx(v,"emergency"))}</div>`
+    ? `<a class="call" href="${telHref(v.sosPhone)}">📞 ${st("vet")} · ${esc(v.sosPhone)}</a>`
     : `<div class="row">${st("noDirect")} ${telify(tx(v,"emergency"))}</div>`).join("");
   const wasOpen = !!(box.querySelector("details.sos") || {}).open;
   box.innerHTML = `<details class="sos"${wasOpen ? " open" : ""}><summary>🚨 ${st("h")} · ${esc(c.name)}</summary><div class="sosbody">${vets}
@@ -238,11 +238,11 @@ function renderSos(c){
 // "What's up with your companion?" guide: orientation cards, never a diagnosis. Find-a-vet button always visible while open.
 const GI = {
   en: { h: "What's up with your companion?", intro: "Find out when to get help and what to avoid. This guide does not diagnose and does not replace your vet.",
-        disc: "Guidance based on reference veterinary sources. Always contact your vet.", urgent: "🚨 I need help urgently", home: "🏠 Something has changed at home", walk: "🦮 We have trouble on walks", lost: "🔍 My pet is lost (or I found one)",
+        disc: "Guidance based on reference veterinary sources. Always contact your vet.", box: "When to get help and what to avoid. Guidance only, based on veterinary sources: no diagnosis. Always contact your vet. 🐕 = dogs, 🐈 = cats.", dog: "Dogs", cat: "Cats", urgent: "🚨 I need help urgently", home: "🏠 Something has changed at home", walk: "🦮 We have trouble on walks", lost: "🔍 My pet is lost (or I found one)",
         see: "What you notice", when: "When to get help", do: "What you can do while you call", dont: "What not to do", tell: "What to tell the vet",
         now: "Emergency now", soon: "See a vet soon", planned: "Book a visit", find: "🔎 Find a vet", callVet: "Call the emergency vet", pick: "Choose what fits best:" },
   nl: { h: "Wat is er met je maatje?", intro: "Ontdek wanneer je hulp moet vragen en wat je beter niet doet. Deze gids stelt geen diagnose en vervangt je dierenarts niet.",
-        disc: "Informatie ter oriëntatie, gebaseerd op veterinaire bronnen. Neem altijd contact op met je dierenarts.", urgent: "🚨 Ik heb dringend hulp nodig", home: "🏠 Er is iets veranderd in huis", walk: "🦮 We hebben moeite tijdens de wandeling", lost: "🔍 Mijn huisdier is kwijt (of ik vond er een)",
+        disc: "Informatie ter oriëntatie, gebaseerd op veterinaire bronnen. Neem altijd contact op met je dierenarts.", box: "Wanneer hulp vragen en wat je beter niet doet. Alleen ter oriëntatie, op basis van veterinaire bronnen: geen diagnose. Neem altijd contact op met je dierenarts. 🐕 = honden, 🐈 = katten.", dog: "Honden", cat: "Katten", urgent: "🚨 Ik heb dringend hulp nodig", home: "🏠 Er is iets veranderd in huis", walk: "🦮 We hebben moeite tijdens de wandeling", lost: "🔍 Mijn huisdier is kwijt (of ik vond er een)",
         see: "Wat je ziet", when: "Wanneer hulp vragen", do: "Wat je kunt doen terwijl je belt", dont: "Wat je niet moet doen", tell: "Wat je de dierenarts vertelt",
         now: "Nu spoed", soon: "Snel naar de dierenarts", planned: "Afspraak maken", find: "🔎 Zoek een dierenarts", callVet: "Bel de spoeddierenarts", pick: "Kies wat het beste past:" }
 };
@@ -252,17 +252,17 @@ function renderGuide(c){
   const box = $("guide"); const g = DATA && DATA.guide; if (!g || !g.cards) { box.innerHTML = ""; return; }
   const wasOpen = !!(box.querySelector("details.guide") || {}).open || location.hash === "#hulp";
   const callBtn = c ? c.vets.map(v => v.sosPhone
-      ? `<a class="call" href="${telHref(v.sosPhone)}">📞 ${st("vet")} · ${esc(v.sosPhone)}</a><div class="row lbl">${esc(v.name)}: ${esc(tx(v,"emergency"))}</div>`
+      ? `<a class="call" href="${telHref(v.sosPhone)}">📞 ${st("vet")} · ${esc(v.sosPhone)}</a>`
       : `<div class="row">${st("noDirect")} ${telify(tx(v,"emergency"))}</div>`).join("")
     + `<a class="call alt" href="tel:144">${st("red")}</a><div class="row lbl">${t("source")}: Rijksoverheid (144)</div>` : "";
   const chip = k => `<button type="button" data-cat="${k}" class="${k === "urgent" ? "urg " : ""}${gCat === k ? "on" : ""}">${gt(k)}</button>`;
   const cards = g.cards.filter(x => x.cat === gCat).map(x => `
-    <details class="gcard"><summary>${esc(tx(x,"title"))}${x.level ? `<span class="lvl ${x.level}">${gt(x.level)}</span>` : ""}</summary>
+    <details class="gcard"><summary>${esc(tx(x,"title"))} <span title="${x.species === "dog" ? gt("dog") : x.species === "cat" ? gt("cat") : gt("dog") + " · " + gt("cat")}">${x.species === "dog" ? "🐕" : x.species === "cat" ? "🐈" : "🐕🐈"}</span>${x.level ? `<span class="lvl ${x.level}">${gt(x.level)}</span>` : ""}</summary>
       ${x.steps ? `<ol>${(L === "nl" && x.steps_nl ? x.steps_nl : x.steps).map(z => `<li>${esc(z)}</li>`).join("")}</ol>` : ["see","when","do","dont","tell"].map(k => `<h4>${gt(k)}</h4><p>${esc(tx(x,k))}</p>`).join("")}
       <div class="row lbl" style="margin:8px 0 12px">${t("source")}: ${x.sources.map(u => esc(srcName(u))).filter((v,i,a) => a.indexOf(v) === i).join(" · ")}. ${gt("disc")}</div>
     </details>`).join("");
   box.innerHTML = `<details class="panel guide"${wasOpen ? " open" : ""}><summary>🩺 ${gt("h")}</summary>
-    <p class="intro">${gt("intro")}</p><div class="legend">${gt("disc")}</div>
+    <div class="legend">${gt("box")}</div>
     <div class="lbl" style="font-size:14px">${gt("pick")}</div>
     <div class="chips">${chip("urgent")}${chip("home")}${chip("walk")}${chip("lost")}</div>
     ${gCat === "urgent" ? callBtn : ""}${cards}<div style="height:10px"></div></details>`;
