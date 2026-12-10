@@ -85,7 +85,7 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 .pphoto{flex:0 0 76px;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#eef3ef;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pphoto img{width:100%;height:100%;object-fit:cover}
 .pphoto span{font-size:30px;text-align:center;line-height:1.1}.pphoto small{display:block;font-size:11px;color:var(--mut)}
-.pacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pacts .small{background:#fff;color:var(--g);border:1px solid var(--g)}
+.pacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pacts .small{background:#fff;color:var(--g);border:1px solid var(--g)}.pacts .small.danger{background:#a33;color:#fff;border-color:#a33}
 #printArea{display:none}
 @media print{body.printing>*{display:none!important}body.printing>#printArea{display:block!important;padding:20px}#printArea .petcard{border:1px solid #999;border-radius:14px;padding:16px;max-width:420px}#printArea .noprint,#printArea input{display:none!important}#printArea .row{font-size:15px}}
 @media (max-width:420px){.grid2{grid-template-columns:1fr}}
@@ -132,9 +132,9 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=21"></script>
-<script src="mapas.js?v=21"></script>
-<script src="data.js?v=21"></script>
+<script src="logo.js?v=22"></script>
+<script src="mapas.js?v=22"></script>
+<script src="data.js?v=22"></script>
 <script>
 const I18N = {
   en: {
@@ -356,10 +356,10 @@ offlineStatus();
 const PI = {
   en: { petsTitle: "My pet card", legend: "Saved only on this phone, never sent anywhere. Handy if your pet gets lost or you go to an emergency vet.",
         name: "Name", dog: "Dog", cat: "Cat", chip: "Chip number", vet: "Your vet (name)", vetL: "Vet", vetPhone: "Vet phone", addPet: "Add a pet", save: "Save",
-        del: "Delete", confirmDel: "Delete this card?", photo: "Photo", breed: "Breed", birth: "Date of birth", age: "Age", years: "y", months: "m", sex: "Sex", male: "Male", female: "Female", neutered: "Neutered / spayed", neutM: "neutered", neutF: "spayed", color: "Colour / markings", weight: "Weight (kg)", weightL: "Weight", health: "Allergies / medication", insurer: "Insurance", policy: "Policy number", owner: "Owner phone", more: "More details (optional)", edit: "✏️ Edit", cancel: "Cancel", editing: "Edit card", addPhoto: "Tap to add a photo", print: "🖨️ Print", copy: "📋 Copy", email: "✉️ Email", share: "📤 Share", copied: "Copied.", cardTitle: "Pet card", photoErr: "Could not use this photo.", noPets: "No card yet.", call: "Call", saveErr: "Could not save on this device." },
+        del: "🗑️ Delete", confirmDel: "Delete this card?", photo: "Photo", breed: "Breed", birth: "Date of birth", age: "Age", years: "y", months: "m", sex: "Sex", male: "Male", female: "Female", neutered: "Neutered / spayed", neutM: "neutered", neutF: "spayed", color: "Colour / markings", weight: "Weight (kg)", weightL: "Weight", health: "Allergies / medication", insurer: "Insurance", policy: "Policy number", owner: "Owner phone", more: "More details (optional)", edit: "✏️ Edit", cancel: "Cancel", editing: "Edit card", addPhoto: "Tap to add a photo", print: "🖨️ Print", copy: "📋 Copy", email: "✉️ Email", share: "📤 Share", copied: "Copied.", cardTitle: "Pet card", photoErr: "Could not use this photo.", noPets: "No card yet.", call: "Call", saveErr: "Could not save on this device." },
   nl: { petsTitle: "Kaart van mijn huisdier", legend: "Alleen op deze telefoon bewaard, nergens naartoe gestuurd. Handig als je dier kwijt is of als je naar een spoeddierenarts gaat.",
         name: "Naam", dog: "Hond", cat: "Kat", chip: "Chipnummer", vet: "Dierenarts (naam)", vetL: "Dierenarts", vetPhone: "Tel. dierenarts", addPet: "Dier toevoegen", save: "Opslaan",
-        del: "Verwijderen", confirmDel: "Deze kaart verwijderen?", photo: "Foto", breed: "Ras", birth: "Geboortedatum", age: "Leeftijd", years: "j", months: "m", sex: "Geslacht", male: "Mannetje", female: "Vrouwtje", neutered: "Gecastreerd / gesteriliseerd", neutM: "gecastreerd", neutF: "gesteriliseerd", color: "Kleur / tekening", weight: "Gewicht (kg)", weightL: "Gewicht", health: "Allergieën / medicijnen", insurer: "Verzekering", policy: "Polisnummer", owner: "Telefoon eigenaar", more: "Meer gegevens (optioneel)", edit: "✏️ Bewerken", cancel: "Annuleren", editing: "Kaart bewerken", addPhoto: "Tik om een foto toe te voegen", print: "🖨️ Printen", copy: "📋 Kopiëren", email: "✉️ E-mailen", share: "📤 Delen", copied: "Gekopieerd.", cardTitle: "Huisdierkaart", photoErr: "Deze foto kon niet worden gebruikt.", noPets: "Nog geen kaart.", call: "Bellen", saveErr: "Kon niet opslaan op dit apparaat." }
+        del: "🗑️ Verwijderen", confirmDel: "Deze kaart verwijderen?", photo: "Foto", breed: "Ras", birth: "Geboortedatum", age: "Leeftijd", years: "j", months: "m", sex: "Geslacht", male: "Mannetje", female: "Vrouwtje", neutered: "Gecastreerd / gesteriliseerd", neutM: "gecastreerd", neutF: "gesteriliseerd", color: "Kleur / tekening", weight: "Gewicht (kg)", weightL: "Gewicht", health: "Allergieën / medicijnen", insurer: "Verzekering", policy: "Polisnummer", owner: "Telefoon eigenaar", more: "Meer gegevens (optioneel)", edit: "✏️ Bewerken", cancel: "Annuleren", editing: "Kaart bewerken", addPhoto: "Tik om een foto toe te voegen", print: "🖨️ Printen", copy: "📋 Kopiëren", email: "✉️ E-mailen", share: "📤 Delen", copied: "Gekopieerd.", cardTitle: "Huisdierkaart", photoErr: "Deze foto kon niet worden gebruikt.", noPets: "Nog geen kaart.", call: "Bellen", saveErr: "Kon niet opslaan op dit apparaat." }
 };
 const pt = k => (PI[L] && PI[L][k]) || PI.en[k] || k;
 const CARD_KEY = "pe_cards_v1";
@@ -403,8 +403,8 @@ function renderPets(msg){
       <div class="row"><span class="lbl">${pt("chip")}:</span> <b style="font-size:18px;letter-spacing:1px">${esc(c.chip || "-")}</b></div></div></div>
       <div>${petRows(c).filter(r => r[0] !== "breed").map(([k, v]) => `<div class="row"><span class="lbl">${pt(k)}:</span> ${k === "owner" ? `<a href="${telHref(v)}">${esc(v)}</a>` : esc(v)}</div>`).join("")}
       <div class="row"><span class="lbl">${pt("vetL")}:</span> ${esc(c.vet || "-")}${c.vetPhone ? ` · <a href="${telHref(c.vetPhone)}">${esc(c.vetPhone)}</a>` : ""}</div></div>
-      <div class="pacts noprint"><button class="small" data-act="print" data-id="${esc(c.id)}">${pt("print")}</button><button class="small" data-act="copy" data-id="${esc(c.id)}">${pt("copy")}</button><button class="small" data-act="email" data-id="${esc(c.id)}">${pt("email")}</button><button class="small" data-act="edit" data-id="${esc(c.id)}">${pt("edit")}</button>${canShare ? `<button class="small" data-act="share" data-id="${esc(c.id)}">${pt("share")}</button>` : ""}</div>
-      <button class="small danger noprint" data-act="del" data-id="${esc(c.id)}">${pt("del")}</button></div>`).join("");
+      <div class="pacts noprint"><button class="small" data-act="print" data-id="${esc(c.id)}">${pt("print")}</button><button class="small" data-act="copy" data-id="${esc(c.id)}">${pt("copy")}</button><button class="small" data-act="email" data-id="${esc(c.id)}">${pt("email")}</button>${canShare ? `<button class="small" data-act="share" data-id="${esc(c.id)}">${pt("share")}</button>` : ""}</div>
+      <div class="pacts noprint"><button class="small" data-act="edit" data-id="${esc(c.id)}">${pt("edit")}</button><button class="small danger" style="margin-top:0" data-act="del" data-id="${esc(c.id)}">${pt("del")}</button></div></div>`).join("");
   $("pets").innerHTML = `<details class="panel"${CARDS.length ? " open" : ""}><summary>${pt("petsTitle")}</summary>
     <div class="legend">${pt("legend")}</div>
     ${cards || `<div class="row lbl">${pt("noPets")}</div>`}
