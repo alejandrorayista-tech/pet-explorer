@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-06-5",
+  "version": "2026-12-10-1",
   "updated": "2026-12-06",
   "cities": [
     {
@@ -627,5 +627,177 @@ window.PE_DATA = {
       ]
     },
     "reviewed": "2026-12-06"
+  },
+  "guide": {
+    "reviewed": "2026-12-10",
+    "cards": [
+      {
+        "id": "poison",
+        "cat": "urgent",
+        "level": "now",
+        "title": "Possible poisoning or swallowed object",
+        "title_nl": "Mogelijke vergiftiging of ingeslikt voorwerp",
+        "see": "It ate or licked something harmful, or you think it did. Possible signs: vomiting, diarrhoea, trembling, lethargy, less appetite, a hunched back from tummy pain, straining. Signs can take hours or days.",
+        "see_nl": "Je dier heeft iets schadelijks gegeten of gelikt, of je vermoedt het. Mogelijke signalen: braken, diarree, trillen, sloomheid, minder eetlust, krom staan door buikpijn, persen. Signalen kunnen uren of dagen op zich laten wachten.",
+        "when": "Call your vet now, even if your pet seems fine. In doubt, call anyway. Swallowed objects (bones, toys, stones, socks) can cause a dangerous blockage.",
+        "when_nl": "Bel nu je dierenarts, ook als je dier er goed uitziet. Twijfel je, bel dan toch. Ingeslikte voorwerpen (botten, speelgoed, stenen, sokken) kunnen een gevaarlijke verstopping geven.",
+        "do": "Remove what is left of the product. If something is still in its mouth, offer a treat or toy so it lets go. Wipe residue off the fur.",
+        "do_nl": "Haal de rest van het product weg. Zit er nog iets in de bek, bied dan een snoepje of speeltje aan zodat je dier het loslaat. Veeg resten uit de vacht.",
+        "dont": "Do not make your pet vomit unless the vet tells you to. Do not give human medicines.",
+        "dont_nl": "Laat je dier niet braken, tenzij de dierenarts dat zegt. Geef geen medicijnen voor mensen.",
+        "tell": "What it took, how much and when. Bring the packaging, the leftovers or a photo, if that does not delay you.",
+        "tell_nl": "Wat het heeft binnengekregen, hoeveel en wanneer. Neem de verpakking, de resten of een foto mee, als dat je niet ophoudt.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-poisons-and-toxins",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/my-dog-has-eaten-something-harmful",
+          "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs"
+        ]
+      },
+      {
+        "id": "breath",
+        "cat": "urgent",
+        "level": "now",
+        "title": "Trouble breathing, fainting or collapse",
+        "title_nl": "Moeite met ademen, flauwvallen of instorten",
+        "see": "Struggling to breathe or not breathing, collapsed and not responding, very pale, white or blue gums, in great pain or unable to move, swollen belly.",
+        "see_nl": "Ademt zwaar of niet, is ingestort en reageert niet, tandvlees erg bleek, wit of blauw, veel pijn of kan niet bewegen, opgezwollen buik.",
+        "when": "Call an emergency vet straight away. If it recovers quickly, still call for advice.",
+        "when_nl": "Bel meteen een spoeddierenarts. Knapt je dier snel op, bel dan toch voor advies.",
+        "do": "Keep it in a cool, quiet, safe place. If you have to move it, use a blanket, towel or board. Talk to it in a soft voice.",
+        "do_nl": "Houd je dier op een koele, rustige, veilige plek. Moet je het verplaatsen, gebruik dan een deken, handdoek of plank. Praat zachtjes tegen je dier.",
+        "dont": "Do not give human medicines.",
+        "dont_nl": "Geef geen medicijnen voor mensen.",
+        "tell": "When it started and what your pet was doing just before. Whether it could have eaten or swallowed something.",
+        "tell_nl": "Wanneer het begon en wat je dier vlak daarvoor deed. Of het iets gegeten of ingeslikt kan hebben.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-collapsed-pets",
+          "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs"
+        ]
+      },
+      {
+        "id": "heat",
+        "cat": "urgent",
+        "level": "now",
+        "title": "Too hot (heatstroke)",
+        "title_nl": "Te warm (hitteberoerte)",
+        "see": "Heavy or non-stop panting, changes in breathing, bright red gums and lips, drowsy or lethargic, seeking shade, wobbly, drooling a lot, vomiting or diarrhoea, collapse, seizures.",
+        "see_nl": "Zwaar of onophoudelijk hijgen, andere ademhaling, felrood tandvlees en lippen, suf of sloom, zoekt schaduw, wankelt, kwijlt veel, braken of diarree, instorten, aanvallen.",
+        "when": "Collapsed or struggling to breathe: call the nearest vet now. Other signs: call urgently and get there as fast as is safe.",
+        "when_nl": "Ingestort of moeite met ademen: bel nu de dichtstbijzijnde dierenarts. Andere signalen: bel met spoed en ga er zo snel als veilig kan naartoe.",
+        "do": "Follow your vet's instructions on the phone.",
+        "do_nl": "Volg de aanwijzingen van je dierenarts aan de telefoon.",
+        "dont": "Never leave your dog in a car: it can die within minutes.",
+        "dont_nl": "Laat je hond nooit in de auto achter: hij kan binnen enkele minuten overlijden.",
+        "tell": "How long it was in the heat or exercising, and since when it shows these signs.",
+        "tell_nl": "Hoe lang je dier in de hitte was of bewoog, en sinds wanneer het deze signalen heeft.",
+        "sources": [
+          "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/seasonal/hot-weather",
+          "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs"
+        ]
+      },
+      {
+        "id": "hit",
+        "cat": "urgent",
+        "level": "now",
+        "title": "Fall, hit by a car or hard knock",
+        "title_nl": "Val, aangereden of harde klap",
+        "see": "Pain, trouble breathing, not walking normally, or nothing visible at all.",
+        "see_nl": "Pijn, moeite met ademen, loopt niet normaal, of helemaal niets te zien.",
+        "when": "Always call a vet after a road accident or hard knock, even without visible injuries: internal injuries may not show.",
+        "when_nl": "Bel altijd een dierenarts na een aanrijding of harde klap, ook zonder zichtbare wonden: inwendig letsel zie je niet altijd.",
+        "do": "Limit its movement. If it has to be moved, use a blanket, towel or board, and follow the clinic's advice.",
+        "do_nl": "Beperk de beweging. Moet je dier verplaatst worden, gebruik dan een deken, handdoek of plank en volg het advies van de kliniek.",
+        "dont": "Do not give painkillers or other human medicines.",
+        "dont_nl": "Geef geen pijnstillers of andere medicijnen voor mensen.",
+        "tell": "What happened, at what time, and whether it has eaten or drunk since.",
+        "tell_nl": "Wat er gebeurde, hoe laat, en of je dier sindsdien gegeten of gedronken heeft.",
+        "sources": [
+          "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-collapsed-pets"
+        ]
+      },
+      {
+        "id": "urine",
+        "cat": "urgent",
+        "level": "now",
+        "title": "Trying to pee but can't",
+        "title_nl": "Probeert te plassen maar het lukt niet",
+        "see": "Goes to the litter tray often with little or no urine, strains, cries, licks its back end a lot, blood in the urine, eats less, tense painful belly, vomiting, hides, low energy. Especially serious in cats.",
+        "see_nl": "Gaat vaak naar de bak met weinig of geen plas, perst, miauwt of piept, likt veel aan de achterkant, bloed in de plas, eet minder, gespannen pijnlijke buik, braken, verstopt zich, weinig energie. Vooral bij katten ernstig.",
+        "when": "This is an emergency: call your vet now. Do not wait to see if it gets better.",
+        "when_nl": "Dit is spoed: bel nu je dierenarts. Wacht niet af of het beter wordt.",
+        "do": "Call and go: there are no safe home measures.",
+        "do_nl": "Bellen en gaan: er zijn geen veilige maatregelen voor thuis.",
+        "dont": "Do not treat it as a training problem and do not first try a new litter tray.",
+        "dont_nl": "Zie het niet als een opvoedprobleem en probeer niet eerst een andere kattenbak.",
+        "tell": "Since when it is trying, whether any urine came out and what colour, whether it vomits or eats.",
+        "tell_nl": "Sinds wanneer het probeert, of er plas uitkwam en welke kleur, of het braakt of eet.",
+        "sources": [
+          "https://pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/blocked-bladder-in-cats",
+          "https://icatcare.org/articles/soiling-indoors"
+        ]
+      },
+      {
+        "id": "soiling",
+        "cat": "home",
+        "level": "soon",
+        "title": "Peeing or pooping in the wrong place",
+        "title_nl": "Plast of poept op de verkeerde plek",
+        "see": "Urine or poo outside the litter tray or indoors, again and again. In cats, spraying (standing, squirting on walls, tail quivering) is different from peeing on the floor. If it tries to pee and can't: see \"Trying to pee but can't\", that is urgent.",
+        "see_nl": "Plas of poep buiten de bak of in huis, steeds opnieuw. Bij katten is sproeien (staand, tegen muren, trillende staart) iets anders dan op de vloer plassen. Probeert je dier te plassen en lukt het niet: zie \"Probeert te plassen maar het lukt niet\", dat is spoed.",
+        "when": "If it is new, book a vet visit: medical causes need to be ruled out first.",
+        "when_nl": "Is het nieuw, maak dan een afspraak bij de dierenarts: eerst moeten medische oorzaken worden uitgesloten.",
+        "do": "Check the litter trays: number, cleanliness, type of litter, place, open or covered. Clean spots with an enzyme cleaner.",
+        "do_nl": "Controleer de kattenbakken: aantal, schoon, soort korrels, plek, open of dicht. Maak plekken schoon met een enzymreiniger.",
+        "dont": "Do not punish: it makes fear and the problem worse. Avoid scented litter and strong cleaners with ammonia or phenols.",
+        "dont_nl": "Niet straffen: dat maakt angst en het probleem erger. Vermijd geurkorrels en sterke schoonmaakmiddelen met ammoniak of fenolen.",
+        "tell": "When it started, where it happens and what has changed at home.",
+        "tell_nl": "Wanneer het begon, waar het gebeurt en wat er thuis veranderd is.",
+        "sources": [
+          "https://icatcare.org/articles/soiling-indoors"
+        ]
+      },
+      {
+        "id": "walk",
+        "cat": "walk",
+        "level": "planned",
+        "title": "Fear, barking or pulling on walks",
+        "title_nl": "Angst, blaffen of trekken tijdens de wandeling",
+        "see": "Lunges, barks, growls, snaps or pulls on the lead. Early warnings: lip licking, yawning, ears back, turning the head away, freezing, refusing treats.",
+        "see_nl": "Uitvallen, blaffen, grommen, happen of trekken aan de lijn. Eerste waarschuwingen: lippen likken, gapen, oren naar achteren, kop wegdraaien, verstijven, geen snoepjes aannemen.",
+        "when": "New or sudden: see your vet soon, pain can be a cause. Strong or lasting: also a qualified behaviour professional.",
+        "when_nl": "Nieuw of plotseling: ga snel naar de dierenarts, pijn kan een oorzaak zijn. Heftig of blijvend: ook naar een gekwalificeerde gedragsdeskundige.",
+        "do": "Increase the distance from what worries it and calmly walk away. Walk at quiet times and places, keep the lead loose, reward calm behaviour. Note what sets it off.",
+        "do_nl": "Vergroot de afstand tot wat je hond spannend vindt en loop rustig weg. Wandel op rustige tijden en plekken, houd de lijn los, beloon rustig gedrag. Noteer wat het uitlokt.",
+        "dont": "Do not scold, punish or intimidate. Do not force it to meet what scares it.",
+        "dont_nl": "Niet mopperen, straffen of intimideren. Dwing je hond niet naar wat hem bang maakt.",
+        "tell": "When it started, what sets it off, signs of pain or illness, changes in routine. A video or your notes help.",
+        "tell_nl": "Wanneer het begon, wat het uitlokt, signalen van pijn of ziekte, veranderingen in de routine. Een filmpje of je notities helpen.",
+        "sources": [
+          "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/reactive-dog"
+        ]
+      },
+      {
+        "id": "home",
+        "cat": "home",
+        "level": "planned",
+        "title": "Chewing, scratching or crying at home",
+        "title_nl": "Slopen, krabben of veel geluid maken in huis",
+        "see": "Chews or destroys things, scratches, meows or barks more than usual. A sudden change can mean pain or illness. In cats, any change in routine (hiding, sleeping or eating differently) counts.",
+        "see_nl": "Knaagt of sloopt, krabt, miauwt of blaft meer dan normaal. Een plotselinge verandering kan op pijn of ziekte wijzen. Bij katten telt elke verandering in de routine (verstoppen, anders slapen of eten).",
+        "when": "Sudden, lasting or risk of injury: see your vet. Do not assume it is boredom or separation anxiety. Swallowed something or chewed something toxic: see \"Possible poisoning\", that is urgent.",
+        "when_nl": "Plotseling, blijvend of kans op letsel: ga naar de dierenarts. Ga er niet van uit dat het verveling of verlatingsangst is. Iets ingeslikt of op iets giftigs gekauwd: zie \"Mogelijke vergiftiging\", dat is spoed.",
+        "do": "Note when it happens and what has changed (less exercise, a baby, another pet, visitors). Put valuable or dangerous things away. Offer chews, toys and activities, enough exercise and rest. Interrupt calmly and redirect.",
+        "do_nl": "Noteer wanneer het gebeurt en wat er veranderd is (minder beweging, een baby, een ander dier, bezoek). Berg waardevolle of gevaarlijke spullen op. Bied kauwspullen, speelgoed en activiteiten, genoeg beweging en rust. Onderbreek rustig en leid af.",
+        "dont": "Do not scold or punish. Do not expect it to pass by itself.",
+        "dont_nl": "Niet mopperen of straffen. Verwacht niet dat het vanzelf overgaat.",
+        "tell": "When and where it started, how often, how it developed and what changed. A video helps.",
+        "tell_nl": "Wanneer en waar het begon, hoe vaak, hoe het zich ontwikkelde en wat er veranderde. Een filmpje helpt.",
+        "sources": [
+          "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/destructive",
+          "https://icatcare.org/articles/problem-behaviour-in-cats"
+        ]
+      }
+    ]
   }
 };

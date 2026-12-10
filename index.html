@@ -60,6 +60,21 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 .sos .call.alt{background:#fff;color:#8a2a1c;border:1px solid #b3361f}
 .sos ol{margin:6px 0 0 18px;padding:0}
 .legend{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px;font-size:13px;margin:0 0 10px}
+.guide{background:#f3f7f4;border-color:#c9dccf}
+.guide .intro{font-size:14px;margin:0 0 8px}
+.chips{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.chips button{background:#fff;color:var(--g);border:1px solid var(--g);text-align:left;font-weight:600}
+.chips button.on{background:var(--g);color:#fff}
+.chips button.urg{border-color:#b3361f;color:#8a2a1c}
+.chips button.urg.on{background:#b3361f;color:#fff}
+.gcard{border-top:1px solid var(--line)}
+.gcard>summary{font-size:15px;color:var(--ink)}
+.gcard h4{margin:10px 0 2px;font-size:14px;color:var(--g)}
+.gcard p{margin:0;font-size:14px}
+.lvl{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;font-weight:600}
+.lvl.now{background:#fbe1dc;color:#8a2a1c}.lvl.soon{background:var(--warnbg);color:var(--warn)}.lvl.planned{background:#e3eee7;color:var(--g)}
+.guide .call{display:block;background:#b3361f;color:#fff;text-decoration:none;border-radius:999px;padding:12px 16px;text-align:center;font-weight:700;margin:8px 0}
+#findVet{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:auto;max-width:90%;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
 @media (max-width:420px){.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -76,6 +91,8 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
   <select id="city" class="city" aria-label="City"></select>
 
   <div id="sos"></div>
+
+  <div id="guide"></div>
 
   <div id="content"></div>
 
@@ -99,10 +116,11 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 
   <footer id="tFoot"></footer>
 </div>
+<button id="findVet" hidden></button>
 
-<script src="logo.js?v=15"></script>
-<script src="mapas.js?v=15"></script>
-<script src="data.js?v=15"></script>
+<script src="logo.js?v=16"></script>
+<script src="mapas.js?v=16"></script>
+<script src="data.js?v=16"></script>
 <script>
 const I18N = {
   en: {
@@ -166,7 +184,8 @@ const SRC_NAMES = [
   [/(^|\.)tilburg\.nl$/, "Gemeente Tilburg"], [/(^|\.)breda\.nl$/, "Gemeente Breda"], [/(^|\.)rotterdam\.nl$/, "Gemeente Rotterdam"],
   [/(^|\.)denhaag\.nl$/, "Gemeente Den Haag"], [/(^|\.)utrecht\.nl$/, "Gemeente Utrecht"], [/(^|\.)amsterdam\.nl$/, "Gemeente Amsterdam"],
   [/anicura\.nl/, "AniCura"], [/dierenziekenhuiseindhoven\.nl/, "Dierenziekenhuis Eindhoven"], [/diergeneeskunde\.nl/, "Diergeneeskunde.nl"],
-  [/rvo\.nl/, "RVO (Rijksdienst voor Ondernemend Nederland)"], [/nhnieuws\.nl/, "NH Nieuws"]
+  [/rvo\.nl/, "RVO (Rijksdienst voor Ondernemend Nederland)"], [/nhnieuws\.nl/, "NH Nieuws"],
+  [/pdsa\.org\.uk/, "PDSA"], [/bluecross\.org\.uk/, "Blue Cross"], [/dogstrust\.org\.uk/, "Dogs Trust"], [/icatcare\.org/, "International Cat Care"]
 ];
 const srcName = s => { let h; try { h = new URL(s).hostname; } catch(e) { return ""; }
   const m = SRC_NAMES.find(([re]) => re.test(re.source.includes("\\/") ? s : h)); const n = m ? m[1] : h.replace(/^www\./, "");
@@ -213,9 +232,50 @@ function renderSos(c){
     <div class="row lbl">${t("source")}: RVO · Rijksoverheid · Amivedi</div></div></details>`;
 }
 
+// "What's up with your companion?" guide: orientation cards, never a diagnosis. Find-a-vet button always visible while open.
+const GI = {
+  en: { h: "What's up with your companion?", intro: "Find out when to get help and what to avoid. This guide does not diagnose and does not replace your vet.",
+        disc: "Guidance based on reference veterinary sources. Always contact your vet.", urgent: "🚨 I need help urgently", home: "🏠 Something has changed at home", walk: "🦮 We have trouble on walks",
+        see: "What you notice", when: "When to get help", do: "What you can do while you call", dont: "What not to do", tell: "What to tell the vet",
+        now: "Emergency now", soon: "See a vet soon", planned: "Book a visit", find: "🔎 Find a vet", callVet: "Call the emergency vet", pick: "Choose what fits best:" },
+  nl: { h: "Wat is er met je maatje?", intro: "Ontdek wanneer je hulp moet vragen en wat je beter niet doet. Deze gids stelt geen diagnose en vervangt je dierenarts niet.",
+        disc: "Informatie ter oriëntatie, gebaseerd op veterinaire bronnen. Neem altijd contact op met je dierenarts.", urgent: "🚨 Ik heb dringend hulp nodig", home: "🏠 Er is iets veranderd in huis", walk: "🦮 We hebben moeite tijdens de wandeling",
+        see: "Wat je ziet", when: "Wanneer hulp vragen", do: "Wat je kunt doen terwijl je belt", dont: "Wat je niet moet doen", tell: "Wat je de dierenarts vertelt",
+        now: "Nu spoed", soon: "Snel naar de dierenarts", planned: "Afspraak maken", find: "🔎 Zoek een dierenarts", callVet: "Bel de spoeddierenarts", pick: "Kies wat het beste past:" }
+};
+const gt = k => (GI[L] && GI[L][k]) || GI.en[k];
+let gCat = null;
+function renderGuide(c){
+  const box = $("guide"); const g = DATA && DATA.guide; if (!g || !g.cards) { box.innerHTML = ""; return; }
+  const wasOpen = !!(box.querySelector("details.guide") || {}).open || location.hash === "#hulp";
+  const vet = c && c.vets.find(v => v.sosPhone);
+  const callBtn = vet ? `<a class="call" href="${telHref(vet.sosPhone)}">📞 ${gt("callVet")} · ${esc(vet.sosPhone)}</a>` : "";
+  const chip = k => `<button type="button" data-cat="${k}" class="${k === "urgent" ? "urg " : ""}${gCat === k ? "on" : ""}">${gt(k)}</button>`;
+  const cards = g.cards.filter(x => x.cat === gCat).map(x => `
+    <details class="gcard"><summary>${esc(tx(x,"title"))}<span class="lvl ${x.level}">${gt(x.level)}</span></summary>
+      ${["see","when","do","dont","tell"].map(k => `<h4>${gt(k)}</h4><p>${esc(tx(x,k))}</p>`).join("")}
+      <div class="row lbl" style="margin:8px 0 12px">${t("source")}: ${x.sources.map(u => esc(srcName(u))).filter((v,i,a) => a.indexOf(v) === i).join(" · ")}. ${gt("disc")}</div>
+    </details>`).join("");
+  box.innerHTML = `<details class="panel guide"${wasOpen ? " open" : ""}><summary>🩺 ${gt("h")}</summary>
+    <p class="intro">${gt("intro")}</p><div class="legend">${gt("disc")}</div>
+    <div class="lbl" style="font-size:14px">${gt("pick")}</div>
+    <div class="chips">${chip("urgent")}${chip("home")}${chip("walk")}</div>
+    ${gCat === "urgent" ? callBtn : ""}${cards}<div style="height:10px"></div></details>`;
+  const d = box.querySelector("details.guide");
+  box.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => { gCat = gCat === b.dataset.cat ? null : b.dataset.cat; renderGuide(c); }));
+  d.addEventListener("toggle", findVetUI); findVetUI();
+}
+function findVetUI(){
+  const d = document.querySelector("#guide details.guide"); const b = $("findVet");
+  b.textContent = gt("find"); b.hidden = !(d && d.open); document.body.style.paddingBottom = b.hidden ? "" : "70px";
+}
+$("findVet").addEventListener("click", () => { const v = $("vetsPanel"); if (!v) return; v.open = true; v.scrollIntoView({ behavior: "smooth", block: "start" }); });
+window.addEventListener("hashchange", () => { if (location.hash === "#hulp") { const d = document.querySelector("#guide details.guide"); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } } });
+
 function renderCity(){
   const c = cities().find(x => x.id === $("city").value);
   renderSos(c);
+  renderGuide(c);
   if (!c) { $("content").innerHTML = `<p class="panel">${t("noData")}</p>`; return; }
   const parks = c.parks.map(p => `
     <div class="item"><b>${esc(p.name)}</b>${badge(p.verified)}
@@ -242,7 +302,7 @@ function renderCity(){
     <div class="item"><b>${esc(tx(x,"title"))}</b><div class="row">${esc(tx(x,"text"))}</div>${src(x.source)}</div>`).join("")}</details>` : "";
   $("content").innerHTML = `
     <details class="panel" open><summary>${t("parks")}</summary>${parks}</details>
-    <details class="panel"><summary>${t("vets")}</summary>${vets}</details>
+    <details class="panel" id="vetsPanel"><summary>${t("vets")}</summary>${vets}</details>
     ${tips}`;
   try { localStorage.setItem("pe_city", c.id); } catch(e){}
 }
