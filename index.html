@@ -78,6 +78,13 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 .guide ol li{margin-bottom:6px}
 .guide .call{display:block;background:#b3361f;color:#fff;text-decoration:none;border-radius:999px;padding:12px 16px;text-align:center;font-weight:700;margin:8px 0}
 #findVet{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:auto;max-width:90%;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
+.pchead{display:flex;gap:12px;align-items:center}
+.pphoto{flex:0 0 76px;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#eef3ef;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pphoto img{width:100%;height:100%;object-fit:cover}
+.pphoto span{font-size:30px;text-align:center;line-height:1.1}.pphoto small{display:block;font-size:11px;color:var(--mut)}
+.pacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pacts .small{background:#fff;color:var(--g);border:1px solid var(--g)}
+#printArea{display:none}
+@media print{body.printing>*{display:none!important}body.printing>#printArea{display:block!important;padding:20px}#printArea .petcard{border:1px solid #999;border-radius:14px;padding:16px;max-width:420px}#printArea .noprint,#printArea input{display:none!important}}
 @media (max-width:420px){.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -120,10 +127,11 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
   <footer id="tFoot"></footer>
 </div>
 <button id="findVet" hidden></button>
+<div id="printArea"></div>
 
-<script src="logo.js?v=18"></script>
-<script src="mapas.js?v=18"></script>
-<script src="data.js?v=18"></script>
+<script src="logo.js?v=19"></script>
+<script src="mapas.js?v=19"></script>
+<script src="data.js?v=19"></script>
 <script>
 const I18N = {
   en: {
@@ -345,10 +353,10 @@ offlineStatus();
 const PI = {
   en: { petsTitle: "My pet card", legend: "Saved only on this phone, never sent anywhere. Handy if your pet gets lost or you go to an emergency vet.",
         name: "Name", dog: "Dog", cat: "Cat", chip: "Chip number", vet: "Your vet (name)", vetL: "Vet", vetPhone: "Your vet's phone", addPet: "Add a pet", save: "Save",
-        del: "Delete", confirmDel: "Delete this card?", noPets: "No card yet.", call: "Call", saveErr: "Could not save on this device." },
+        del: "Delete", confirmDel: "Delete this card?", photo: "Photo (optional)", addPhoto: "Tap to add a photo", print: "🖨️ Print", copy: "📋 Copy", email: "✉️ Email", share: "📤 Share", copied: "Copied.", cardTitle: "Pet card", photoErr: "Could not use this photo.", noPets: "No card yet.", call: "Call", saveErr: "Could not save on this device." },
   nl: { petsTitle: "Kaart van mijn huisdier", legend: "Alleen op deze telefoon bewaard, nergens naartoe gestuurd. Handig als je dier kwijt is of als je naar een spoeddierenarts gaat.",
         name: "Naam", dog: "Hond", cat: "Kat", chip: "Chipnummer", vet: "Je dierenarts (naam)", vetL: "Dierenarts", vetPhone: "Telefoon van je dierenarts", addPet: "Dier toevoegen", save: "Opslaan",
-        del: "Verwijderen", confirmDel: "Deze kaart verwijderen?", noPets: "Nog geen kaart.", call: "Bellen", saveErr: "Kon niet opslaan op dit apparaat." }
+        del: "Verwijderen", confirmDel: "Deze kaart verwijderen?", photo: "Foto (optioneel)", addPhoto: "Tik om een foto toe te voegen", print: "🖨️ Printen", copy: "📋 Kopiëren", email: "✉️ E-mailen", share: "📤 Delen", copied: "Gekopieerd.", cardTitle: "Huisdierkaart", photoErr: "Deze foto kon niet worden gebruikt.", noPets: "Nog geen kaart.", call: "Bellen", saveErr: "Kon niet opslaan op dit apparaat." }
 };
 const pt = k => (PI[L] && PI[L][k]) || PI.en[k] || k;
 const CARD_KEY = "pe_cards_v1";
@@ -362,11 +370,28 @@ function loadCards(){
 }
 let CARDS = loadCards();
 function saveCards(){ try { localStorage.setItem(CARD_KEY, JSON.stringify({ version: 1, cards: CARDS })); return true; } catch(e){ return false; } }
+function petText(c){
+  return [`${pt("cardTitle")}: ${c.name} (${c.species === "cat" ? pt("cat") : pt("dog")})`, `${pt("chip")}: ${c.chip || "-"}`,
+    `${pt("vetL")}: ${c.vet || "-"}${c.vetPhone ? " · " + c.vetPhone : ""}`].join("\n");
+}
+// Photo: shrunk to a 240 px square on the phone, kept only in this browser.
+function readPhoto(file){
+  return new Promise((ok, bad) => { if (!file || !/^image\//.test(file.type)) return bad();
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => { const n = 240, cv = document.createElement("canvas"); cv.width = cv.height = n;
+      const m = Math.min(img.width, img.height); cv.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, n, n);
+      URL.revokeObjectURL(url); ok(cv.toDataURL("image/jpeg", 0.8)); };
+    img.onerror = () => { URL.revokeObjectURL(url); bad(); }; img.src = url; });
+}
 function renderPets(msg){
-  const cards = CARDS.map(c => `<div class="item"><b>${esc(c.name)}</b> <span class="lbl">· ${c.species === "cat" ? pt("cat") : pt("dog")}</span>
+  const canShare = !!navigator.share;
+  const cards = CARDS.map(c => `<div class="item petcard" data-card="${esc(c.id)}">
+      <div class="pchead"><label class="pphoto" title="${pt("addPhoto")}">${c.photo && /^data:image\/jpeg;base64,/.test(c.photo) ? `<img src="${c.photo}" alt="${esc(c.name)}">` : `<span>${c.species === "cat" ? "🐈" : "🐕"}<small>+ 📷</small></span>`}<input type="file" accept="image/*" data-act="photo" data-id="${esc(c.id)}" hidden></label>
+      <div><b style="font-size:19px">${esc(c.name)}</b> <span class="lbl">· ${c.species === "cat" ? pt("cat") : pt("dog")}</span>
       <div class="row"><span class="lbl">${pt("chip")}:</span> <b style="font-size:18px;letter-spacing:1px">${esc(c.chip || "-")}</b></div>
-      <div class="row"><span class="lbl">${pt("vetL")}:</span> ${esc(c.vet || "-")}${c.vetPhone ? ` · <a href="${telHref(c.vetPhone)}">${esc(c.vetPhone)}</a>` : ""}</div>
-      <button class="small danger" data-act="del" data-id="${esc(c.id)}">${pt("del")}</button></div>`).join("");
+      <div class="row"><span class="lbl">${pt("vetL")}:</span> ${esc(c.vet || "-")}${c.vetPhone ? ` · <a href="${telHref(c.vetPhone)}">${esc(c.vetPhone)}</a>` : ""}</div></div></div>
+      <div class="pacts noprint"><button class="small" data-act="print" data-id="${esc(c.id)}">${pt("print")}</button><button class="small" data-act="copy" data-id="${esc(c.id)}">${pt("copy")}</button><button class="small" data-act="email" data-id="${esc(c.id)}">${pt("email")}</button>${canShare ? `<button class="small" data-act="share" data-id="${esc(c.id)}">${pt("share")}</button>` : ""}</div>
+      <button class="small danger noprint" data-act="del" data-id="${esc(c.id)}">${pt("del")}</button></div>`).join("");
   $("pets").innerHTML = `<details class="panel"${CARDS.length ? " open" : ""}><summary>${pt("petsTitle")}</summary>
     <div class="legend">${pt("legend")}</div>
     ${cards || `<div class="row lbl">${pt("noPets")}</div>`}
@@ -378,6 +403,7 @@ function renderPets(msg){
           <input name="chip" placeholder="${pt("chip")}" inputmode="numeric" maxlength="20">
           <input name="vet" placeholder="${pt("vet")}" maxlength="60">
           <input name="vetPhone" placeholder="${pt("vetPhone")}" inputmode="tel" maxlength="20">
+          <label class="lbl" style="font-size:13px">${pt("photo")}<input name="photo" type="file" accept="image/*"></label>
         </div>
         <button type="submit">${pt("save")}</button>
       </form>
@@ -388,11 +414,30 @@ function renderPets(msg){
 $("pets").addEventListener("submit", e => {
   const f = e.target; if (!f.dataset || f.dataset.form !== "card") return;
   e.preventDefault(); const fd = new FormData(f); const g = k => String(fd.get(k) || "").trim();
-  CARDS.push({ id: uid(), name: g("name"), species: fd.get("species") === "cat" ? "cat" : "dog", chip: g("chip").replace(/[^\d]/g, ""), vet: g("vet"), vetPhone: g("vetPhone") });
-  renderPets(saveCards() ? "" : pt("saveErr"));
+  const card = { id: uid(), name: g("name"), species: fd.get("species") === "cat" ? "cat" : "dog", chip: g("chip").replace(/[^\d]/g, ""), vet: g("vet"), vetPhone: g("vetPhone") };
+  const file = fd.get("photo");
+  const done = () => { CARDS.push(card); renderPets(saveCards() ? "" : pt("saveErr")); };
+  if (file && file.size) readPhoto(file).then(u => { card.photo = u; done(); }, done); else done();
+});
+$("pets").addEventListener("change", e => {
+  const i = e.target; if (!i.dataset || i.dataset.act !== "photo") return;
+  const c = CARDS.find(x => x.id === i.dataset.id); if (!c) return;
+  readPhoto(i.files[0]).then(u => { c.photo = u; renderPets(saveCards() ? "" : pt("saveErr")); }, () => renderPets(pt("photoErr")));
 });
 $("pets").addEventListener("click", e => {
-  const b = e.target.closest("[data-act='del']"); if (!b) return;
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const c = CARDS.find(x => x.id === b.dataset.id); if (!c) return;
+  const act = b.dataset.act;
+  if (act === "print") { const pa = $("printArea"); pa.innerHTML = `<div class="petcard">${b.closest(".petcard").innerHTML}</div>`; document.body.classList.add("printing");
+    const end = () => { pa.innerHTML = ""; document.body.classList.remove("printing"); window.removeEventListener("afterprint", end); };
+    window.addEventListener("afterprint", end); window.print(); return; }
+  if (act === "copy") { (navigator.clipboard ? navigator.clipboard.writeText(petText(c)) : Promise.reject()).then(() => { b.textContent = pt("copied"); setTimeout(() => b.textContent = pt("copy"), 1500); }, () => {}); return; }
+  if (act === "email") { location.href = "mailto:?subject=" + encodeURIComponent(pt("cardTitle") + ": " + c.name) + "&body=" + encodeURIComponent(petText(c)); return; }
+  if (act === "share") { const data = { title: pt("cardTitle") + ": " + c.name, text: petText(c) };
+    if (c.photo) { try { const bin = atob(c.photo.split(",")[1]); const u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+      const f = new File([u8], (c.name || "pet") + ".jpg", { type: "image/jpeg" }); if (navigator.canShare && navigator.canShare({ files: [f] })) data.files = [f]; } catch(err){} }
+    navigator.share(data).catch(() => {}); return; }
+  if (act !== "del") return;
   if (!confirm(pt("confirmDel"))) return;
   CARDS = CARDS.filter(c => c.id !== b.dataset.id); renderPets(saveCards() ? "" : pt("saveErr"));
 });
