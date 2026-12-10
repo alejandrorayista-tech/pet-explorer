@@ -37,7 +37,7 @@ details[open]>summary::after{content:"–"}
 .lbl{color:var(--mut)}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--warnbg);color:var(--warn);margin-top:6px}
 a{color:var(--g)}
-.offline{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;margin-top:14px}
+.appbox{border:2px solid var(--g);background:#fff;border-radius:14px;margin:14px 0;overflow:hidden}.appbox>summary{background:var(--g);color:#fff;padding:13px 14px;font-size:16px;display:flex;justify-content:space-between;align-items:center}.appbox>summary::after{content:"+";font-size:22px;font-weight:400;color:#fff;float:none}.appbox .subsec:first-child{border-top:0;padding-top:0}.appbox[open]>summary::after{content:"−"}.appbox>summary::-webkit-details-marker{display:none}.abody{padding:2px 14px 14px}.appbox .subsec{margin-top:12px}.appbox .subsec+.subsec{border-top:1px solid var(--line);padding-top:12px}.appbox button{margin-top:8px}
 button{background:var(--g);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;width:100%}
 .status{font-size:14px;color:var(--mut);margin:8px 0 0}
 footer{font-size:13px;color:var(--mut);margin:18px 0 40px;line-height:1.5}
@@ -114,20 +114,25 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
   <div id="pets"></div>
 
 
-  <div class="offline">
-    <strong id="tOffH"></strong>
-    <p class="status" id="offStatus"></p>
-    <button id="dl"></button>
-    <p class="status" id="tOffN"></p>
-    <div class="subsec" id="install" hidden>
-      <strong id="tInstH"></strong>
-      <p class="status" id="tInstWhy"></p>
-      <button id="instBtn" hidden></button>
-      <p class="status" id="tInstN"></p>
-      <div class="row"><b>Android</b>: <span id="tInstA"></span></div>
-      <div class="row"><b>iPhone</b>: <span id="tInstI"></span></div>
+  <details class="appbox" id="appbox">
+    <summary id="tAppH"></summary>
+    <div class="abody">
+      <div class="subsec" id="install" hidden>
+        <strong id="tInstH"></strong>
+        <p class="status" id="tInstWhy"></p>
+        <button id="instBtn" hidden></button>
+        <p class="status" id="tInstN"></p>
+        <div class="row" id="tInstA"></div>
+        <div class="row" id="tInstI"></div>
+      </div>
+      <div class="subsec">
+        <strong id="tOffH"></strong>
+        <p class="status" id="offStatus"></p>
+        <button id="dl"></button>
+        <p class="status" id="tOffN"></p>
+      </div>
     </div>
-  </div>
+  </details>
 
   <div class="brandbox">
     <img id="brandLogo" alt="Patunela">
@@ -143,9 +148,9 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=24"></script>
-<script src="mapas.js?v=24"></script>
-<script src="data.js?v=24"></script>
+<script src="logo.js?v=25"></script>
+<script src="mapas.js?v=25"></script>
+<script src="data.js?v=25"></script>
 <script>
 const I18N = {
   en: {
@@ -154,13 +159,13 @@ const I18N = {
     notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map",
     dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
-    offH: "Offline use", offNot: "Not downloaded. This works only with a connection.",
-    offCopy: "Offline copy saved: version {v} (saved {d}). Complete.",
-    offUpd: "Offline copy: version {v} (saved {d}). Update available: {c}. Save again to update.",
-    dlBtn: "Save full directory on this device", dlNote: "Saving the directory lets you read it without signal. Phone numbers can be read offline, but calling needs a connection. Maps are stored once the app has been opened online.",
+    appH: "📲 App & offline", offH: "Use without signal", offNot: "Not saved yet.",
+    offCopy: "Saved on this device ({d}).",
+    offUpd: "Saved ({d}). New version available: save again.",
+    dlBtn: "Save for offline use", dlNote: "Calling still needs signal.",
     dlOk: "Saved. You can read the directory without signal.", dlFail: "Could not download. Check your connection and try again.", dlErr: "Could not save on this device (storage is blocked or full).",
-    instH: "📲 Or put Pet Explorer on your phone", instBtn: "Add Pet Explorer to my phone", instAndroid: "", instWhy: "Add it to your home screen once and it opens like an app, whenever you want: no need to scan the QR code again. After the first time it also works without signal.", instStepBtn: "tap the button above, or ", instStepA: "open the Chrome menu (⋮) and choose “Install app” / “Add to Home screen”.",
-    instIos: "in Safari tap the Share button (square with arrow), then “Add to Home Screen”.", instOk: "Installed. Open Pet Explorer from your home screen.",
+    instH: "Put Pet Explorer on your phone", instBtn: "Add Pet Explorer to my phone", instAndroid: "", instWhy: "Opens like an app: no QR code needed, and it also works without signal.", instStepBtn: "", instStepA: "Android: Chrome menu (⋮) › “Install app”.",
+    instIos: "iPhone: Safari › Share › “Add to Home Screen”.", instOk: "Installed. Open Pet Explorer from your home screen.",
     brand: "Pet Explorer is a free guide by Patunela, everyday accessories for dogs and cats from Tilburg.", shop: "Visit patunela.com", ask: "Questions or tips?",
     foot: "Check local rules and posted signs before you go. Call the clinic before visiting. Information is reviewed manually; the date shown on each entry is the last review."
   },
@@ -170,13 +175,13 @@ const I18N = {
     notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart",
     dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
-    offH: "Offline gebruik", offNot: "Niet gedownload. Dit werkt alleen met verbinding.",
-    offCopy: "Offline kopie opgeslagen: versie {v} (opgeslagen {d}). Compleet.",
-    offUpd: "Offline kopie: versie {v} (opgeslagen {d}). Update beschikbaar: {c}. Sla opnieuw op om bij te werken.",
-    dlBtn: "Volledige map op dit apparaat opslaan", dlNote: "Door de map op te slaan, kun je hem zonder bereik lezen. Telefoonnummers zijn offline te lezen, maar bellen vereist een verbinding. Kaarten worden opgeslagen zodra de app een keer online is geopend.",
+    appH: "📲 App & offline", offH: "Gebruiken zonder bereik", offNot: "Nog niet opgeslagen.",
+    offCopy: "Opgeslagen op dit apparaat ({d}).",
+    offUpd: "Opgeslagen ({d}). Nieuwe versie beschikbaar: sla opnieuw op.",
+    dlBtn: "Opslaan voor offline gebruik", dlNote: "Bellen heeft wel bereik nodig.",
     dlOk: "Opgeslagen. Je kunt de map nu lezen zonder bereik.", dlFail: "Downloaden mislukt. Controleer je verbinding en probeer opnieuw.", dlErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol).",
-    instH: "📲 Of zet Pet Explorer op je telefoon", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "", instWhy: "Zet hem één keer op je beginscherm en hij opent als een app, wanneer je maar wilt: je hoeft de QR-code niet opnieuw te scannen. Na de eerste keer werkt hij ook zonder bereik.", instStepBtn: "tik op de knop hierboven, of ", instStepA: "open het Chrome-menu (⋮) en kies “App installeren” / “Toevoegen aan startscherm”.",
-    instIos: "tik in Safari op de Deel-knop (vierkant met pijl) en daarna op “Zet op beginscherm”.", instOk: "Geïnstalleerd. Open Pet Explorer vanaf je beginscherm.",
+    instH: "Zet Pet Explorer op je telefoon", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "", instWhy: "Opent als een app: geen QR-code nodig, en werkt ook zonder bereik.", instStepBtn: "", instStepA: "Android: Chrome-menu (⋮) › “App installeren”.",
+    instIos: "iPhone: Safari › Deel › “Zet op beginscherm”.", instOk: "Geïnstalleerd. Open Pet Explorer vanaf je beginscherm.",
     brand: "Pet Explorer is een gratis gids van Patunela, accessoires voor honden en katten uit Tilburg.", shop: "Bezoek patunela.com", ask: "Vragen of tips?",
     foot: "Controleer lokale regels en bebording voordat je gaat. Bel de kliniek voordat je langsgaat. De informatie wordt handmatig gecontroleerd; de datum bij elk item is de laatste controle."
   }
@@ -222,6 +227,7 @@ const src = s => s && /^https:\/\//.test(s) && srcName(s) ? `<div class="row lbl
 function applyStatic(){
   $("tTitle").textContent = t("title");
   $("tSub").textContent = t("sub");
+  $("tAppH").textContent = t("appH");
   $("tOffH").textContent = t("offH");
   $("dl").textContent = t("dlBtn");
   $("tOffN").textContent = t("dlNote");
@@ -342,8 +348,8 @@ function offlineStatus(){
   if (!saved) { $("offStatus").textContent = t("offNot"); return; }
   const v = saved.data.version;
   $("offStatus").textContent = (cur && v !== cur)
-    ? fill(t("offUpd"), { v, d: saved.savedAt, c: cur })
-    : fill(t("offCopy"), { v, d: saved.savedAt });
+    ? fill(t("offUpd"), { v, d: saved.savedAt.split("-").reverse().join("-"), c: cur })
+    : fill(t("offCopy"), { v, d: saved.savedAt.split("-").reverse().join("-") });
 }
 
 $("dl").addEventListener("click", () => {
