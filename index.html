@@ -40,7 +40,7 @@ a{color:var(--g)}
 .appbox{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:0 16px}.appbox>summary{display:block;text-align:center;padding:16px 0;color:var(--ink);font-weight:400}.appbox>summary::after,.appbox[open]>summary::after{content:none}.appbox>summary::-webkit-details-marker{display:none}.apph{display:block;font-weight:700;color:var(--g);font-size:17px}.appsub{display:block;font-size:14px;color:var(--mut);margin-top:4px}.appmore{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--g);text-decoration:underline}.appbox[open] .appmore{display:none}.abody{padding:0 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.half{background:var(--cream);border-radius:12px;padding:12px}.half strong{display:block;font-size:15px}.half .status{margin-top:6px;font-size:13px}.half .row{font-size:13px;margin-top:8px}@media(max-width:330px){.abody{grid-template-columns:1fr}}.appbox button{margin-top:8px;padding:10px 12px;font-size:14px}
 button{background:var(--g);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;width:100%}
 .status{font-size:14px;color:var(--mut);margin:8px 0 0}
-footer{font-size:13px;color:var(--mut);margin:18px 0 40px;line-height:1.5}
+footer{font-size:12px;color:var(--mut);margin:16px 6px 0;line-height:1.5;text-align:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 form input,form select{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;box-sizing:border-box;margin:0}
 .small{width:auto;padding:6px 12px;font-size:13px}
@@ -80,7 +80,7 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 #findVet{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:auto;max-width:90%;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
 .pform{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;align-items:end}.pform input,.pform select{padding:7px 8px;font-size:14px}.pform label{font-size:12px;color:var(--mut)}.pform .full{grid-column:1/-1}.pform .chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}.pform .chk input{width:auto}
 .addpet>summary{font-size:15px;padding:6px 0}
-.brandbox{text-align:center;padding:10px 16px 0;margin-top:18px}#tBrand{font-size:13px;color:var(--mut)}.brandbox img{height:96px;width:auto}.brandbox p{margin:6px 0}.shoplink{font-weight:700;font-size:16px}.slogan{font-weight:700;color:var(--g)}.shopbtn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-weight:600;margin:6px 0}.social{font-size:14px}
+.brandbox{text-align:center;padding:30px 16px 40px;margin-top:30px;border-top:1px solid var(--line)}#tBrand{font-size:13px;color:var(--mut)}.brandbox img{height:96px;width:auto}.brandbox p{margin:6px 0}.shoplink{font-weight:700;font-size:16px}.slogan{font-weight:700;color:var(--g)}.shopbtn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-weight:600;margin:6px 0}.social{font-size:14px}
 .pchead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 
 .pphoto{flex:0 0 76px;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#eef3ef;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -133,6 +133,8 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
     </div>
   </details>
 
+  <footer id="tFoot"></footer>
+
   <div class="brandbox">
     <img id="brandLogo" alt="Patunela">
     <p class="slogan">Thoughtfully chosen for happy paws 🐾</p>
@@ -142,7 +144,6 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
     <p class="lbl" style="font-size:13px"><span id="tAsk"></span> <a href="mailto:hello@patunela.com">hello@patunela.com</a></p>
   </div>
 
-  <footer id="tFoot"></footer>
 </div>
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
