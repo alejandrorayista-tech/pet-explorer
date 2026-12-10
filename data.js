@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-10-1",
+  "version": "2026-12-10-2",
   "updated": "2026-12-06",
   "cities": [
     {
@@ -758,23 +758,45 @@ window.PE_DATA = {
         ]
       },
       {
-        "id": "walk",
-        "cat": "walk",
-        "level": "planned",
-        "title": "Fear, barking or pulling on walks",
-        "title_nl": "Angst, blaffen of trekken tijdens de wandeling",
-        "see": "Lunges, barks, growls, snaps or pulls on the lead. Early warnings: lip licking, yawning, ears back, turning the head away, freezing, refusing treats.",
-        "see_nl": "Uitvallen, blaffen, grommen, happen of trekken aan de lijn. Eerste waarschuwingen: lippen likken, gapen, oren naar achteren, kop wegdraaien, verstijven, geen snoepjes aannemen.",
-        "when": "New or sudden: see your vet soon, pain can be a cause. Strong or lasting: also a qualified behaviour professional.",
-        "when_nl": "Nieuw of plotseling: ga snel naar de dierenarts, pijn kan een oorzaak zijn. Heftig of blijvend: ook naar een gekwalificeerde gedragsdeskundige.",
-        "do": "Increase the distance from what worries it and calmly walk away. Walk at quiet times and places, keep the lead loose, reward calm behaviour. Note what sets it off.",
-        "do_nl": "Vergroot de afstand tot wat je hond spannend vindt en loop rustig weg. Wandel op rustige tijden en plekken, houd de lijn los, beloon rustig gedrag. Noteer wat het uitlokt.",
-        "dont": "Do not scold, punish or intimidate. Do not force it to meet what scares it.",
-        "dont_nl": "Niet mopperen, straffen of intimideren. Dwing je hond niet naar wat hem bang maakt.",
-        "tell": "When it started, what sets it off, signs of pain or illness, changes in routine. A video or your notes help.",
-        "tell_nl": "Wanneer het begon, wat het uitlokt, signalen van pijn of ziekte, veranderingen in de routine. Een filmpje of je notities helpen.",
+        "id": "eating",
+        "cat": "home",
+        "level": "soon",
+        "title": "Eating less or not at all",
+        "title_nl": "Eet minder of helemaal niet",
+        "see": "Eats less or leaves food, loses weight, is lethargic, drools, paws at its mouth or chews on one side, vomits or has diarrhoea, yellow gums or eyes.",
+        "see_nl": "Eet minder of laat eten staan, valt af, is sloom, kwijlt, krabt aan de bek of kauwt aan één kant, braakt of heeft diarree, geel tandvlees of gele ogen.",
+        "when": "Cat stops eating: call your vet for an appointment, not eating is risky for cats. Dog has eaten nothing for more than 24 hours: see a vet very quickly. Any change in eating habits is worth a check.",
+        "when_nl": "Kat stopt met eten: bel je dierenarts voor een afspraak, niet eten is riskant voor katten. Hond heeft meer dan 24 uur niets gegeten: ga heel snel naar de dierenarts. Elke verandering in eetgedrag is een controle waard.",
+        "do": "Keep the usual food and the usual feeding place. Note what and how much it eats.",
+        "do_nl": "Houd het gewone voer en de gewone voerplek aan. Noteer wat en hoeveel je dier eet.",
+        "dont": "Do not keep switching food or give human food: that can upset the stomach.",
+        "dont_nl": "Wissel niet steeds van voer en geef geen mensenvoer: dat kan de maag van streek maken.",
+        "tell": "Since when it eats less, what it still eats, weight loss, vomiting or diarrhoea, recent changes at home.",
+        "tell_nl": "Sinds wanneer het minder eet, wat het nog wel eet, gewichtsverlies, braken of diarree, recente veranderingen thuis.",
         "sources": [
-          "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/reactive-dog"
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/my-cats-not-eating",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/my-dog-isn-t-eating-properly"
+        ]
+      },
+      {
+        "id": "thirst",
+        "cat": "home",
+        "level": "soon",
+        "title": "Drinking or peeing more than usual",
+        "title_nl": "Drinkt of plast meer dan normaal",
+        "see": "Empties the water bowl faster, drinks from taps or puddles, pees more often or more, stops to pee more on walks, accidents indoors after being house-trained. In cats: more urine in the litter tray.",
+        "see_nl": "Drinkbak sneller leeg, drinkt uit kranen of plassen, plast vaker of meer, stopt vaker om te plassen tijdens de wandeling, ongelukjes in huis terwijl het zindelijk was. Bij katten: meer plas in de bak.",
+        "when": "Always make a vet appointment if your pet drinks or pees more than normal.",
+        "when_nl": "Maak altijd een afspraak bij de dierenarts als je dier meer drinkt of plast dan normaal.",
+        "do": "Always give fresh water. Measure how much it drinks in 24 hours: fill the bowl, measure what is left and subtract. If you can, collect a urine sample.",
+        "do_nl": "Geef altijd vers water. Meet hoeveel je dier in 24 uur drinkt: vul de bak, meet wat er over is en trek het af. Vang zo mogelijk wat plas op.",
+        "dont": "Never limit water to solve the problem.",
+        "dont_nl": "Geef nooit minder water om het probleem op te lossen.",
+        "tell": "How much it drinks in 24 hours and, if you have it, the urine sample. Medicines it takes.",
+        "tell_nl": "Hoeveel je dier in 24 uur drinkt en, als je het hebt, de plas. Medicijnen die het krijgt.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/is-my-dog-drinking-and-weeing-too-much",
+          "https://icatcare.org/articles/increased-thirst-and-drinking"
         ]
       },
       {
@@ -796,6 +818,113 @@ window.PE_DATA = {
         "sources": [
           "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/destructive",
           "https://icatcare.org/articles/problem-behaviour-in-cats"
+        ]
+      },
+      {
+        "id": "walk",
+        "cat": "walk",
+        "level": "planned",
+        "title": "Fear, barking or pulling on walks",
+        "title_nl": "Angst, blaffen of trekken tijdens de wandeling",
+        "see": "Lunges, barks, growls, snaps or pulls on the lead. Early warnings: lip licking, yawning, ears back, turning the head away, freezing, refusing treats.",
+        "see_nl": "Uitvallen, blaffen, grommen, happen of trekken aan de lijn. Eerste waarschuwingen: lippen likken, gapen, oren naar achteren, kop wegdraaien, verstijven, geen snoepjes aannemen.",
+        "when": "New or sudden: see your vet soon, pain can be a cause. Strong or lasting: also a qualified behaviour professional.",
+        "when_nl": "Nieuw of plotseling: ga snel naar de dierenarts, pijn kan een oorzaak zijn. Heftig of blijvend: ook naar een gekwalificeerde gedragsdeskundige.",
+        "do": "Increase the distance from what worries it and calmly walk away. Walk at quiet times and places, keep the lead loose, reward calm behaviour. Note what sets it off.",
+        "do_nl": "Vergroot de afstand tot wat je hond spannend vindt en loop rustig weg. Wandel op rustige tijden en plekken, houd de lijn los, beloon rustig gedrag. Noteer wat het uitlokt.",
+        "dont": "Do not scold, punish or intimidate. Do not force it to meet what scares it.",
+        "dont_nl": "Niet mopperen, straffen of intimideren. Dwing je hond niet naar wat hem bang maakt.",
+        "tell": "When it started, what sets it off, signs of pain or illness, changes in routine. A video or your notes help.",
+        "tell_nl": "Wanneer het begon, wat het uitlokt, signalen van pijn of ziekte, veranderingen in de routine. Een filmpje of je notities helpen.",
+        "sources": [
+          "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/reactive-dog"
+        ]
+      },
+      {
+        "id": "limp",
+        "cat": "walk",
+        "level": "soon",
+        "title": "Limping or stiff after a walk",
+        "title_nl": "Mank of stijf na de wandeling",
+        "see": "Holds a leg up, does not want to jump or use stairs, stiff after rest (often worse after walks), swollen leg or joint, walks slowly, licks one spot.",
+        "see_nl": "Houdt een poot op, wil niet springen of traplopen, stijf na rust (vaak erger na de wandeling), gezwollen poot of gewricht, loopt langzaam, likt aan één plek.",
+        "when": "Severe pain, cannot put the leg down or a serious wound: call your vet now. Any other limp or stiffness: contact your vet, dogs often hide pain.",
+        "when_nl": "Veel pijn, kan de poot niet neerzetten of een ernstige wond: bel nu je dierenarts. Elke andere manke of stijve gang: neem contact op met je dierenarts, honden verbergen pijn vaak.",
+        "do": "Follow your vet's advice.",
+        "do_nl": "Volg het advies van je dierenarts.",
+        "dont": "Do not assume it is just old age.",
+        "dont_nl": "Ga er niet van uit dat het gewoon ouderdom is.",
+        "tell": "Which leg, since when, whether it is worse after rest or after walks, any fall or knock.",
+        "tell_nl": "Welke poot, sinds wanneer, of het erger is na rust of na de wandeling, een val of klap.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/limping-and-stiffness-in-dogs"
+        ]
+      },
+      {
+        "id": "pull",
+        "cat": "walk",
+        "level": "planned",
+        "title": "Pulls on the lead",
+        "title_nl": "Trekt aan de lijn",
+        "see": "Pulls ahead, gets frustrated or uneasy on walks. A sudden change in how it walks, slowing down or refusing to walk is different: that needs a vet check first.",
+        "see_nl": "Trekt vooruit, raakt gefrustreerd of onrustig tijdens de wandeling. Plotseling anders lopen, vertragen of weigeren te lopen is iets anders: dan eerst naar de dierenarts.",
+        "when": "Sudden change or refusing to walk: see your vet. Pulling as a habit: training help from a qualified trainer.",
+        "when_nl": "Plotselinge verandering of weigert te lopen: naar de dierenarts. Trekken als gewoonte: hulp van een gekwalificeerde trainer.",
+        "do": "Walk at quiet times and places, keep walks short, stay calm and reward a loose lead. Use a fixed lead and a well-fitting Y-shaped harness, after getting your dog used to it.",
+        "do_nl": "Wandel op rustige tijden en plekken, houd wandelingen kort, blijf rustig en beloon een losse lijn. Gebruik een vaste lijn en een goed passend Y-tuig, nadat je hond eraan gewend is.",
+        "dont": "Do not scold or get angry. Avoid \"no pull\" gadgets that can cause pain or fear. Do not push a dog that refuses to walk.",
+        "dont_nl": "Niet mopperen of boos worden. Vermijd \"anti-trek\"-hulpmiddelen die pijn of angst kunnen geven. Dwing een hond die niet wil lopen niet.",
+        "tell": "Whether it is new or has always been so, changes in pace, when and where it happens, age of your dog.",
+        "tell_nl": "Of het nieuw is of altijd al zo was, verandering in tempo, wanneer en waar het gebeurt, leeftijd van je hond.",
+        "sources": [
+          "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/pulling-on-lead"
+        ]
+      },
+      {
+        "id": "lost",
+        "cat": "lost",
+        "title": "My pet is lost",
+        "title_nl": "Mijn huisdier is kwijt",
+        "steps": [
+          "Search your whole house first: cats squeeze into odd places. Ask neighbours to look in garages, sheds and under cars.",
+          "Report it missing straight away at the registration portal where the chip is registered (you need the chip number). Vets scan found animals.",
+          "Report it on Amivedi, the Dutch lost and found register for pets (amivedi.nl), and in local Facebook and neighbourhood groups.",
+          "Call local vets, the animal shelter and the dierenambulance, and check the shelters regularly.",
+          "Put things that smell of your pet outside (bed, food bowl, litter tray) and hang flyers at eye level in busy places.",
+          "Recently moved? Your pet may go back to the old home: check there too."
+        ],
+        "steps_nl": [
+          "Zoek eerst het hele huis door: katten kruipen in vreemde hoekjes. Vraag buren te kijken in garages, schuurtjes en onder auto's.",
+          "Meld je dier meteen als vermist bij het registratieportaal waar de chip geregistreerd is (je hebt het chipnummer nodig). Dierenartsen scannen gevonden dieren.",
+          "Meld het bij Amivedi, het Nederlandse register voor vermiste en gevonden huisdieren (amivedi.nl), en in lokale Facebook- en buurtgroepen.",
+          "Bel dierenartsen in de buurt, het dierenasiel en de dierenambulance, en kijk regelmatig bij de asielen.",
+          "Zet spullen die naar je dier ruiken buiten (mand, voerbak, kattenbak) en hang flyers op ooghoogte op drukke plekken.",
+          "Pas verhuisd? Je dier kan teruggaan naar het oude huis: kijk daar ook."
+        ],
+        "sources": [
+          "https://www.rvo.nl/onderwerpen/identificatie-en-registratie-honden/houders-van-honden",
+          "https://www.amivedi.nl",
+          "https://www.bnnvara.nl/kassa/artikelen/kat-of-hond-vermist-dit-kun-je-doen-als-je-huisdier-is-weggelopen"
+        ]
+      },
+      {
+        "id": "found",
+        "cat": "lost",
+        "title": "I found a pet",
+        "title_nl": "Ik heb een huisdier gevonden",
+        "steps": [
+          "Animal injured or in distress: call 144 (Red een Dier).",
+          "Have the chip read by a vet or the dierenambulance: the chip leads to the owner.",
+          "Report it as found on Amivedi (amivedi.nl)."
+        ],
+        "steps_nl": [
+          "Dier gewond of in nood: bel 144 (Red een Dier).",
+          "Laat de chip uitlezen bij een dierenarts of de dierenambulance: via de chip vind je de eigenaar.",
+          "Meld het dier als gevonden bij Amivedi (amivedi.nl)."
+        ],
+        "sources": [
+          "https://www.utrecht.nl/wonen-en-leven/parken-en-groen/dieren/",
+          "https://www.amivedi.nl"
         ]
       }
     ]
