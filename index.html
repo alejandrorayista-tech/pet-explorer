@@ -79,6 +79,7 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 .guide .call{display:block;background:#b3361f;color:#fff;text-decoration:none;border-radius:999px;padding:12px 16px;text-align:center;font-weight:700;margin:8px 0}
 #findVet{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:auto;max-width:90%;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
 .pform{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;align-items:end}.pform input,.pform select{padding:7px 8px;font-size:14px}.pform label{font-size:12px;color:var(--mut)}.pform .full{grid-column:1/-1}.pform .chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}.pform .chk input{width:auto}
+.addpet>summary{font-size:15px;padding:6px 0}
 .pchead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 
 .pphoto{flex:0 0 76px;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#eef3ef;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -131,9 +132,9 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=20"></script>
-<script src="mapas.js?v=20"></script>
-<script src="data.js?v=20"></script>
+<script src="logo.js?v=21"></script>
+<script src="mapas.js?v=21"></script>
+<script src="data.js?v=21"></script>
 <script>
 const I18N = {
   en: {
@@ -408,7 +409,8 @@ function renderPets(msg){
     <div class="legend">${pt("legend")}</div>
     ${cards || `<div class="row lbl">${pt("noPets")}</div>`}
     ${(() => { const e = CARDS.find(x => x.id === editId) || {}; const v = k => esc(e[k] || "");
-    return `<div class="item" id="petForm"><b>${editId ? pt("editing") + ": " + esc(e.name) : pt("addPet")}</b>
+    const fold = CARDS.length && !editId;
+    return `<div class="item" id="petForm">${fold ? `<details class="addpet"><summary>➕ ${pt("addPet")}</summary>` : `<b>${editId ? pt("editing") + ": " + esc(e.name) : pt("addPet")}</b>`}
       <form data-form="card" style="margin-top:8px">
         <div class="pform">
           <input name="name" placeholder="${pt("name")}" required maxlength="40" value="${v("name")}">
@@ -430,7 +432,7 @@ function renderPets(msg){
         </div>
         <button type="submit">${pt("save")}</button>
         ${editId ? `<button type="button" class="small" data-act="cancel" style="margin-top:8px;background:#fff;color:var(--g);border:1px solid var(--g)">${pt("cancel")}</button>` : ""}
-      </form>`; })()}
+      </form>${fold ? "</details>" : ""}`; })()}
       ${msg ? `<p class="status">${esc(msg)}</p>` : ""}
     </div>
   </details>`;
