@@ -80,6 +80,7 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 #findVet{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:auto;max-width:90%;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
 .pform{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;align-items:end}.pform input,.pform select{padding:7px 8px;font-size:14px}.pform label{font-size:12px;color:var(--mut)}.pform .full{grid-column:1/-1}.pform .chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}.pform .chk input{width:auto}
 .addpet>summary{font-size:15px;padding:6px 0}
+.brandbox{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-top:14px}.brandbox img{height:64px;width:auto}.brandbox p{margin:6px 0}.slogan{font-weight:700;color:var(--g)}.shopbtn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-weight:600;margin:6px 0}.social{font-size:14px}
 .pchead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 
 .pphoto{flex:0 0 76px;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#eef3ef;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -127,14 +128,23 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
     </div>
   </div>
 
+  <div class="brandbox">
+    <img id="brandLogo" alt="Patunela">
+    <p class="slogan">Thoughtfully chosen for happy paws 🐾</p>
+    <p id="tBrand"></p>
+    <a class="shopbtn" href="https://www.patunela.com" target="_blank" rel="noopener" id="tShop"></a>
+    <p class="social"><a href="https://www.instagram.com/patunela.pets/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@patunelapets" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/profile.php?id=61596870401434" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="lbl" style="font-size:13px"><span id="tAsk"></span> <a href="mailto:hello@patunela.com">hello@patunela.com</a></p>
+  </div>
+
   <footer id="tFoot"></footer>
 </div>
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=22"></script>
-<script src="mapas.js?v=22"></script>
-<script src="data.js?v=22"></script>
+<script src="logo.js?v=23"></script>
+<script src="mapas.js?v=23"></script>
+<script src="data.js?v=23"></script>
 <script>
 const I18N = {
   en: {
@@ -150,6 +160,7 @@ const I18N = {
     dlOk: "Saved. You can read the directory without signal.", dlFail: "Could not download. Check your connection and try again.", dlErr: "Could not save on this device (storage is blocked or full).",
     instH: "📲 Or put Pet Explorer on your phone", instBtn: "Add Pet Explorer to my phone", instAndroid: "", instWhy: "Add it to your home screen once and it opens like an app, whenever you want: no need to scan the QR code again. After the first time it also works without signal.", instStepBtn: "tap the button above, or ", instStepA: "open the Chrome menu (⋮) and choose “Install app” / “Add to Home screen”.",
     instIos: "in Safari tap the Share button (square with arrow), then “Add to Home Screen”.", instOk: "Installed. Open Pet Explorer from your home screen.",
+    brand: "Pet Explorer is a free guide by Patunela, everyday accessories for dogs and cats from Tilburg.", shop: "Visit patunela.com", ask: "Questions or tips?",
     foot: "Check local rules and posted signs before you go. Call the clinic before visiting. Information is reviewed manually; the date shown on each entry is the last review."
   },
   nl: {
@@ -165,6 +176,7 @@ const I18N = {
     dlOk: "Opgeslagen. Je kunt de map nu lezen zonder bereik.", dlFail: "Downloaden mislukt. Controleer je verbinding en probeer opnieuw.", dlErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol).",
     instH: "📲 Of zet Pet Explorer op je telefoon", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "", instWhy: "Zet hem één keer op je beginscherm en hij opent als een app, wanneer je maar wilt: je hoeft de QR-code niet opnieuw te scannen. Na de eerste keer werkt hij ook zonder bereik.", instStepBtn: "tik op de knop hierboven, of ", instStepA: "open het Chrome-menu (⋮) en kies “App installeren” / “Toevoegen aan startscherm”.",
     instIos: "tik in Safari op de Deel-knop (vierkant met pijl) en daarna op “Zet op beginscherm”.", instOk: "Geïnstalleerd. Open Pet Explorer vanaf je beginscherm.",
+    brand: "Pet Explorer is een gratis gids van Patunela, accessoires voor honden en katten uit Tilburg.", shop: "Bezoek patunela.com", ask: "Vragen of tips?",
     foot: "Controleer lokale regels en bebording voordat je gaat. Bel de kliniek voordat je langsgaat. De informatie wordt handmatig gecontroleerd; de datum bij elk item is de laatste controle."
   }
 };
@@ -213,6 +225,8 @@ function applyStatic(){
   $("dl").textContent = t("dlBtn");
   $("tOffN").textContent = t("dlNote");
   $("tFoot").textContent = t("foot");
+  $("tBrand").textContent = t("brand"); $("tShop").textContent = t("shop"); $("tAsk").textContent = t("ask");
+  if (window.PE_LOGO) $("brandLogo").src = window.PE_LOGO; else $("brandLogo").remove();
   if (typeof installUI === "function") installUI();
   document.documentElement.lang = L;
   if (window.PE_LOGO) $("logoImg").src = window.PE_LOGO; else $("logoImg").replaceWith("Patunela");
