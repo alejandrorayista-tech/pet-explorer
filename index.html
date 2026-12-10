@@ -37,7 +37,7 @@ details[open]>summary::after{content:"–"}
 .lbl{color:var(--mut)}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--warnbg);color:var(--warn);margin-top:6px}
 a{color:var(--g)}
-.appbox{border:2px solid var(--g);background:#fff;border-radius:14px;margin:14px 0;overflow:hidden}.appbox>summary{background:var(--g);color:#fff;padding:13px 14px;font-size:16px;display:flex;justify-content:space-between;align-items:center}.appbox>summary::after{content:"+";font-size:22px;font-weight:400;color:#fff;float:none}.appbox .subsec:first-child{border-top:0;padding-top:0}.appbox[open]>summary::after{content:"−"}.appbox>summary::-webkit-details-marker{display:none}.abody{padding:2px 14px 14px}.appbox .subsec{margin-top:12px}.appbox .subsec+.subsec{border-top:1px solid var(--line);padding-top:12px}.appbox button{margin-top:8px}
+.appbox{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:0 16px}.appbox>summary{display:block;text-align:center;padding:16px 0;color:var(--ink);font-weight:400}.appbox>summary::after,.appbox[open]>summary::after{content:none}.appbox>summary::-webkit-details-marker{display:none}.apph{display:block;font-weight:700;color:var(--g);font-size:17px}.appsub{display:block;font-size:14px;color:var(--mut);margin-top:4px}.appmore{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--g);text-decoration:underline}.appbox[open] .appmore{display:none}.abody{padding:0 0 14px}.appbox .subsec{margin-top:0;border-top:1px solid var(--line);padding-top:12px}.appbox .subsec+.subsec{margin-top:12px}.appbox button{margin-top:8px}
 button{background:var(--g);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-size:15px;cursor:pointer;width:100%}
 .status{font-size:14px;color:var(--mut);margin:8px 0 0}
 footer{font-size:13px;color:var(--mut);margin:18px 0 40px;line-height:1.5}
@@ -80,7 +80,7 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 #findVet{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:auto;max-width:90%;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
 .pform{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;align-items:end}.pform input,.pform select{padding:7px 8px;font-size:14px}.pform label{font-size:12px;color:var(--mut)}.pform .full{grid-column:1/-1}.pform .chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}.pform .chk input{width:auto}
 .addpet>summary{font-size:15px;padding:6px 0}
-.brandbox{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-top:14px}.brandbox img{height:96px;width:auto}.brandbox p{margin:6px 0}.slogan{font-weight:700;color:var(--g)}.shopbtn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-weight:600;margin:6px 0}.social{font-size:14px}
+.brandbox{text-align:center;padding:10px 16px 0;margin-top:18px}#tBrand{font-size:13px;color:var(--mut)}.brandbox img{height:96px;width:auto}.brandbox p{margin:6px 0}.slogan{font-weight:700;color:var(--g)}.shopbtn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-weight:600;margin:6px 0}.social{font-size:14px}
 .pchead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 
 .pphoto{flex:0 0 76px;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#eef3ef;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -115,8 +115,14 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 
 
   <details class="appbox" id="appbox">
-    <summary id="tAppH"></summary>
+    <summary><span class="apph" id="tAppH"></span><span class="appsub" id="tAppS"></span><span class="appmore" id="tAppM"></span></summary>
     <div class="abody">
+      <div class="subsec">
+        <strong id="tOffH"></strong>
+        <p class="status" id="offStatus"></p>
+        <button id="dl"></button>
+        <p class="status" id="tOffN"></p>
+      </div>
       <div class="subsec" id="install" hidden>
         <strong id="tInstH"></strong>
         <p class="status" id="tInstWhy"></p>
@@ -124,12 +130,6 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
         <p class="status" id="tInstN"></p>
         <div class="row" id="tInstA"></div>
         <div class="row" id="tInstI"></div>
-      </div>
-      <div class="subsec">
-        <strong id="tOffH"></strong>
-        <p class="status" id="offStatus"></p>
-        <button id="dl"></button>
-        <p class="status" id="tOffN"></p>
       </div>
     </div>
   </details>
@@ -159,14 +159,14 @@ const I18N = {
     notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map",
     dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
-    appH: "📲 App & offline", offH: "Use without signal", offNot: "Not saved yet.",
+    appH: "Stuck without signal? No problem!", appS: "Save Pet Explorer for offline use, or add it to your phone as an app.", appM: "Show me how", offH: "Save offline", offNot: "Not saved yet.",
     offCopy: "Saved on this device ({d}).",
     offUpd: "Saved ({d}). New version available: save again.",
     dlBtn: "Save for offline use", dlNote: "Calling still needs signal.",
     dlOk: "Saved. You can read the directory without signal.", dlFail: "Could not download. Check your connection and try again.", dlErr: "Could not save on this device (storage is blocked or full).",
-    instH: "Put Pet Explorer on your phone", instBtn: "Add Pet Explorer to my phone", instAndroid: "", instWhy: "Opens like an app: no QR code needed, and it also works without signal.", instStepBtn: "", instStepA: "Android: Chrome menu (⋮) › “Install app”.",
+    instH: "Add it as an app", instBtn: "Add Pet Explorer to my phone", instAndroid: "", instWhy: "Opens like an app: no QR code needed, and it also works without signal.", instStepBtn: "", instStepA: "Android: Chrome menu (⋮) › “Install app”.",
     instIos: "iPhone: Safari › Share › “Add to Home Screen”.", instOk: "Installed. Open Pet Explorer from your home screen.",
-    brand: "Pet Explorer is a free guide by Patunela, everyday accessories for dogs and cats from Tilburg.", shop: "Visit patunela.com", ask: "Questions or tips?",
+    brand: "Pet Explorer is a free guide by Patunela, everyday accessories for dogs and cats from the Netherlands.", shop: "Visit patunela.com", ask: "Questions or tips?",
     foot: "Check local rules and posted signs before you go. Call the clinic before visiting. Information is reviewed manually; the date shown on each entry is the last review."
   },
   nl: {
@@ -175,14 +175,14 @@ const I18N = {
     notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart",
     dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
-    appH: "📲 App & offline", offH: "Gebruiken zonder bereik", offNot: "Nog niet opgeslagen.",
+    appH: "Vast zonder bereik? Geen probleem!", appS: "Sla Pet Explorer offline op, of zet hem als app op je telefoon.", appM: "Laat zien hoe", offH: "Offline opslaan", offNot: "Nog niet opgeslagen.",
     offCopy: "Opgeslagen op dit apparaat ({d}).",
     offUpd: "Opgeslagen ({d}). Nieuwe versie beschikbaar: sla opnieuw op.",
     dlBtn: "Opslaan voor offline gebruik", dlNote: "Bellen heeft wel bereik nodig.",
     dlOk: "Opgeslagen. Je kunt de map nu lezen zonder bereik.", dlFail: "Downloaden mislukt. Controleer je verbinding en probeer opnieuw.", dlErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol).",
-    instH: "Zet Pet Explorer op je telefoon", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "", instWhy: "Opent als een app: geen QR-code nodig, en werkt ook zonder bereik.", instStepBtn: "", instStepA: "Android: Chrome-menu (⋮) › “App installeren”.",
+    instH: "Als app op je telefoon", instBtn: "Pet Explorer op mijn telefoon zetten", instAndroid: "", instWhy: "Opent als een app: geen QR-code nodig, en werkt ook zonder bereik.", instStepBtn: "", instStepA: "Android: Chrome-menu (⋮) › “App installeren”.",
     instIos: "iPhone: Safari › Deel › “Zet op beginscherm”.", instOk: "Geïnstalleerd. Open Pet Explorer vanaf je beginscherm.",
-    brand: "Pet Explorer is een gratis gids van Patunela, accessoires voor honden en katten uit Tilburg.", shop: "Bezoek patunela.com", ask: "Vragen of tips?",
+    brand: "Pet Explorer is een gratis gids van Patunela, accessoires voor honden en katten uit Nederland.", shop: "Bezoek patunela.com", ask: "Vragen of tips?",
     foot: "Controleer lokale regels en bebording voordat je gaat. Bel de kliniek voordat je langsgaat. De informatie wordt handmatig gecontroleerd; de datum bij elk item is de laatste controle."
   }
 };
@@ -228,6 +228,8 @@ function applyStatic(){
   $("tTitle").textContent = t("title");
   $("tSub").textContent = t("sub");
   $("tAppH").textContent = t("appH");
+  $("tAppS").textContent = t("appS");
+  $("tAppM").textContent = t("appM");
   $("tOffH").textContent = t("offH");
   $("dl").textContent = t("dlBtn");
   $("tOffN").textContent = t("dlNote");
