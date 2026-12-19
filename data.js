@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-20-1",
+  "version": "2026-12-20-2",
   "updated": "2026-12-20",
   "cities": [
     {
@@ -985,6 +985,147 @@ window.PE_DATA = {
         "text": "Official swimming spots are for people only: dogs are not welcome there. The municipality advises against letting your dog swim in other waters too, because that water quality is not checked.",
         "text_nl": "Officiële zwemplekken zijn alleen voor mensen: honden zijn daar niet welkom. De gemeente raadt ook af om je hond in ander water te laten zwemmen, omdat de waterkwaliteit daar niet wordt gecontroleerd.",
         "source": "https://www.s-hertogenbosch.nl/product/dieren/",
+        "reviewed": "2026-12-20"
+      }
+    },
+    {
+      "id": "nijmegen",
+      "name": "Nijmegen",
+      "demo": false,
+      "parks": [
+        {
+          "id": "goffertpark",
+          "name": "Goffertpark",
+          "map": "mapas/goffertpark-orientativo.webp",
+          "address": "Steinweglaan, Nijmegen",
+          "summary": "Large city park with an open meadow and wooded areas.",
+          "summary_nl": "Groot stadspark met een open weide en bosrijke delen.",
+          "dogs": "The municipality lists three off-leash areas (Goffertpark 1, 2 and 3). Off-leash only in the designated off-leash areas in the park (wooden post with a yellow sign), not in the whole park. Elsewhere keep your dog on a leash and always pick up dog waste.",
+          "dogs_nl": "De gemeente noemt drie losloopgebieden (Goffertpark 1, 2 en 3). Los alleen in de aangewezen losloopgebieden in het park (houten paaltje met geel bordje), niet in het hele park. Daarbuiten hond aan de lijn en hondenpoep altijd opruimen.",
+          "verified": true,
+          "source": "https://www.nijmegen.nl/wijkinformatie/honden/",
+          "reviewed": "2026-12-20",
+          "lat": 51.8233,
+          "lng": 5.8376
+        },
+        {
+          "id": "park-staddijk",
+          "name": "Park Staddijk",
+          "map": "mapas/park-staddijk-orientativo.webp",
+          "address": "Staddijk, Dukenburg, Nijmegen",
+          "summary": "Green park in the Dukenburg district.",
+          "summary_nl": "Groen park in de wijk Dukenburg.",
+          "dogs": "The municipality lists two off-leash areas at Staddijk. Off-leash only in the designated off-leash areas in the park (wooden post with a yellow sign), not in the whole park. Elsewhere keep your dog on a leash and always pick up dog waste.",
+          "dogs_nl": "De gemeente noemt twee losloopgebieden bij Staddijk. Los alleen in de aangewezen losloopgebieden in het park (houten paaltje met geel bordje), niet in het hele park. Daarbuiten hond aan de lijn en hondenpoep altijd opruimen.",
+          "verified": true,
+          "source": "https://www.nijmegen.nl/wijkinformatie/honden/",
+          "reviewed": "2026-12-20",
+          "lat": 51.8065,
+          "lng": 5.7951
+        },
+        {
+          "id": "heumensoord",
+          "name": "Heumensoord",
+          "map": "mapas/heumensoord-orientativo.webp",
+          "address": "Start: Parkeerplaats Beukenlaan, Nijmegen",
+          "address_nl": "Start: parkeerplaats Beukenlaan, Nijmegen",
+          "summary": "Woodland and heath nature area on the edge of Nijmegen (Natuurmonumenten).",
+          "summary_nl": "Bos- en heidegebied aan de rand van Nijmegen (Natuurmonumenten).",
+          "dogs": "Large off-leash area in the west and north of Heumensoord. Elsewhere dogs must be on a leash; signs show where to put your dog back on the leash.",
+          "dogs_nl": "Groot losloopgebied in het westen en noorden van Heumensoord. Elders moeten honden aan de lijn; bordjes geven aan waar je hond weer aan de lijn moet.",
+          "verified": true,
+          "source": "https://www.natuurmonumenten.nl/natuurgebieden/heumensoord",
+          "reviewed": "2026-12-20",
+          "lat": 51.809,
+          "lng": 5.8723
+        }
+      ],
+      "vets": [
+        {
+          "id": "st-anna-404",
+          "name": "Dierenkliniek St. Anna 404",
+          "address": "Sint Annastraat 404, 6525 ZM Nijmegen",
+          "phone": "+31 24 355 07 34",
+          "web": "https://sintanna404.nl",
+          "hours": "Mon–Fri 09:00–18:00 · Sat–Sun closed · by appointment",
+          "hours_nl": "ma–vr 09:00–18:00 · za–zo gesloten · op afspraak",
+          "emergency": "Emergency number, any time: 0900 1120 123 (you are put through to the vet on duty). Nights, weekends and public holidays: Dierenziekenhuis Arnhem.",
+          "emergency_nl": "Spoednummer, altijd: 0900 1120 123 (je wordt doorverbonden met de dienstdoende dierenarts). 's Nachts, in het weekend en op feestdagen: Dierenziekenhuis Arnhem.",
+          "verified": true,
+          "source": "https://sintanna404.nl/contact/",
+          "reviewed": "2026-12-20",
+          "sosPhone": "0900 1120 123",
+          "lat": 51.8205,
+          "lng": 5.8554,
+          "open": {
+            "mo": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "tu": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "we": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "th": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "fr": [
+              [
+                "09:00",
+                "18:00"
+              ]
+            ],
+            "sa": [],
+            "su": []
+          }
+        },
+        {
+          "id": "evidensia-arnhem",
+          "name": "Evidensia Dierenziekenhuis Arnhem",
+          "address": "Meander 10, 6825 MB Arnhem",
+          "phone": "+31 26 333 37 30",
+          "web": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/arnhem/",
+          "hours": "Emergency hospital, open 24/7 · in Arnhem",
+          "hours_nl": "Spoedkliniek, 24/7 open · in Arnhem",
+          "emergency": "24/7 emergency line: 026 333 37 30, if your own vet is closed. Always call before you go.",
+          "emergency_nl": "Spoedlijn 24/7: 026 333 37 30, als je eigen dierenarts gesloten is. Bel altijd eerst voordat je gaat.",
+          "verified": true,
+          "source": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/arnhem/spoed/",
+          "reviewed": "2026-12-20",
+          "lat": 51.9781,
+          "lng": 5.9722
+        }
+      ],
+      "rules": [
+        {
+          "id": "nijmegen-leash",
+          "title": "Leash and dog waste",
+          "title_nl": "Aanlijnen en hondenpoep",
+          "summary": "Dogs on a leash outside off-leash areas (fine €100, €150 on playgrounds). Pick up dog waste, except at dog toilet spots with a blue sign.",
+          "summary_nl": "Honden aan de lijn buiten losloopgebieden (boete €100, €150 op speelplekken). Hondenpoep opruimen, behalve op uitlaatplaatsen met een blauw bordje.",
+          "source": "https://www.nijmegen.nl/wijkinformatie/honden/",
+          "reviewed": "2026-12-20",
+          "verified": true
+        }
+      ],
+      "officialMap": "https://www.nijmegen.nl/wijkinformatie/honden/#c11476",
+      "localTip": {
+        "text": "Two kinds of dog spots: a wooden post with a yellow sign is an off-leash area (pick up the poop); a blue sign is a dog toilet spot where your dog may also run free and you don't have to pick up, because the city cleans it. Leash fine elsewhere: €100 (€150 on playgrounds).",
+        "text_nl": "Twee soorten hondenplekken: een houten paaltje met geel bordje is een losloopgebied (poep opruimen); een blauw bordje is een uitlaatplaats waar je hond ook los mag en je niet hoeft op te ruimen, omdat de gemeente die schoonmaakt. Elders geldt een boete van €100 voor niet aanlijnen (€150 op speelplekken).",
+        "source": "https://www.nijmegen.nl/wijkinformatie/honden/",
         "reviewed": "2026-12-20"
       }
     },
