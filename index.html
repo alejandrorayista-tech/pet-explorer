@@ -27,6 +27,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:8px
 .lang select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 h1{font-size:26px;margin:8px 0 6px;color:var(--g)}
 .sub{color:var(--mut);margin:0;font-size:14px}
+.cityrow{display:flex;gap:8px;align-items:stretch}.cityrow select.city{flex:1;min-width:0;width:auto}.near{flex:none;width:auto;margin:0;padding:0 14px;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--g);cursor:pointer;white-space:nowrap}.near.on{background:var(--g);color:#fff;border-color:var(--g)}.nearmsg{font-size:13px;color:var(--mut);margin:6px 2px 0}.dist{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--g);background:var(--cream);border-radius:999px;padding:1px 8px}
+.season{background:#fff8e6;border:1px solid #f0d9a0;border-radius:14px;margin:12px 0;padding:0 14px}.season>summary{color:#7a5200;font-size:16px}.season .item{border-top:1px solid #f0d9a0;padding:0}.season .item>summary{font-size:15px;color:var(--ink);padding:12px 0}.season .item>.row:last-child{padding-bottom:12px}.season .ico{margin-right:6px}.nowtag{display:inline-block;font-size:12px;font-weight:700;color:#7a5200;background:#ffe9b0;border-radius:999px;padding:1px 8px;margin-left:6px}
 select.city{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 select option{color:var(--ink);background:#fff}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:0 14px}
@@ -106,7 +108,10 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
     <p class="tags" id="tTags"></p>
   </section>
 
-  <select id="city" class="city" aria-label="City"></select>
+  <div class="cityrow"><select id="city" class="city" aria-label="City"></select><button id="near" class="near" type="button"></button></div>
+  <div class="nearmsg" id="nearMsg" hidden></div>
+
+  <div id="season"></div>
 
   <div id="sos"></div>
 
@@ -151,15 +156,15 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=32"></script>
-<script src="mapas.js?v=32"></script>
-<script src="data.js?v=32"></script>
+<script src="logo.js?v=33"></script>
+<script src="mapas.js?v=33"></script>
+<script src="data.js?v=33"></script>
 <script>
 const I18N = {
   en: {
     title: "Pet Explorer", sub: "Find parks, vets and local tips for your pet.", tags: "Parks · Vets · Local tips",
     parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Local news & tips", inCity: "Good to know in {c}", cityRulesMap: "Check the official map for where your dog may run off-leash and follow the signs.",
-    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map",
+    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map", near: "📍 Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowTag: "now", seasonLink: "Check here",
     dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
     appH: "Stuck without signal? No problem!", appS: "Save Pet Explorer for offline use, or add it to your phone as an app.", appM: "Show me how", offH: "Save offline", offNot: "Not saved yet.",
@@ -175,7 +180,7 @@ const I18N = {
   nl: {
     title: "Pet Explorer", sub: "Vind parken, dierenartsen en lokale tips voor jouw huisdier.", tags: "Parken · Dierenartsen · Lokale tips",
     parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Lokaal nieuws & tips", inCity: "Goed om te weten in {c}", cityRulesMap: "Kijk op de officiële kaart waar je hond los mag en volg de borden.",
-    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart",
+    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart", near: "📍 In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowTag: "nu", seasonLink: "Bekijk hier",
     dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
     appH: "Vast zonder bereik? Geen probleem!", appS: "Sla Pet Explorer offline op, of zet hem als app op je telefoon.", appM: "Laat zien hoe", offH: "Offline opslaan", offNot: "Nog niet opgeslagen.",
@@ -220,7 +225,7 @@ const SRC_NAMES = [
   [/(^|\.)denhaag\.nl$/, "Gemeente Den Haag"], [/(^|\.)utrecht\.nl$/, "Gemeente Utrecht"], [/(^|\.)amsterdam\.nl$/, "Gemeente Amsterdam"],
   [/anicura\.nl/, "AniCura"], [/dierenziekenhuiseindhoven\.nl/, "Dierenziekenhuis Eindhoven"], [/diergeneeskunde\.nl/, "Diergeneeskunde.nl"],
   [/rvo\.nl/, "RVO (Rijksdienst voor Ondernemend Nederland)"], [/nhnieuws\.nl/, "NH Nieuws"],
-  [/pdsa\.org\.uk/, "PDSA"], [/amivedi\.nl/, "Amivedi"], [/bnnvara\.nl/, "BNNVARA Kassa"], [/bluecross\.org\.uk/, "Blue Cross"], [/dogstrust\.org\.uk/, "Dogs Trust"], [/icatcare\.org/, "International Cat Care"]
+  [/pdsa\.org\.uk/, "PDSA"], [/amivedi\.nl/, "Amivedi"], [/bnnvara\.nl/, "BNNVARA Kassa"], [/bluecross\.org\.uk/, "Blue Cross"], [/dogstrust\.org\.uk/, "Dogs Trust"], [/icatcare\.org/, "International Cat Care"], [/natuurmonumenten\.nl/, "Natuurmonumenten"], [/rivm\.nl/, "RIVM"], [/vlaanderen\.be/, {en:"Flemish Government (vlaanderen.be)", nl:"Vlaamse overheid (vlaanderen.be)"}]
 ];
 const srcName = s => { let h; try { h = new URL(s).hostname; } catch(e) { return ""; }
   const m = SRC_NAMES.find(([re]) => re.test(re.source.includes("\\/") ? s : h)); const n = m ? m[1] : h.replace(/^www\./, "");
@@ -229,7 +234,7 @@ const src = s => s && /^https:\/\//.test(s) && srcName(s) ? `<div class="row lbl
 
 function applyStatic(){
   $("tTitle").textContent = t("title");
-  $("tSub").textContent = t("sub"); $("tTags").textContent = t("tags"); $("pby").href = $("wm").href = L === "en" ? "https://www.patunela.com/en/" : "https://www.patunela.com/";
+  $("tSub").textContent = t("sub"); $("near").textContent = t("near"); if (POS) $("nearMsg").textContent = t("nearOk"); $("tTags").textContent = t("tags"); $("pby").href = $("wm").href = L === "en" ? "https://www.patunela.com/en/" : "https://www.patunela.com/";
   $("tAppH").textContent = t("appH");
   $("tAppS").textContent = t("appS");
   $("tAppM").textContent = t("appM");
@@ -313,33 +318,58 @@ function findVetUI(){
 $("findVet").addEventListener("click", () => { const v = $("vetsPanel"); if (!v) return; v.open = true; v.scrollIntoView({ behavior: "smooth", block: "start" }); });
 window.addEventListener("hashchange", () => { if (location.hash === "#hulp") { const d = document.querySelector("#guide details.guide"); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } } });
 
+// Seasonal notices: an entry with from/to ("MM-DD") is shown only inside that window (window may cross New Year).
+const md = d => String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const inSeason = (x, d = new Date()) => { if (!x.from || !x.to) return false; const m = md(d); return x.from <= x.to ? (m >= x.from && m <= x.to) : (m >= x.from || m <= x.to); };
+function renderSeason(){
+  const list = ((window.PE_DATA && window.PE_DATA.tips) || []).filter(x => inSeason(x));
+  $("season").innerHTML = list.length ? `<details class="season" open><summary>⚠️ ${fill(t("nowH"), { n: list.length })}</summary>${list.map(x => `
+    <details class="item"><summary>${esc(tx(x,"title"))}</summary><div class="row">${esc(tx(x,"text"))}</div>${x.link && /^https:\/\//.test(x.link) ? `<div class="row"><a href="${esc(x.link)}" target="_blank" rel="noopener">${t("seasonLink")}: ${esc(x.link.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></div>` : ""}${src(x.source)}</details>`).join("")}</details>` : "";
+}
+// "Near me": distance (km, straight line) from the phone's position; nothing is stored or sent.
+let POS = null;
+const kmTo = x => { if (!POS || x.lat == null) return null; const r = Math.PI/180, a = Math.sin((x.lat-POS[0])*r/2)**2 + Math.cos(POS[0]*r)*Math.cos(x.lat*r)*Math.sin((x.lng-POS[1])*r/2)**2; return 12742 * Math.asin(Math.sqrt(a)); };
+const distTag = x => { const k = kmTo(x); return k == null ? "" : `<span class="dist">${k < 10 ? k.toFixed(1).replace(".", L === "nl" ? "," : ".") : Math.round(k)} km</span>`; };
+const byDist = arr => POS ? arr.slice().sort((a, b) => (kmTo(a) ?? 1e9) - (kmTo(b) ?? 1e9)) : arr;
+$("near").addEventListener("click", () => {
+  const msg = $("nearMsg"); msg.hidden = false;
+  if (!navigator.geolocation) { msg.textContent = t("nearFail"); return; }
+  msg.textContent = t("nearWait");
+  navigator.geolocation.getCurrentPosition(p => {
+    POS = [p.coords.latitude, p.coords.longitude]; $("near").classList.add("on");
+    let best = null, bk = 1e9; cities().forEach(c => [...c.parks, ...c.vets].forEach(x => { const k = kmTo(x); if (k != null && k < bk) { bk = k; best = c; } }));
+    if (best) $("city").value = best.id;
+    msg.textContent = t("nearOk"); renderCity();
+  }, () => { msg.textContent = t("nearFail"); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+});
+
 function renderCity(){
   const c = cities().find(x => x.id === $("city").value);
   renderGuide(c);
   if (!c) { $("content").innerHTML = `<p class="panel">${t("noData")}</p>`; return; }
-  const parks = c.parks.map(p => `
-    <div class="item"><b>${esc(p.name)}</b>${badge(p.verified)}
+  const parks = byDist(c.parks).map(p => `
+    <div class="item"><b>${esc(p.name)}</b>${distTag(p)}${badge(p.verified)}
       <div class="row">${esc(tx(p,"address"))}</div>
       <div class="row">${esc(tx(p,"summary"))}</div>
       <div class="row"><span class="lbl">${t("dogs")}</span> ${esc(tx(p,"dogs"))}</div>
       ${p.map ? `<img src="${esc((window.PE_MAPS && window.PE_MAPS[p.map]) || p.map)}" alt="${esc(p.name)} map" style="width:100%;border-radius:10px;margin-top:8px" loading="lazy"><div class="row lbl">${t("mapNote")} <a href="${p.gmaps && /^https:\/\//.test(p.gmaps) ? esc(p.gmaps) : "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(p.name + ", " + c.name)}" target="_blank" rel="noopener">${t("gmaps")}</a>${c.officialMap && /^https:\/\//.test(c.officialMap) ? ` · <a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}</a>` : ""}</div>` : ""}
       ${src(p.source)}${reviewed(p.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noParks")}</div>`;
-  const vets = c.vets.map(v => `
-    <div class="item"><b>${esc(v.name)}</b>${badge(v.verified)}
+  const vets = byDist(c.vets).map(v => `
+    <div class="item"><b>${esc(v.name)}</b>${distTag(v)}${badge(v.verified)}
       <div class="row">${esc(v.address)}</div>
       ${v.phone ? `<div class="row">${t("phone")} <a href="tel:${esc(v.phone.replace(/\s/g,""))}">${esc(v.phone)}</a> <span class="lbl">${t("callNote")}</span></div>` : ""}
       ${v.hours ? `<div class="row"><span class="lbl">${t("hours")}</span> ${esc(tx(v,"hours"))}</div>` : ""}
       <div class="row"><span class="lbl">${t("emerg")}</span> ${telify(tx(v,"emergency") || t("notConf"))}</div>
       ${src(v.source)}${reviewed(v.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noVets")}</div>`;
-  const tipList = (DATA && DATA.tips) || [];
+  const tipList = ((DATA && DATA.tips) || []).filter(x => !x.from || inSeason(x));
   const lt = c.localTip;
   const offA = c.officialMap && /^https:\/\//.test(c.officialMap) ? `<div class="row"><a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}</a></div>` : "";
   const cityTip = (lt || offA) ? `
     <div class="item"><b>${fill(t("inCity"), { c: esc(c.name) })}</b>${lt ? `<div class="row">${esc(tx(lt,"text"))}</div>` : `<div class="row">${t("cityRulesMap")}</div>`}${offA}${lt ? src(lt.source) + reviewed(lt.reviewed) : ""}</div>` : "";
   const tips = (tipList.length || cityTip) ? `<details class="panel"><summary>${t("tips")}</summary>${cityTip}${tipList.map(x => `
-    <div class="item"><b>${esc(tx(x,"title"))}</b><div class="row">${esc(tx(x,"text"))}</div>${src(x.source)}</div>`).join("")}</details>` : "";
+    <div class="item"><b>${esc(tx(x,"title"))}</b>${inSeason(x) ? `<span class="nowtag">${t("nowTag")}</span>` : ""}<div class="row">${esc(tx(x,"text"))}</div>${src(x.source)}</div>`).join("")}</details>` : "";
   $("content").innerHTML = `
     <details class="panel" open><summary>${t("parks")}</summary>${parks}</details>
     <details class="panel" id="vetsPanel"><summary>${t("vets")}</summary>${vets}</details>
@@ -367,13 +397,13 @@ $("dl").addEventListener("click", () => {
 });
 
 $("city").addEventListener("change", () => { renderCity(); });
-$("lang").addEventListener("change", e => { L = e.target.value; try { localStorage.setItem("pe_lang", L); } catch(err){} applyStatic(); renderCity(); renderPets(); offlineStatus(); });
+$("lang").addEventListener("change", e => { L = e.target.value; try { localStorage.setItem("pe_lang", L); } catch(err){} applyStatic(); renderSeason(); renderCity(); renderPets(); offlineStatus(); });
 
 try { const s = localStorage.getItem("pe_lang"); if (s && I18N[s]) L = s; } catch(e){}
 $("lang").value = L;
 applyStatic();
 renderCityList();
-renderCity();
+renderSeason(); renderCity();
 offlineStatus();
 
 

@@ -2,8 +2,8 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-10-3",
-  "updated": "2026-12-06",
+  "version": "2026-12-19-1",
+  "updated": "2026-12-19",
   "cities": [
     {
       "id": "tilburg",
@@ -22,7 +22,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-06",
           "summary_nl": "Groot park met bos en open velden.",
           "dogs_nl": "Op de officiële kaart van de gemeente staan meerdere losloopzones in het noordelijke deel van het park (bos en een grasveld, richting de Zwartvenseweg). Elders honden aangelijnd. Ruim hondenpoep op.",
-          "address_nl": "Ingang via de Bredaseweg en de Zwartvenseweg, Tilburg"
+          "address_nl": "Ingang via de Bredaseweg en de Zwartvenseweg, Tilburg",
+          "lat": 51.5635,
+          "lng": 5.0325
         },
         {
           "id": "spoorpark",
@@ -35,7 +37,9 @@ window.PE_DATA = {
           "source": "https://tilburg.maps.arcgis.com/apps/instant/basic/index.html?appid=786eb69156474bb19dc6443136a75a21",
           "reviewed": "2026-12-06",
           "summary_nl": "Stadspark.",
-          "dogs_nl": "Binnen de bebouwde kom, dus honden aangelijnd en poep opruimen. Op de officiële kaart van de gemeente staat geen losloopzone in het park; de dichtstbijzijnde ligt net ten noorden, bij het Pieter Postplein. Lokaal nieuws meldde een hondenverbod in het park: let op de borden bij de ingang."
+          "dogs_nl": "Binnen de bebouwde kom, dus honden aangelijnd en poep opruimen. Op de officiële kaart van de gemeente staat geen losloopzone in het park; de dichtstbijzijnde ligt net ten noorden, bij het Pieter Postplein. Lokaal nieuws meldde een hondenverbod in het park: let op de borden bij de ingang.",
+          "lat": 51.562,
+          "lng": 5.0688
         },
         {
           "id": "het-wandelbos",
@@ -48,7 +52,9 @@ window.PE_DATA = {
           "source": "https://tilburg.maps.arcgis.com/apps/instant/basic/index.html?appid=786eb69156474bb19dc6443136a75a21",
           "reviewed": "2026-12-06",
           "summary_nl": "Bospark binnen de bebouwde kom van Tilburg.",
-          "dogs_nl": "Honden aangelijnd: op de officiële kaart van de gemeente staat geen losloopzone in Het Wandelbos. Ruim hondenpoep op. Gemeld: geen honden in de omheinde speeltuin."
+          "dogs_nl": "Honden aangelijnd: op de officiële kaart van de gemeente staat geen losloopzone in Het Wandelbos. Ruim hondenpoep op. Gemeld: geen honden in de omheinde speeltuin.",
+          "lat": 51.5702,
+          "lng": 5.0378
         }
       ],
       "vets": [
@@ -65,7 +71,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-06",
           "hours_nl": "ma–do 08:30–19:00 · vr 08:30–18:00 · za 09:30–12:30 · zo gesloten (telefonisch ma–vr tot 18:00)",
           "emergency_nl": "Spoed 24/7: 013 540 0215.",
-          "sosPhone": "013 540 0215"
+          "sosPhone": "013 540 0215",
+          "lat": 51.5874,
+          "lng": 5.133
         }
       ],
       "rules": [
@@ -106,7 +114,9 @@ window.PE_DATA = {
           "summary_nl": "Groot historisch bos met een kasteel ernaast.",
           "dogs_nl": "Losloopgebied in het noordelijke deel, tussen de Duivelsbruglaan, de Bouvignedreef en de Huisdreef (ongeveer 82 ha, niet omheind), met de Snuffelroute (4 km) en een hondenvijver. Je hond moet onder appel staan. Houd hem aangelijnd bij parkeerplaatsen en oversteken, en overal ten zuiden van de Bouvignedreef.",
           "address_nl": "Tussen de Duivelsbruglaan, de Bouvignedreef en de Huisdreef, Breda",
-          "gmaps": "https://www.google.com/maps/search/?api=1&query=Snuffelroute+Mastbos+Breda"
+          "gmaps": "https://www.google.com/maps/search/?api=1&query=Snuffelroute+Mastbos+Breda",
+          "lat": 51.5599,
+          "lng": 4.7705
         },
         {
           "id": "valkenberg",
@@ -121,7 +131,9 @@ window.PE_DATA = {
           "summary_nl": "Centraal stadspark met een grote vijver en het kasteel Valkenberg.",
           "dogs_nl": "Honden zijn welkom maar moeten aangelijnd zijn (regel van Breda binnen de bebouwde kom). Ruim hondenpoep op. Geen honden in de speeltuin. Bij het water zitten eenden en zwanen: houd je hond dichtbij.",
           "address_nl": "Bij station Breda, Willemstraat en Kennedylaan, Breda",
-          "gmaps": "https://maps.app.goo.gl/AydGDKZorgM4sTWe7"
+          "gmaps": "https://maps.app.goo.gl/AydGDKZorgM4sTWe7",
+          "lat": 51.5914,
+          "lng": 4.7789
         },
         {
           "id": "asterdplas",
@@ -135,7 +147,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-06",
           "summary_nl": "Park rond de Asterdplas.",
           "dogs_nl": "Officiële hondenlosloopplaats (ongeveer 1.700 m²) aan de Rietdijk, bij het parkeerterrein bij het meer. Hier mogen honden loslopen en is opruimen niet verplicht. Gemeld: geen honden op het Dagstrand.",
-          "address_nl": "Rietdijk en Kesterenlaan, Breda"
+          "address_nl": "Rietdijk en Kesterenlaan, Breda",
+          "lat": 51.6285,
+          "lng": 4.7446
         }
       ],
       "vets": [
@@ -151,7 +165,9 @@ window.PE_DATA = {
           "verified": true,
           "source": "https://www.anicura.nl/klinieken/breda/dierenziekenhuisbreda/contact/",
           "reviewed": "2026-12-06",
-          "sosPhone": "076 572 2999"
+          "sosPhone": "076 572 2999",
+          "lat": 51.6011,
+          "lng": 4.7726
         }
       ],
       "rules": [
@@ -191,7 +207,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Het bekendste stadspark van Amsterdam, met vijvers en lange grasvelden.",
           "dogs_nl": "Hondenkaart van de gemeente: losloopzones in delen van het park. Eén groot gebied is van 1 oktober tot 1 april losloopgebied en van 1 april tot 1 oktober verboden voor honden. Sommige gebieden zijn het hele jaar hondvrij; volg de borden.",
-          "address_nl": "Tussen de Stadhouderskade en de Amstelveenseweg, Amsterdam"
+          "address_nl": "Tussen de Stadhouderskade en de Amstelveenseweg, Amsterdam",
+          "lat": 52.3594,
+          "lng": 4.8706
         },
         {
           "id": "rembrandtpark",
@@ -204,7 +222,9 @@ window.PE_DATA = {
           "source": "https://maps.amsterdam.nl/honden/",
           "reviewed": "2026-12-05",
           "summary_nl": "Groot park in Amsterdam-West met grasvelden, vijvers en bosstroken.",
-          "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopgebieden (niet de omheinde picknickstrook). Eén zone is van 1 mei tot 31 oktober aanlijngebied en van 1 november tot 30 april losloopgebied. Eén gebied is hondvrij."
+          "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopgebieden (niet de omheinde picknickstrook). Eén zone is van 1 mei tot 31 oktober aanlijngebied en van 1 november tot 30 april losloopgebied. Eén gebied is hondvrij.",
+          "lat": 52.3632,
+          "lng": 4.8476
         },
         {
           "id": "flevopark",
@@ -218,7 +238,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Groen park in Amsterdam-Oost met oude bomen en vijvers, naast het Nieuwe Diep.",
           "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopgebieden; twee zones zijn alleen van 1 oktober tot 1 mei losloopgebied. Enkele kleine gebieden zijn hondvrij.",
-          "address_nl": "Flevopark, Amsterdam-Oost, naast het Nieuwe Diep"
+          "address_nl": "Flevopark, Amsterdam-Oost, naast het Nieuwe Diep",
+          "lat": 52.3616,
+          "lng": 4.9501
         }
       ],
       "vets": [
@@ -235,7 +257,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-06",
           "hours_nl": "Specialistische verwijskliniek 09:00–18:00, afspraak alleen met verwijzing van je eigen dierenarts.",
           "emergency_nl": "Spoedkliniek 24/7 open: 020 740 0600. Overdag spoed alleen op verwijzing.",
-          "sosPhone": "020 740 0600"
+          "sosPhone": "020 740 0600",
+          "lat": 52.3941,
+          "lng": 4.8501
         }
       ],
       "rules": [],
@@ -258,7 +282,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Het grootste stadspark van Rotterdam: bos en velden rond een meer.",
           "dogs_nl": "Honden aangelijnd, tenzij de borden iets anders zeggen. Op de borden bij de ingangen staan meerdere losloopzones; sommige zijn alleen van 1 oktober tot 1 april losloopgebied. Geen honden in de heemtuin, op speelplaatsen of 's zomers op het strand. Ruim hondenpoep op.",
-          "address_nl": "Rond de Kralingse Plas, Rotterdam"
+          "address_nl": "Rond de Kralingse Plas, Rotterdam",
+          "lat": 51.9369,
+          "lng": 4.5206
         },
         {
           "id": "het-park-rotterdam",
@@ -272,7 +298,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Historisch landschapspark naast de Euromast en de rivier.",
           "dogs_nl": "Honden zijn welkom, maar niet overal. Losloopzone aan de kant van de Westzeedijk (poep opruimen). Een hondvrij gebied aan de kant van de Kievitslaan. Ruim overal hondenpoep op.",
-          "address_nl": "Naast de Euromast, tussen de Westzeedijk en de Kievitslaan, Rotterdam"
+          "address_nl": "Naast de Euromast, tussen de Westzeedijk en de Kievitslaan, Rotterdam",
+          "lat": 51.906,
+          "lng": 4.4675
         },
         {
           "id": "zuiderpark-rotterdam",
@@ -286,7 +314,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Een van de grootste stadsparken van Nederland, in Rotterdam-Zuid.",
           "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopzones (bijvoorbeeld langs het Ahoypad en de Valkeniersweg) waar opruimen niet verplicht is, en een hondenstrand (loslopen, poep opruimen). Sommige gebieden zijn hondvrij.",
-          "address_nl": "Zuiderpark, Rotterdam-Zuid (rond het Ahoypad)"
+          "address_nl": "Zuiderpark, Rotterdam-Zuid (rond het Ahoypad)",
+          "lat": 51.8785,
+          "lng": 4.4918
         }
       ],
       "vets": [
@@ -303,7 +333,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "hours_nl": "ma 08:30–20:00 · di–do 08:30–17:00 · vr 08:30–16:30 · op afspraak",
           "emergency_nl": "Buiten openingstijden: 010 420 6666 (AniCura Ommoord-Hillegersberg). Van 22:00 tot 08:30 gaan de gesprekken naar de dienstdoende dierenarts.",
-          "sosPhone": "010 420 6666"
+          "sosPhone": "010 420 6666",
+          "lat": 51.9214,
+          "lng": 4.5085
         }
       ],
       "rules": [
@@ -344,7 +376,9 @@ window.PE_DATA = {
           "summary_nl": "Groot stadspark in het zuiden van Den Haag.",
           "dogs_nl": "Gegevens van de gemeente: het hele jaar losloopgebied tussen de Doorenbosheuvel en de Marie Heinenweg, in het Landengebied (Noord-Europa) en achter restaurant Parkoers. Geen honden in het rosarium, de vasteplantentuin, de waterspeeltuin en ligweide, de westelijke speeltuin en Ot en Sien.",
           "address_nl": "Zuiderpark, Den Haag (bij de Marie Heinenweg)",
-          "gmaps": "https://maps.app.goo.gl/idCMTJKKktWijv4u7"
+          "gmaps": "https://maps.app.goo.gl/idCMTJKKktWijv4u7",
+          "lat": 52.0561,
+          "lng": 4.2855
         },
         {
           "id": "scheveningse-bosjes",
@@ -359,7 +393,9 @@ window.PE_DATA = {
           "summary_nl": "Bospark tussen het centrum en Scheveningen.",
           "dogs_nl": "Gegevens van de gemeente: meerdere losloopzones het hele jaar, bijvoorbeeld tussen de Koninginnegracht en de Aletta Jacobsweg, tussen de Hogeweg en de Prof. B.M. Teldersweg, bij de Belvedère en tussen de Duinweg en de Waterpartij. Eén gebied aan de kant van de Teldersweg is hondvrij.",
           "address_nl": "Tussen de Koninginnegracht, de Prof. B.M. Teldersweg en de Scheveningseweg, Den Haag",
-          "gmaps": "https://maps.app.goo.gl/XKsoLyvHPuuvLd1CA"
+          "gmaps": "https://maps.app.goo.gl/XKsoLyvHPuuvLd1CA",
+          "lat": 52.0973,
+          "lng": 4.2923
         },
         {
           "id": "madestein",
@@ -372,7 +408,9 @@ window.PE_DATA = {
           "source": "https://data.overheid.nl/dataset/hondengebieden",
           "reviewed": "2026-12-05",
           "summary_nl": "Recreatiepark met bos, velden en water aan de rand van Loosduinen.",
-          "dogs_nl": "Gegevens van de gemeente: het hele jaar losloopgebied langs de Madesteinweg (tussen de Madepolderweg en de sportvelden), aan de kant van de Lozerlaan en langs de Madepolderweg. Geen honden in vogelreservaat De Witte Vlek, de vlindertuin bij het Kraayensteinpad en de dagcamping aan het water."
+          "dogs_nl": "Gegevens van de gemeente: het hele jaar losloopgebied langs de Madesteinweg (tussen de Madepolderweg en de sportvelden), aan de kant van de Lozerlaan en langs de Madepolderweg. Geen honden in vogelreservaat De Witte Vlek, de vlindertuin bij het Kraayensteinpad en de dagcamping aan het water.",
+          "lat": 52.0451,
+          "lng": 4.2286
         }
       ],
       "vets": [
@@ -389,7 +427,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "hours_nl": "Spoedkliniek 24/7 open (eerst bellen) · Verwijskliniek ma–vr 08:00–17:00, alleen op verwijzing",
           "emergency_nl": "Spoed 24/7: 085 483 1300. Bel voordat je gaat.",
-          "sosPhone": "085 483 1300"
+          "sosPhone": "085 483 1300",
+          "lat": 52.0388,
+          "lng": 4.3319
         }
       ],
       "rules": [
@@ -427,7 +467,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Groot nieuw stadspark tussen Leidsche Rijn en Vleuten-De Meern.",
           "dogs_nl": "Regel van de gemeente: honden moeten in het park aangelijnd zijn. Loslopen alleen op de aangegeven hondenspeelweiden.",
-          "gmaps": "https://maps.app.goo.gl/K1mWYcURdEM5EMSa8"
+          "gmaps": "https://maps.app.goo.gl/K1mWYcURdEM5EMSa8",
+          "lat": 52.1106,
+          "lng": 5.0328
         },
         {
           "id": "amelisweerd",
@@ -442,7 +484,9 @@ window.PE_DATA = {
           "summary_nl": "Historisch landgoed met oud bos langs de Kromme Rijn.",
           "dogs_nl": "Regel van de gemeente: honden moeten in dit natuurgebied aangelijnd zijn, omdat er dassen, vossen, eekhoorns en hazen leven.",
           "address_nl": "Landgoed Amelisweerd, ten oosten van Utrecht, langs de Kromme Rijn",
-          "gmaps": "https://maps.app.goo.gl/GqoPvixYJ43WPkkd7"
+          "gmaps": "https://maps.app.goo.gl/GqoPvixYJ43WPkkd7",
+          "lat": 52.0748,
+          "lng": 5.1597
         },
         {
           "id": "griftpark",
@@ -455,7 +499,9 @@ window.PE_DATA = {
           "source": "https://www.utrecht.nl/wonen-en-leven/parken-en-groen/dieren/huisdieren/honden-uitlaten",
           "reviewed": "2026-12-06",
           "summary_nl": "Stadspark in Utrecht-Noordoost.",
-          "dogs_nl": "Honden aangelijnd in het park (regel van Utrecht voor parken). Loslopen alleen op de aangegeven hondenspeelweide aan de noordwestkant, bij de Stieltjesstraat, als je hond goed luistert. Geen honden op speelplaatsen of in zandbakken. Ruim hondenpoep op, behalve in aangegeven hondentoiletten."
+          "dogs_nl": "Honden aangelijnd in het park (regel van Utrecht voor parken). Loslopen alleen op de aangegeven hondenspeelweide aan de noordwestkant, bij de Stieltjesstraat, als je hond goed luistert. Geen honden op speelplaatsen of in zandbakken. Ruim hondenpoep op, behalve in aangegeven hondentoiletten.",
+          "lat": 52.1016,
+          "lng": 5.1288
         }
       ],
       "vets": [
@@ -471,7 +517,9 @@ window.PE_DATA = {
           "source": "https://diergeneeskunde.nl/wp-content/uploads/2026/03/Patienteninformatiefolder-UKG-2026.pdf",
           "reviewed": "2026-12-05",
           "hours_nl": "ma–vr 08:00–18:00 · za–zo gesloten",
-          "emergency_nl": "24/7 spoeddienst voor honden en katten via je eigen dierenarts (je dierenarts belt de kliniek). Exotische dieren: bel 030 253 9411."
+          "emergency_nl": "24/7 spoeddienst voor honden en katten via je eigen dierenarts (je dierenarts belt de kliniek). Exotische dieren: bel 030 253 9411.",
+          "lat": 52.0838,
+          "lng": 5.1821
         }
       ],
       "rules": [
@@ -509,7 +557,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Park rond een meer in de wijk Meerhoven.",
           "dogs_nl": "Volgens open data van de gemeente zijn er meerdere hondenlosloopterreinen in het park. Volg de borden ter plaatse.",
-          "gmaps": "https://maps.app.goo.gl/F1xZ8HcGtwKT2uj16"
+          "gmaps": "https://maps.app.goo.gl/F1xZ8HcGtwKT2uj16",
+          "lat": 51.4414,
+          "lng": 5.4053
         },
         {
           "id": "henri-dunantpark",
@@ -523,7 +573,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "summary_nl": "Buurtpark in Woensel.",
           "dogs_nl": "Volgens open data van de gemeente is er een hondenlosloopterrein (ongeveer 3.400 m²) in het park. Volg de borden ter plaatse.",
-          "gmaps": "https://maps.app.goo.gl/UPjU5p3T8YomYPBp8"
+          "gmaps": "https://maps.app.goo.gl/UPjU5p3T8YomYPBp8",
+          "lat": 51.4803,
+          "lng": 5.4799
         },
         {
           "id": "philips-van-lenneppark",
@@ -536,7 +588,9 @@ window.PE_DATA = {
           "source": "https://data.overheid.nl/dataset/22470-hondenlosloopterreinen",
           "reviewed": "2026-12-05",
           "summary_nl": "Park in de wijk Strijp.",
-          "dogs_nl": "Volgens open data van de gemeente zijn er twee hondenlosloopterreinen (ongeveer 2.800 m² en 400 m²) in het park. Volg de borden ter plaatse."
+          "dogs_nl": "Volgens open data van de gemeente zijn er twee hondenlosloopterreinen (ongeveer 2.800 m² en 400 m²) in het park. Volg de borden ter plaatse.",
+          "lat": 51.4435,
+          "lng": 5.4322
         }
       ],
       "vets": [
@@ -553,7 +607,9 @@ window.PE_DATA = {
           "reviewed": "2026-12-05",
           "hours_nl": "ma–vr 08:30–19:30 · weekendtijden wisselen, kijk op de website",
           "emergency_nl": "Buiten openingstijden (klanten): Kring Dierenartsen 0900 445 5555. Geen klant: bel eerst je eigen dierenarts.",
-          "sosPhone": "0900 445 5555"
+          "sosPhone": "0900 445 5555",
+          "lat": 51.4516,
+          "lng": 5.4628
         }
       ],
       "rules": [],
@@ -605,7 +661,9 @@ window.PE_DATA = {
       "title_nl": "Vuurwerk met oud en nieuw",
       "text": "Dogs: walk them before 22:00 or after 02:00, in a place without fireworks, with a well-fitting harness and an up-to-date chip registration. Cats: bring them in early and close the cat flap. For both: close the curtains, play the radio softly and leave doors open so they can hide. Do not give calming pills without asking your vet.",
       "text_nl": "Honden: laat ze uit voor 22:00 of na 02:00, op een plek zonder vuurwerk, met een goed passend tuig en een actuele chipregistratie. Katten: haal ze op tijd binnen en doe het kattenluik dicht. Voor allebei: gordijnen dicht, zachtjes de radio aan en deuren open zodat ze zich kunnen verstoppen. Geef geen kalmeringspillen zonder je dierenarts te vragen.",
-      "source": "https://www.nhnieuws.nl/nieuws/344286/tips-voor-huisdieren-tijdens-oudejaarsavond-kattenluik-dicht-radio-aan-en-geen-pilletjes"
+      "source": "https://www.nhnieuws.nl/nieuws/344286/tips-voor-huisdieren-tijdens-oudejaarsavond-kattenluik-dicht-radio-aan-en-geen-pilletjes",
+      "from": "12-15",
+      "to": "01-02"
     },
     {
       "title": "In an emergency, call first",
@@ -613,6 +671,43 @@ window.PE_DATA = {
       "text": "Call your own vet first, also at night: outside opening hours most clinics put you through to the vet on duty. Phone numbers in this app can be tapped to call.",
       "text_nl": "Bel eerst je eigen dierenarts, ook 's nachts: buiten openingstijden verbinden de meeste klinieken je door met de dienstdoende dierenarts. Telefoonnummers in deze app kun je aantikken om te bellen.",
       "source": ""
+    },
+    {
+      "title": "Breeding season: dogs on a leash in nature",
+      "title_nl": "Broedseizoen: hond aan de lijn in de natuur",
+      "from": "03-15",
+      "to": "07-15",
+      "text": "From 15 March to 15 July birds and other wildlife raise their young. In nature areas, keep your dog on a leash for the whole walk. Want your dog to run free? Choose an official off-leash area.",
+      "text_nl": "Van 15 maart tot en met 15 juli krijgen vogels en andere dieren jongen. Houd je hond in natuurgebieden de hele wandeling aan de lijn. Wil je hond rennen? Kies dan een officieel losloopgebied.",
+      "source": "https://natuurmonumenten.nl/kraamkamer-van-de-natuur"
+    },
+    {
+      "title": "Oak processionary caterpillar",
+      "title_nl": "Eikenprocessierups",
+      "from": "05-15",
+      "to": "09-30",
+      "text": "From mid-May to June the caterpillars grow stinging hairs, and from July to September hairs still blow from old nests. Dogs in particular can react to them. Avoid oak trees with nests or warning signs and keep your dog away from them.",
+      "text_nl": "Van half mei tot juni krijgen de rupsen brandharen, en van juli tot september waaien er nog haren uit oude nesten. Vooral honden kunnen er last van krijgen. Mijd eiken met nesten of waarschuwingsborden en houd je hond er weg.",
+      "source": "https://www.rivm.nl/eikenprocessierups/gezondheid"
+    },
+    {
+      "title": "Tick season",
+      "title_nl": "Tekenseizoen",
+      "from": "03-01",
+      "to": "10-31",
+      "text": "Ticks are most active from March to October, with a peak in summer. Check dogs and cats that spend a lot of time outside for ticks every day.",
+      "text_nl": "Teken zijn het meest actief van maart tot en met oktober, met een piek in de zomer. Controleer honden en katten die veel buiten zijn elke dag op teken.",
+      "source": "https://www.rivm.nl/tekenbeten"
+    },
+    {
+      "title": "Blue-green algae in the water",
+      "title_nl": "Blauwalg in het water",
+      "from": "06-01",
+      "to": "09-30",
+      "text": "In summer, blue-green algae can grow in lakes and ponds. Humans and animals can get sick from it: where it has been found, keep your dog out of the water and don't let it drink. Check the swimming spot on zwemwater.nl first.",
+      "text_nl": "In de zomer kan blauwalg groeien in plassen en vijvers. Mens en dier kunnen er ziek van worden: waar het is gevonden, laat je hond niet zwemmen of drinken. Kijk eerst op zwemwater.nl.",
+      "link": "https://www.zwemwater.nl/",
+      "source": "https://www.vlaanderen.be/droogtemaatregelen/blauwalgen-in-het-water"
     }
   ],
   "sos": {
