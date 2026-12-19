@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-20-2",
+  "version": "2026-12-20-3",
   "updated": "2026-12-20",
   "cities": [
     {
@@ -1105,8 +1105,8 @@ window.PE_DATA = {
           "verified": true,
           "source": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/arnhem/spoed/",
           "reviewed": "2026-12-20",
-          "lat": 51.9781,
-          "lng": 5.9722
+          "lat": 51.9749,
+          "lng": 5.9653
         }
       ],
       "rules": [
@@ -1126,6 +1126,98 @@ window.PE_DATA = {
         "text": "Two kinds of dog spots: a wooden post with a yellow sign is an off-leash area (pick up the poop); a blue sign is a dog toilet spot where your dog may also run free and you don't have to pick up, because the city cleans it. Leash fine elsewhere: €100 (€150 on playgrounds).",
         "text_nl": "Twee soorten hondenplekken: een houten paaltje met geel bordje is een losloopgebied (poep opruimen); een blauw bordje is een uitlaatplaats waar je hond ook los mag en je niet hoeft op te ruimen, omdat de gemeente die schoonmaakt. Elders geldt een boete van €100 voor niet aanlijnen (€150 op speelplekken).",
         "source": "https://www.nijmegen.nl/wijkinformatie/honden/",
+        "reviewed": "2026-12-20"
+      }
+    },
+    {
+      "id": "arnhem",
+      "name": "Arnhem",
+      "demo": false,
+      "parks": [
+        {
+          "id": "park-sonsbeek",
+          "name": "Park Sonsbeek",
+          "map": "mapas/park-sonsbeek-orientativo.webp",
+          "address": "Zijpendaalseweg / Sonsbeekweg, Arnhem",
+          "summary": "Landscaped park with woodland, sloping lawns, ponds and the Sint-Jansbeek stream.",
+          "summary_nl": "Landschapspark met bos, glooiende gazons, vijvers en de Sint-Jansbeek.",
+          "dogs": "Off-leash only in the designated sections (pole with a green \"Losloopgebied\" sign), not in the whole park. Elsewhere keep your dog on a leash. Pick up dog waste everywhere, also in off-leash areas. Ponds and streams do not mean your dog may swim.",
+          "dogs_nl": "Los alleen in de aangewezen delen (paal met groen bordje \"Losloopgebied\"), niet in het hele park. Daarbuiten hond aan de lijn. Hondenpoep overal opruimen, ook in losloopgebieden. Vijvers en beken betekenen niet dat je hond mag zwemmen.",
+          "verified": true,
+          "source": "https://www.arnhem.nl/alle-onderwerpen/dierenwelzijn/regels-voor-hondenbezitters/",
+          "reviewed": "2026-12-20",
+          "lat": 51.9868,
+          "lng": 5.9062
+        },
+        {
+          "id": "park-zypendaal",
+          "name": "Park Zypendaal",
+          "map": "mapas/park-zypendaal-orientativo.webp",
+          "address": "Parking Zijpendaalseweg 44, 6814 CL Arnhem (opposite Huis Zypendaal)",
+          "address_nl": "Parkeerplaats Zijpendaalseweg 44, 6814 CL Arnhem (tegenover Huis Zypendaal)",
+          "summary": "Estate park with woodland, lawns, ponds and streams around Huis Zypendaal.",
+          "summary_nl": "Landgoedpark met bos, gazons, vijvers en beken rond Huis Zypendaal.",
+          "dogs": "Dogs on a leash are welcome on roads and paths; off-leash only in the designated section (follow the signs). Maximum two dogs per person. Dogs are not allowed inside Huis Zypendaal (assistance dogs excepted).",
+          "dogs_nl": "Honden aan de lijn zijn welkom op wegen en paden; los alleen in het aangewezen deel (volg de borden). Maximaal twee honden per persoon. Honden mogen niet in Huis Zypendaal (hulphonden uitgezonderd).",
+          "verified": true,
+          "source": "https://www.glk.nl/routes/wandelen/route-park-zypendaal-en-park-sonsbeek",
+          "reviewed": "2026-12-20",
+          "lat": 51.9992,
+          "lng": 5.893
+        },
+        {
+          "id": "park-gulden-bodem",
+          "name": "Park Gulden Bodem",
+          "map": "mapas/park-gulden-bodem-orientativo.webp",
+          "address": "Zijpendaalseweg, Arnhem (opposite Park Zypendaal)",
+          "address_nl": "Zijpendaalseweg, Arnhem (tegenover Park Zypendaal)",
+          "summary": "Hilly, mostly wooded park with open grassy clearings and winding paths.",
+          "summary_nl": "Heuvelachtig, grotendeels bebost park met open grasvelden en kronkelende paden.",
+          "dogs": "Off-leash only in the designated sections (pole with a green \"Losloopgebied\" sign), not in the whole park. Elsewhere keep your dog on a leash. Pick up dog waste everywhere, also in off-leash areas.",
+          "dogs_nl": "Los alleen in de aangewezen delen (paal met groen bordje \"Losloopgebied\"), niet in het hele park. Daarbuiten hond aan de lijn. Hondenpoep overal opruimen, ook in losloopgebieden.",
+          "verified": true,
+          "source": "https://www.arnhem.nl/alle-onderwerpen/dierenwelzijn/regels-voor-hondenbezitters/",
+          "reviewed": "2026-12-20",
+          "lat": 51.9924,
+          "lng": 5.8981
+        }
+      ],
+      "vets": [
+        {
+          "id": "evidensia-arnhem-city",
+          "name": "Evidensia Dierenziekenhuis Arnhem",
+          "address": "Meander 10, 6825 MB Arnhem",
+          "phone": "+31 26 333 37 30",
+          "web": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/arnhem/",
+          "hours": "Emergency care available 24/7 · other departments by appointment",
+          "hours_nl": "Spoedzorg 24/7 beschikbaar · andere afdelingen op afspraak",
+          "emergency": "24/7 emergency line: 026 333 37 30, if your own vet is closed (life-threatening: you may call directly). Always call before you go.",
+          "emergency_nl": "Spoedlijn 24/7: 026 333 37 30, als je eigen dierenarts gesloten is (levensbedreigend: je mag direct bellen). Bel altijd eerst voordat je gaat.",
+          "verified": true,
+          "source": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/arnhem/spoed/",
+          "reviewed": "2026-12-20",
+          "sosPhone": "026 333 37 30",
+          "lat": 51.9749,
+          "lng": 5.9653
+        }
+      ],
+      "rules": [
+        {
+          "id": "arnhem-leash",
+          "title": "Leash and dog waste",
+          "title_nl": "Aanlijnen en hondenpoep",
+          "summary": "Dogs on a leash everywhere except off-leash areas; pick up dog waste everywhere and carry bags; no dogs on playgrounds or school grounds. Fine €170.",
+          "summary_nl": "Honden overal aan de lijn behalve in losloopgebieden; hondenpoep overal opruimen en zakjes bij je hebben; geen honden op speelplaatsen of schoolpleinen. Boete €170.",
+          "source": "https://www.arnhem.nl/alle-onderwerpen/dierenwelzijn/regels-voor-hondenbezitters/",
+          "reviewed": "2026-12-20",
+          "verified": true
+        }
+      ],
+      "officialMap": "https://arnhem.maps.arcgis.com/apps/instant/sidebar/index.html?appid=d43f31c7b29d4cbda5571adc77d3b203",
+      "localTip": {
+        "text": "Off-leash areas have a pole with a green \"Losloopgebied\" sign; there are about 30 in the city (see the official map). You must pick up dog waste there too and always carry bags. Fine for no leash or not picking up: €170.",
+        "text_nl": "Losloopgebieden hebben een paal met een groen bordje \"Losloopgebied\"; er zijn er zo'n 30 in de stad (zie de officiële kaart). Ook daar moet je hondenpoep opruimen en altijd zakjes bij je hebben. Boete voor niet aanlijnen of niet opruimen: €170.",
+        "source": "https://www.arnhem.nl/alle-onderwerpen/dierenwelzijn/regels-voor-hondenbezitters/",
         "reviewed": "2026-12-20"
       }
     },
