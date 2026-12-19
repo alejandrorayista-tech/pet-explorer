@@ -2,8 +2,8 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-19-2",
-  "updated": "2026-12-19",
+  "version": "2026-12-20-1",
+  "updated": "2026-12-20",
   "cities": [
     {
       "id": "tilburg",
@@ -826,6 +826,167 @@ window.PE_DATA = {
       ],
       "rules": [],
       "officialMap": "https://data.eindhoven.nl/explore/dataset/hondenlosloopterreinen/map/"
+    },
+    {
+      "id": "den-bosch",
+      "name": "Den Bosch",
+      "demo": false,
+      "parks": [
+        {
+          "id": "zuiderpark-den-bosch",
+          "name": "Zuiderpark",
+          "map": "mapas/zuiderpark-denbosch-orientativo.webp",
+          "address": "Limietlaan, 's-Hertogenbosch (Zuidoost)",
+          "summary": "City park in the south-east of Den Bosch, with a small animal park.",
+          "summary_nl": "Stadspark in Den Bosch-Zuidoost, met een klein dierenpark.",
+          "dogs": "Keep your dog on a leash. In 's-Hertogenbosch dogs must be on a leash everywhere, except in designated off-leash areas (see the official dog map). Dogs are not allowed on children's playgrounds. The animal park itself is not a place for dogs.",
+          "dogs_nl": "Houd je hond aan de lijn. In 's-Hertogenbosch moeten honden overal aangelijnd zijn, behalve in aangewezen losloopgebieden (zie de officiële hondenkaart). Honden mogen niet op kinderspeelplaatsen. Het dierenpark zelf is geen plek voor honden.",
+          "verified": true,
+          "source": "https://www.s-hertogenbosch.nl/product/dieren/",
+          "reviewed": "2026-12-20",
+          "lat": 51.6851,
+          "lng": 5.3159
+        },
+        {
+          "id": "prins-hendrikpark",
+          "name": "Prins Hendrikpark",
+          "map": "mapas/prins-hendrikpark-orientativo.webp",
+          "address": "Geldersedam, 's-Hertogenbosch (Muntel/Vliert)",
+          "summary": "Park around the IJzeren Vrouw lake, with a small animal park.",
+          "summary_nl": "Park rond de IJzeren Vrouw, met een klein dierenpark.",
+          "dogs": "Keep your dog on a leash. In 's-Hertogenbosch dogs must be on a leash everywhere, except in designated off-leash areas (see the official dog map). Dogs are not allowed on children's playgrounds. Water nearby does not mean your dog may swim: the municipality advises against it.",
+          "dogs_nl": "Houd je hond aan de lijn. In 's-Hertogenbosch moeten honden overal aangelijnd zijn, behalve in aangewezen losloopgebieden (zie de officiële hondenkaart). Honden mogen niet op kinderspeelplaatsen. Water in de buurt betekent niet dat je hond mag zwemmen: de gemeente raadt het af.",
+          "verified": true,
+          "source": "https://www.s-hertogenbosch.nl/product/dieren/",
+          "reviewed": "2026-12-20",
+          "lat": 51.6947,
+          "lng": 5.3115
+        },
+        {
+          "id": "diezemonding",
+          "name": "Natuurgebied de Diezemonding",
+          "map": "mapas/diezemonding-orientativo.webp",
+          "address": "Engelsedijk area, between Orthen, the A59 and the Ertveldplas, 's-Hertogenbosch",
+          "address_nl": "Omgeving Engelsedijk, tussen Orthen, de A59 en de Ertveldplas, 's-Hertogenbosch",
+          "summary": "Wet nature area on the edge of the city, grazed by Konik horses and cattle.",
+          "summary_nl": "Nat natuurgebied aan de rand van de stad, begraasd door konikpaarden en runderen.",
+          "dogs": "Dogs are welcome on a leash. Keep a good distance from the grazing horses and cattle, and follow the signs on site.",
+          "dogs_nl": "Honden zijn welkom aan de lijn. Houd goed afstand van de grazende paarden en runderen en volg de borden ter plaatse.",
+          "verified": true,
+          "source": "https://www.s-hertogenbosch.nl/product/dieren/",
+          "reviewed": "2026-12-20",
+          "lat": 51.7142,
+          "lng": 5.2836
+        }
+      ],
+      "vets": [
+        {
+          "id": "dierenkliniek-den-bosch",
+          "name": "Dierenkliniek Den Bosch",
+          "address": "Jacob van Wassenaerstraat 6, 5224 GG 's-Hertogenbosch",
+          "phone": "+31 73 621 35 79",
+          "web": "https://www.dierenkliniekdenbosch.nl",
+          "hours": "Mon–Fri 08:30–12:30 and 13:00–19:00 · Sat 09:00–17:00 (closed on Saturdays in summer) · Sun closed · by appointment",
+          "hours_nl": "ma–vr 08:30–12:30 en 13:00–19:00 · za 09:00–17:00 (in de zomer op zaterdag gesloten) · zo gesloten · op afspraak",
+          "emergency": "Outside opening hours: Evidensia Dierenziekenhuis Hart van Brabant in Waalwijk, 0416 745 414.",
+          "emergency_nl": "Buiten openingstijden: Evidensia Dierenziekenhuis Hart van Brabant in Waalwijk, 0416 745 414.",
+          "verified": true,
+          "source": "https://www.dierenkliniekdenbosch.nl/contact",
+          "reviewed": "2026-12-20",
+          "lat": 51.6952,
+          "lng": 5.2564,
+          "open": {
+            "mo": [
+              [
+                "08:30",
+                "12:30"
+              ],
+              [
+                "13:00",
+                "19:00"
+              ]
+            ],
+            "tu": [
+              [
+                "08:30",
+                "12:30"
+              ],
+              [
+                "13:00",
+                "19:00"
+              ]
+            ],
+            "we": [
+              [
+                "08:30",
+                "12:30"
+              ],
+              [
+                "13:00",
+                "19:00"
+              ]
+            ],
+            "th": [
+              [
+                "08:30",
+                "12:30"
+              ],
+              [
+                "13:00",
+                "19:00"
+              ]
+            ],
+            "fr": [
+              [
+                "08:30",
+                "12:30"
+              ],
+              [
+                "13:00",
+                "19:00"
+              ]
+            ],
+            "sa": null,
+            "su": []
+          }
+        },
+        {
+          "id": "evidensia-hart-van-brabant",
+          "name": "Evidensia Dierenziekenhuis Hart van Brabant (Waalwijk)",
+          "address": "Eerste Zeine 112, 5144 AM Waalwijk",
+          "phone": "+31 416 745 414",
+          "web": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/hart-van-brabant/",
+          "hours": "Emergency hospital, staffed 24/7 · outside Den Bosch, in Waalwijk",
+          "hours_nl": "Spoedkliniek, 24/7 bemand · buiten Den Bosch, in Waalwijk",
+          "emergency": "24/7 emergency line: 0416 745 414. Always call before you go. During the day, call your own vet first.",
+          "emergency_nl": "Spoedlijn 24/7: 0416 745 414. Bel altijd eerst voordat je gaat. Overdag eerst je eigen dierenarts bellen.",
+          "verified": true,
+          "source": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/hart-van-brabant/spoed/",
+          "reviewed": "2026-12-20",
+          "sosPhone": "0416 745 414",
+          "lat": 51.6841,
+          "lng": 5.0725
+        }
+      ],
+      "rules": [
+        {
+          "id": "den-bosch-leash",
+          "title": "Leash, playgrounds and swimming",
+          "title_nl": "Aanlijnen, speelplaatsen en zwemmen",
+          "summary": "Dogs on a leash everywhere except designated off-leash areas; no dogs on children's playgrounds; official swimming spots are for people only.",
+          "summary_nl": "Honden overal aan de lijn behalve in aangewezen losloopgebieden; geen honden op kinderspeelplaatsen; officiële zwemplekken zijn alleen voor mensen.",
+          "source": "https://www.s-hertogenbosch.nl/product/dieren/",
+          "reviewed": "2026-12-20",
+          "verified": true
+        }
+      ],
+      "officialMap": "https://stad-in-kaart-gmdb.hub.arcgis.com/apps/6a7629e713f942749f145aedd9f366b1/explore",
+      "localTip": {
+        "text": "Official swimming spots are for people only: dogs are not welcome there. The municipality advises against letting your dog swim in other waters too, because that water quality is not checked.",
+        "text_nl": "Officiële zwemplekken zijn alleen voor mensen: honden zijn daar niet welkom. De gemeente raadt ook af om je hond in ander water te laten zwemmen, omdat de waterkwaliteit daar niet wordt gecontroleerd.",
+        "source": "https://www.s-hertogenbosch.nl/product/dieren/",
+        "reviewed": "2026-12-20"
+      }
     },
     {
       "id": "demo-city",
