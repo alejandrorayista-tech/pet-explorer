@@ -27,7 +27,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:8px
 .lang select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 h1{font-size:26px;margin:8px 0 6px;color:var(--g)}
 .sub{color:var(--mut);margin:0;font-size:14px}
-.cityrow{display:flex;gap:8px;align-items:stretch}.cityrow select.city{flex:1;min-width:0;width:auto}.near{flex:none;width:auto;margin:0;padding:0 14px;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--g);cursor:pointer;white-space:nowrap}.near.on{background:var(--g);color:#fff;border-color:var(--g)}.nearmsg{font-size:13px;color:var(--mut);margin:6px 2px 0}.dist{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--g);background:var(--cream);border-radius:999px;padding:1px 8px}
+.cityrow{display:flex;gap:8px;align-items:stretch}.cityrow select.city{flex:1;min-width:0;width:auto}.near{flex:none;width:auto;margin:0;padding:0 14px;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--g);cursor:pointer;white-space:nowrap}.near.on{background:var(--g);color:#fff;border-color:var(--g)}.nearmsg{font-size:13px;color:var(--mut);margin:6px 2px 0}.otag{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px}.otag.on{background:#dcefe2;color:#1f5a36}.otag.off{background:#f1ece0;color:#6b5a3a}.otag.unk{background:#f1ece0;color:#6b766f;font-weight:500}
+.dist{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--g);background:var(--cream);border-radius:999px;padding:1px 8px}
 .season{background:#fff8e6;border:1px solid #f0d9a0;border-radius:14px;margin:12px 0;padding:0 14px}.season>summary{color:#7a5200;font-size:16px}.season .item{border-top:1px solid #f0d9a0;padding:0}.season .item>summary{font-size:15px;color:var(--ink);padding:12px 0}.season .item>.row:last-child{padding-bottom:12px}.season .ico{margin-right:6px}.nowtag{display:inline-block;font-size:12px;font-weight:700;color:#7a5200;background:#ffe9b0;border-radius:999px;padding:1px 8px;margin-left:6px}
 select.city{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 select option{color:var(--ink);background:#fff}
@@ -201,16 +202,16 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=34"></script>
-<script src="mapas.js?v=34"></script>
-<script src="data.js?v=34"></script>
+<script src="logo.js?v=35"></script>
+<script src="mapas.js?v=35"></script>
+<script src="data.js?v=35"></script>
 <script>
 const I18N = {
   en: {
     title: "Pet Explorer", sub: "Find parks, vets and local tips for your pet.", tags: "Parks · Vets · Local tips",
     parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Local news & tips", inCity: "Good to know in {c}", cityRulesMap: "Check the official map for where your dog may run off-leash and follow the signs.",
     notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map", hTP: "Parks & walks", hTPs: "Off-leash areas & routes", hTV: "Veterinary clinics", hTVs: "Care & emergency", hTN: "Local news & tips", hTNs: "See what's going on", hTC: "My pet card", hTCs: "Details at hand", hTG: "What's up with your companion?", hTGs: "First information about symptoms", hGd: "No diagnosis. In an emergency, contact a vet.", hBack: "Overview", near: "Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowS: "Right now", nowTag: "now", seasonLink: "Check here",
-    dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
+    dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed", openNow: "Open now · until {t}", closedOpens: "Closed now · opens at {t}", closedNow: "Closed now", unknownToday: "Today's hours: check the website",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
     appH: "Stuck without signal? No problem!", appS: "Save Pet Explorer for offline use, or add it to your phone as an app.", appM: "Show me how", offH: "Save offline", offNot: "Not saved yet.",
     offCopy: "Saved on this device ({d}).",
@@ -226,7 +227,7 @@ const I18N = {
     title: "Pet Explorer", sub: "Vind parken, dierenartsen en lokale tips voor jouw huisdier.", tags: "Parken · Dierenartsen · Lokale tips",
     parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Lokaal nieuws & tips", inCity: "Goed om te weten in {c}", cityRulesMap: "Kijk op de officiële kaart waar je hond los mag en volg de borden.",
     notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart", hTP: "Parken & wandelroutes", hTPs: "Losloopgebieden & routes", hTV: "Dierenklinieken", hTVs: "Zorg & spoed", hTN: "Lokaal nieuws & tips", hTNs: "Ontdek wat er speelt", hTC: "Kaart van mijn huisdier", hTCs: "Gegevens bij de hand", hTG: "Wat is er met je maatje?", hTGs: "Eerste informatie over klachten", hGd: "Geen diagnose. Neem bij spoed contact op met een dierenarts.", hBack: "Overzicht", near: "In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowS: "Nu actueel", nowTag: "nu", seasonLink: "Bekijk hier",
-    dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
+    dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd", openNow: "Nu open · tot {t}", closedOpens: "Nu gesloten · opent om {t}", closedNow: "Nu gesloten", unknownToday: "Tijden vandaag: kijk op de website",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
     appH: "Vast zonder bereik? Geen probleem!", appS: "Sla Pet Explorer offline op, of zet hem als app op je telefoon.", appM: "Laat zien hoe", offH: "Offline opslaan", offNot: "Nog niet opgeslagen.",
     offCopy: "Opgeslagen op dit apparaat ({d}).",
@@ -392,6 +393,19 @@ function renderSeason(){
 let POS = null;
 const kmTo = x => { if (!POS || x.lat == null) return null; const r = Math.PI/180, a = Math.sin((x.lat-POS[0])*r/2)**2 + Math.cos(POS[0]*r)*Math.cos(x.lat*r)*Math.sin((x.lng-POS[1])*r/2)**2; return 12742 * Math.asin(Math.sqrt(a)); };
 const distTag = x => { const k = kmTo(x); return k == null ? "" : `<span class="dist">${k < 10 ? k.toFixed(1).replace(".", L === "nl" ? "," : ".") : Math.round(k)} km</span>`; };
+// "Open now": from structured hours (v.open), in Dutch time. Clinics without them get no badge.
+function openTag(v){
+  const o = v.open; if (!o) return "";
+  let p; try { p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", weekday: "short", hour: "2-digit", minute: "2-digit", month: "2-digit", day: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value])); } catch(e) { return ""; }
+  const day = p.weekday.slice(0,2).toLowerCase(), now = p.hour + ":" + p.minute, md2 = p.month + "-" + p.day;
+  let r = (o.closed || []).includes(md2) ? [] : ["12-25","12-26","01-01","04-27"].includes(md2) ? null : o[day];
+  if (r == null) return `<span class="otag unk">${t("unknownToday")}</span>`;
+  const cur = r.find(([a, b]) => now >= a && now < b);
+  if (cur) return `<span class="otag on">${fill(t("openNow"), { t: cur[1] })}</span>`;
+  const next = r.find(([a]) => now < a);
+  return `<span class="otag off">${next ? fill(t("closedOpens"), { t: next[0] }) : t("closedNow")}</span>`;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && typeof renderCity === "function") renderCity(); });
 const byDist = arr => POS ? arr.slice().sort((a, b) => (kmTo(a) ?? 1e9) - (kmTo(b) ?? 1e9)) : arr;
 $("near").addEventListener("click", () => {
   const msg = $("nearMsg"); msg.hidden = false;
@@ -418,7 +432,7 @@ function renderCity(){
       ${src(p.source)}${reviewed(p.reviewed)}
     </div>`).join("") || `<div class="item lbl">${t("noParks")}</div>`;
   const vets = byDist(c.vets).map(v => `
-    <div class="item"><b>${esc(v.name)}</b>${distTag(v)}${badge(v.verified)}
+    <div class="item"><b>${esc(v.name)}</b>${distTag(v)}${badge(v.verified)}<div>${openTag(v)}</div>
       <div class="row">${esc(v.address)}</div>
       ${v.phone ? `<div class="row">${t("phone")} <a href="tel:${esc(v.phone.replace(/\s/g,""))}">${esc(v.phone)}</a> <span class="lbl">${t("callNote")}</span></div>` : ""}
       ${v.hours ? `<div class="row"><span class="lbl">${t("hours")}</span> ${esc(tx(v,"hours"))}</div>` : ""}

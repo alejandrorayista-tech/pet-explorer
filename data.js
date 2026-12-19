@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-19-1",
+  "version": "2026-12-19-2",
   "updated": "2026-12-19",
   "cities": [
     {
@@ -68,12 +68,57 @@ window.PE_DATA = {
           "emergency": "Emergencies 24/7: 013 540 0215.",
           "verified": true,
           "source": "https://www.anicura.nl/klinieken/noord-brabant/tilburg/contact/",
-          "reviewed": "2026-12-06",
+          "reviewed": "2026-12-19",
           "hours_nl": "ma–do 08:30–19:00 · vr 08:30–18:00 · za 09:30–12:30 · zo gesloten (telefonisch ma–vr tot 18:00)",
           "emergency_nl": "Spoed 24/7: 013 540 0215.",
           "sosPhone": "013 540 0215",
           "lat": 51.5874,
-          "lng": 5.133
+          "lng": 5.133,
+          "open": {
+            "mo": [
+              [
+                "08:30",
+                "19:00"
+              ]
+            ],
+            "tu": [
+              [
+                "08:30",
+                "19:00"
+              ]
+            ],
+            "we": [
+              [
+                "08:30",
+                "19:00"
+              ]
+            ],
+            "th": [
+              [
+                "08:30",
+                "19:00"
+              ]
+            ],
+            "fr": [
+              [
+                "08:30",
+                "18:00"
+              ]
+            ],
+            "sa": [
+              [
+                "09:30",
+                "12:30"
+              ]
+            ],
+            "su": [],
+            "closed": [
+              "12-25",
+              "12-26",
+              "01-01",
+              "04-27"
+            ]
+          }
         }
       ],
       "rules": [
@@ -158,16 +203,81 @@ window.PE_DATA = {
           "name": "AniCura Dierenziekenhuis Breda",
           "address": "Asselbergsstraat 10, 4815 AA Breda",
           "phone": "+31 76 572 2999",
-          "hours": "By appointment only · Sat 08:00–12:00 · Sun closed · weekday hours not confirmed, check the website",
-          "hours_nl": "Alleen op afspraak · za 08:00–12:00 · zo gesloten · doordeweekse tijden niet bevestigd, kijk op de website",
+          "hours": "Mon–Fri 08:00–20:30 (break 13:00–13:30) · Sat 08:00–12:00 · Sun closed · by appointment",
+          "hours_nl": "ma–vr 08:00–20:30 (pauze 13:00–13:30) · za 08:00–12:00 · zo gesloten · op afspraak",
           "emergency": "24/7 emergency line: 076 572 2999 (you are put through to the vet on duty).",
           "emergency_nl": "Spoedlijn 24/7: 076 572 2999 (je wordt doorverbonden met de dienstdoende dierenarts).",
           "verified": true,
           "source": "https://www.anicura.nl/klinieken/breda/dierenziekenhuisbreda/contact/",
-          "reviewed": "2026-12-06",
+          "reviewed": "2026-12-19",
           "sosPhone": "076 572 2999",
           "lat": 51.6011,
-          "lng": 4.7726
+          "lng": 4.7726,
+          "open": {
+            "mo": [
+              [
+                "08:00",
+                "13:00"
+              ],
+              [
+                "13:30",
+                "20:30"
+              ]
+            ],
+            "tu": [
+              [
+                "08:00",
+                "13:00"
+              ],
+              [
+                "13:30",
+                "20:30"
+              ]
+            ],
+            "we": [
+              [
+                "08:00",
+                "13:00"
+              ],
+              [
+                "13:30",
+                "20:30"
+              ]
+            ],
+            "th": [
+              [
+                "08:00",
+                "13:00"
+              ],
+              [
+                "13:30",
+                "20:30"
+              ]
+            ],
+            "fr": [
+              [
+                "08:00",
+                "13:00"
+              ],
+              [
+                "13:30",
+                "20:30"
+              ]
+            ],
+            "sa": [
+              [
+                "08:00",
+                "12:00"
+              ]
+            ],
+            "su": [],
+            "closed": [
+              "12-25",
+              "12-26",
+              "01-01",
+              "04-27"
+            ]
+          }
         }
       ],
       "rules": [
@@ -330,12 +440,46 @@ window.PE_DATA = {
           "emergency": "Outside opening hours: 010 420 6666 (AniCura Ommoord-Hillegersberg). From 22:00 to 08:30 calls go to the vet on duty.",
           "verified": true,
           "source": "https://www.anicura.nl/klinieken/rotterdam/rotterdam-kralingen/contact/",
-          "reviewed": "2026-12-05",
+          "reviewed": "2026-12-19",
           "hours_nl": "ma 08:30–20:00 · di–do 08:30–17:00 · vr 08:30–16:30 · op afspraak",
           "emergency_nl": "Buiten openingstijden: 010 420 6666 (AniCura Ommoord-Hillegersberg). Van 22:00 tot 08:30 gaan de gesprekken naar de dienstdoende dierenarts.",
           "sosPhone": "010 420 6666",
           "lat": 51.9214,
-          "lng": 4.5085
+          "lng": 4.5085,
+          "open": {
+            "mo": [
+              [
+                "08:30",
+                "20:00"
+              ]
+            ],
+            "tu": [
+              [
+                "08:30",
+                "17:00"
+              ]
+            ],
+            "we": [
+              [
+                "08:30",
+                "17:00"
+              ]
+            ],
+            "th": [
+              [
+                "08:30",
+                "17:00"
+              ]
+            ],
+            "fr": [
+              [
+                "08:30",
+                "16:30"
+              ]
+            ],
+            "sa": [],
+            "su": []
+          }
         }
       ],
       "rules": [
@@ -519,7 +663,41 @@ window.PE_DATA = {
           "hours_nl": "ma–vr 08:00–18:00 · za–zo gesloten",
           "emergency_nl": "24/7 spoeddienst voor honden en katten via je eigen dierenarts (je dierenarts belt de kliniek). Exotische dieren: bel 030 253 9411.",
           "lat": 52.0838,
-          "lng": 5.1821
+          "lng": 5.1821,
+          "open": {
+            "mo": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "tu": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "we": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "th": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "fr": [
+              [
+                "08:00",
+                "18:00"
+              ]
+            ],
+            "sa": [],
+            "su": []
+          }
         }
       ],
       "rules": [
@@ -604,12 +782,46 @@ window.PE_DATA = {
           "emergency": "Outside opening hours (clients): Kring Dierenartsen 0900 445 5555. Not a client: call your own vet first.",
           "verified": true,
           "source": "https://www.dierenziekenhuiseindhoven.nl/?p=18676",
-          "reviewed": "2026-12-05",
+          "reviewed": "2026-12-19",
           "hours_nl": "ma–vr 08:30–19:30 · weekendtijden wisselen, kijk op de website",
           "emergency_nl": "Buiten openingstijden (klanten): Kring Dierenartsen 0900 445 5555. Geen klant: bel eerst je eigen dierenarts.",
           "sosPhone": "0900 445 5555",
           "lat": 51.4516,
-          "lng": 5.4628
+          "lng": 5.4628,
+          "open": {
+            "mo": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ],
+            "tu": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ],
+            "we": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ],
+            "th": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ],
+            "fr": [
+              [
+                "08:30",
+                "19:30"
+              ]
+            ],
+            "sa": null,
+            "su": null
+          }
         }
       ],
       "rules": [],
