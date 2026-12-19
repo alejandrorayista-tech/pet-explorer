@@ -130,6 +130,15 @@ body.inview .vsec.show>details.panel{margin-top:12px}
 body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hulp .cityrow,body.inview.v-hulp #nearMsg{display:none}
 .brandbox{padding:22px 12px 32px;margin-top:22px}.brandbox img{height:80px}
 @media (max-width:370px){.hero2 .art{max-width:200px}.tile{min-height:124px;padding:14px 6px 12px}.tile b{font-size:14.5px}.tile span{font-size:12.5px}.near{padding:0 11px}}
+.cpick{position:relative;flex:1;min-width:0}.cpick select.city{position:absolute;inset:0;opacity:0;pointer-events:none}
+.cbtn{width:100%;margin:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cbtn .pin{flex:none;width:30px;height:30px;border-radius:50%;background:#e8efe6;display:grid;place-items:center;color:var(--g)}
+.cbtn .ct{flex:1;min-width:0;line-height:1.15}.cbtn .cn{display:block;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbtn .cp{display:block;font-size:12px;color:var(--mut)}
+.cbtn .chev{flex:none;color:var(--mut);transition:transform .2s}.cpick.open .cbtn{border-color:var(--g)}.cpick.open .chev{transform:rotate(180deg)}
+.cmenu{display:none;position:absolute;z-index:30;left:0;top:calc(100% + 6px);width:min(92vw,360px);max-height:62vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px rgba(29,42,34,.16);padding:10px}
+.cpick.open .cmenu{display:block}.cmenu h4{margin:8px 4px 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}.cmenu h4:first-child{margin-top:2px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.copt{margin:0;width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.copt:hover{border-color:var(--g)}.copt.sel{background:var(--g);border-color:var(--g);color:#fff}.copt .ck{font-size:13px}
 </style>
 </head>
 <body>
@@ -145,7 +154,7 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
 
   <div class="vbar"><button type="button" class="back" id="back">← <span id="tBack"></span></button><h2 class="vtitle"><span class="ti" id="vIco"></span><span id="vTitle"></span></h2></div>
 
-  <div class="cityrow"><select id="city" class="city" aria-label="City"></select><button id="near" class="near" type="button"></button></div>
+  <div class="cityrow"><div class="cpick" id="cpick"><button type="button" class="cbtn" id="cbtn" aria-haspopup="listbox" aria-expanded="false"><span class="pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="ct"><span class="cn" id="cname"></span><span class="cp" id="cprov"></span></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="cmenu" id="cmenu" role="listbox"></div><select id="city" class="city" aria-label="City" tabindex="-1"></select></div><button id="near" class="near" type="button"></button></div>
   <div class="nearmsg" id="nearMsg" hidden></div>
 
   <div id="season" class="home"></div>
@@ -202,9 +211,9 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=38"></script>
-<script src="mapas.js?v=38"></script>
-<script src="data.js?v=38"></script>
+<script src="logo.js?v=39"></script>
+<script src="mapas.js?v=39"></script>
+<script src="data.js?v=39"></script>
 <script>
 const I18N = {
   en: {
@@ -423,6 +432,7 @@ $("near").addEventListener("click", () => {
 
 function renderCity(){
   const c = cities().find(x => x.id === $("city").value);
+  syncPick();
   renderGuide(c);
   if (!c) { $("content").innerHTML = `<p class="panel">${t("noData")}</p>`; return; }
   const parks = byDist(c.parks).map(p => `
@@ -475,6 +485,18 @@ $("dl").addEventListener("click", () => {
   } catch(e) { $("offStatus").textContent = t("dlErr"); }
 });
 
+
+// City picker: styled menu grouped by province; the hidden <select> stays the source of truth.
+const PROV = {tilburg:"Noord-Brabant",breda:"Noord-Brabant",eindhoven:"Noord-Brabant","den-bosch":"Noord-Brabant",amsterdam:"Noord-Holland",rotterdam:"Zuid-Holland","den-haag":"Zuid-Holland",utrecht:"Utrecht",nijmegen:"Gelderland",arnhem:"Gelderland"};
+function syncPick(){ const c = cities().find(x => x.id === $("city").value); $("cname").textContent = c ? c.name : ""; $("cprov").textContent = c ? (PROV[c.id] || "") : "";
+  const groups = []; for (const x of cities()) { const g = PROV[x.id] || ""; let e = groups.find(y => y[0] === g); if (!e) groups.push(e = [g, []]); e[1].push(x); }
+  $("cmenu").innerHTML = groups.map(([g, l]) => `${g ? `<h4>${esc(g)}</h4>` : ""}<div class="cgrid">${l.map(x => `<button type="button" role="option" class="copt${c && x.id === c.id ? " sel" : ""}" data-c="${esc(x.id)}" aria-selected="${c && x.id === c.id}"><span>${esc(x.name.replace(/\s*\(.*\)$/, ""))}</span>${c && x.id === c.id ? '<span class="ck">✓</span>' : ""}</button>`).join("")}</div>`).join(""); }
+function pickOpen(o){ $("cpick").classList.toggle("open", o); $("cbtn").setAttribute("aria-expanded", o); }
+$("cbtn").addEventListener("click", e => { e.stopPropagation(); pickOpen(!$("cpick").classList.contains("open")); });
+$("cmenu").addEventListener("click", e => { const b = e.target.closest(".copt"); if (!b) return; e.stopPropagation(); pickOpen(false);
+  if ($("city").value !== b.dataset.c) { $("city").value = b.dataset.c; $("city").dispatchEvent(new Event("change")); } });
+document.addEventListener("click", e => { if (!e.target.closest("#cpick")) pickOpen(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") pickOpen(false); });
 $("city").addEventListener("change", () => { renderCity(); });
 $("lang").addEventListener("change", e => { L = e.target.value; try { localStorage.setItem("pe_lang", L); } catch(err){} applyStatic(); renderSeason(); renderCity(); renderPets(); offlineStatus(); });
 
