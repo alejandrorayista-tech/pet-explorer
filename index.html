@@ -20,6 +20,7 @@
 body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
 .wrap{max-width:560px;margin:0 auto;padding:16px}
 header.hero{display:flex;align-items:center;gap:8px;margin-bottom:12px}.htxt{flex:1;min-width:0}.himg{width:156px;height:auto;flex:none}.by{display:block;font-size:12px;color:var(--mut);text-decoration:none;margin:-4px 0 6px;letter-spacing:.02em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.pby{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,247,.6);font-weight:700;font-size:15px;color:#1f3d2c;text-decoration:none}.pby img{width:auto;height:20px}.pby .arr{font-size:18px;line-height:1}.hero2{text-align:center;margin-bottom:14px}.hero2 .art{width:100%;max-width:300px;height:auto}.hero2 .wm img{width:68%;max-width:260px;height:auto;margin-top:-6px}.hero2 h1{font-size:22px;color:#728265;margin:2px 0 8px}.hero2 .sub{color:var(--ink);font-size:16px;margin:0 8px 8px;line-height:1.4}.hero2 .tags{color:var(--mut);font-size:13px;margin:0}.cta{display:block;width:100%;margin-top:10px;padding:15px;border:0;border-radius:14px;background:#1f3d2c;color:#fff;font-family:inherit;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(31,61,44,.25);cursor:pointer}
 .brand{color:var(--g);font-weight:800;font-size:18px}
 .lang select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 h1{font-size:26px;margin:8px 0 6px;color:var(--g)}
@@ -94,16 +95,17 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <div class="htxt">
-      <div class="lang"><select id="lang" aria-label="Language"><option value="nl">Nederlands</option><option value="en">English</option></select></div>
-      <h1 id="tTitle"></h1>
-      <p class="sub" id="tSub"></p>
-    </div>
-    <img class="himg" src="hero.webp" alt="" width="320" height="296">
-  </header>
+  <header class="top"><a class="pby" id="pby" href="https://www.patunela.com/" target="_blank" rel="noopener" aria-label="patunela.com"><span class="arr">←</span><img src="logo-icon.svg" alt="" width="22" height="24"><span>Patunela</span></a><div class="lang"><select id="lang" aria-label="Language"><option value="nl">Nederlands</option><option value="en">English</option></select></div></header>
+  <section class="hero2">
+    <img class="art" src="hero-art.svg" alt="" width="400" height="340">
+    <a class="wm" id="wm" href="https://www.patunela.com/" target="_blank" rel="noopener"><img src="logo-word.svg" alt="Patunela" width="300"></a>
+    <h1 id="tTitle"></h1>
+    <p class="sub" id="tSub"></p>
+    <p class="tags" id="tTags"></p>
+  </section>
 
   <select id="city" class="city" aria-label="City"></select>
+  <button type="button" class="cta" id="cta"></button>
 
   <div id="sos"></div>
 
@@ -148,13 +150,13 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=26"></script>
-<script src="mapas.js?v=26"></script>
-<script src="data.js?v=26"></script>
+<script src="logo.js?v=29"></script>
+<script src="mapas.js?v=29"></script>
+<script src="data.js?v=29"></script>
 <script>
 const I18N = {
   en: {
-    title: "Pet Explorer", sub: "Parks, vets and local rules for dog and cat owners in the Netherlands.",
+    title: "Pet Explorer", sub: "Find parks, vets and local tips for your pet.", tags: "Parks · Vets · Local tips", cta: "Discover Pet Explorer →",
     parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Local news & tips", inCity: "Good to know in {c}", cityRulesMap: "Check the official map for where your dog may run off-leash and follow the signs.",
     notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map",
     dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
@@ -170,7 +172,7 @@ const I18N = {
     foot: "Check local rules and posted signs before you go. Call the clinic before visiting. Information is reviewed manually; the date shown on each entry is the last review."
   },
   nl: {
-    title: "Pet Explorer", sub: "Parken, dierenartsen en lokale regels voor hond- en kattenbezitters in Nederland.",
+    title: "Pet Explorer", sub: "Vind parken, dierenartsen en lokale tips voor jouw huisdier.", tags: "Parken · Dierenartsen · Lokale tips", cta: "Ontdek Pet Explorer →",
     parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Lokaal nieuws & tips", inCity: "Goed om te weten in {c}", cityRulesMap: "Kijk op de officiële kaart waar je hond los mag en volg de borden.",
     notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart",
     dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
@@ -226,7 +228,7 @@ const src = s => s && /^https:\/\//.test(s) && srcName(s) ? `<div class="row lbl
 
 function applyStatic(){
   $("tTitle").textContent = t("title");
-  $("tSub").textContent = t("sub");
+  $("tSub").textContent = t("sub"); $("tTags").textContent = t("tags"); $("cta").textContent = t("cta"); $("pby").href = $("wm").href = L === "en" ? "https://www.patunela.com/en/" : "https://www.patunela.com/";
   $("tAppH").textContent = t("appH");
   $("tAppS").textContent = t("appS");
   $("tAppM").textContent = t("appM");
@@ -364,6 +366,7 @@ $("dl").addEventListener("click", () => {
 });
 
 $("city").addEventListener("change", () => { renderCity(); });
+$("cta").addEventListener("click", () => { const g = $("guide"); const t0 = g && g.children.length ? g : $("content"); t0.scrollIntoView({behavior:"smooth"}); });
 $("lang").addEventListener("change", e => { L = e.target.value; try { localStorage.setItem("pe_lang", L); } catch(err){} applyStatic(); renderCity(); renderPets(); offlineStatus(); });
 
 try { const s = localStorage.getItem("pe_lang"); if (s && I18N[s]) L = s; } catch(e){}

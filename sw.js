@@ -1,9 +1,9 @@
 // Pet Explorer service worker: makes the app installable and lets it open without a connection.
 // Only works when the site is served over HTTPS (not when the file is opened directly).
 // Bump CACHE when any file changes so phones pick up the new version.
-const CACHE = "pet-explorer-v26";
+const CACHE = "pet-explorer-v29";
 const SHELL = [
-  "./", "./index.html", "./data.js", "./logo.js", "./hero.webp", "./mapas.js", "./manifest.webmanifest",
+  "./", "./index.html", "./data.js", "./logo.js", "./hero-art.svg", "./logo-word.svg", "./logo-icon.svg", "./mapas.js", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png",
   "./icons/apple-touch-icon.png", "./icons/favicon-32.png"
 ];
