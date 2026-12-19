@@ -95,12 +95,46 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 #printArea{display:none}
 @media print{body.printing>*{display:none!important}body.printing>#printArea{display:block!important;padding:20px}#printArea .petcard{border:1px solid #999;border-radius:14px;padding:16px;max-width:420px}#printArea .noprint,#printArea input{display:none!important}#printArea .row{font-size:15px}}
 @media (max-width:420px){.grid2{grid-template-columns:1fr}}
+
+/* ---- v34: guide layout (home tiles + section views) ---- */
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+.hero2{margin-bottom:4px}.hero2 .art{max-width:230px;display:block;margin:-4px auto 0}.hero2 .wm img{width:60%;max-width:230px;margin-top:-10px}
+.hero2 h1{font-size:23px;line-height:1.15;color:#728265;margin:0 0 4px;font-weight:800}.hero2 .sub{font-size:15.5px;color:var(--ink);margin:0 6px 4px}.hero2 .tags{font-size:13px;margin:0}
+header.top{margin-bottom:0}
+.cityrow{margin-top:12px}.cityrow select.city{padding:11px 12px;border-radius:12px;font-size:16px;min-height:48px}
+.near{min-height:48px;display:inline-flex;align-items:center;gap:6px;background:var(--g);color:#fff;border-color:var(--g)}.near::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z'/%3E%3C/svg%3E") no-repeat center/contain}
+/* season strip */
+.season{background:#fbefd5;border:1px solid #ecc77e;border-radius:12px;margin:12px 0 0;padding:0 12px}
+.season>summary{display:flex;align-items:center;gap:8px;padding:11px 0;font-size:15px;font-weight:400;color:var(--ink)}.season>summary::after{margin-left:auto;font-size:18px;color:#8a5a00}
+.season>summary .bell{flex:none;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d49a2a'%3E%3Cpath d='M12 2a6 6 0 0 0-6 6v4l-2 3v1h16v-1l-2-3V8a6 6 0 0 0-6-6zm-2 16a2 2 0 0 0 4 0z'/%3E%3C/svg%3E") no-repeat center/contain}.season .sh{flex:1;min-width:0}.season .sh b{color:#8a5a00}.season .more{font-size:13px;color:#8a5a00;font-weight:600;white-space:nowrap}
+.season .item{border-top:1px solid #ecc77e}
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 8px 14px;min-height:132px;width:100%;font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(47,93,70,.06)}
+.tile:active{transform:scale(.98)}.tile:focus-visible,.gtile:focus-visible,.back:focus-visible{outline:3px solid #8fb39d;outline-offset:2px}
+.tile .ti,.gtile .ti{width:44px;height:44px;background:no-repeat center/contain;margin-bottom:6px}
+.tile b{font-size:15.5px;line-height:1.2;color:#1d2a22}.tile span{font-size:13.5px;color:#5d655f;line-height:1.25}
+.ti.tree{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%232f5d46' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 42V24'/%3E%3Cpath d='M24 30l-6-5M24 27l5-4'/%3E%3Cpath d='M14 32c-5 0-8-4-7-8 0-3 3-5 5-5-1-5 3-10 9-10 3 0 6 2 7 4 5-1 10 3 9 8 3 1 5 4 4 7-1 3-4 4-7 4H14z'/%3E%3Cpath d='M12 42h24'/%3E%3C/svg%3E")}.ti.cross{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%232f5d46' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 8h10v11h11v10H29v11H19V29H8V19h11z'/%3E%3C/svg%3E")}.ti.news{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%232f5d46' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='11' y='8' width='29' height='32' rx='3'/%3E%3Cpath d='M11 14H7v22a4 4 0 0 0 8 0'/%3E%3Crect x='16' y='14' width='9' height='8'/%3E%3Cpath d='M29 15h6M29 20h6M16 27h19M16 32h19'/%3E%3C/svg%3E")}.ti.card{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%232f5d46' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='13' width='36' height='26' rx='3'/%3E%3Cpath d='M20 9h8v7h-8z'/%3E%3Ccircle cx='17' cy='24' r='4'/%3E%3Cpath d='M10 33c1-4 4-5 7-5s6 1 7 5M28 23h9M28 28h9M28 33h6'/%3E%3C/svg%3E")}.ti.steth{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%232f5d46' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6H9v10a9 9 0 0 0 18 0V6h-3'/%3E%3Cpath d='M18 25v6a9 9 0 0 0 18 0v-4'/%3E%3Ccircle cx='36' cy='23' r='4'/%3E%3C/svg%3E")}
+.gtile{display:flex;align-items:center;gap:14px;width:100%;margin:10px 0 0;padding:16px;border:1px solid #b9cfc0;border-radius:14px;background:#dfeae2;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.gtile .ti{flex:none;width:46px;height:46px;margin:0}.gtile .gt{flex:1;min-width:0}.gtile b{display:block;font-size:17px;line-height:1.2}.gtile span{font-size:14px;color:#3f4a43}.gtile .arr2{flex:none;font-size:22px;color:var(--g)}
+.gdisc{text-align:center;font-size:12.5px;color:#5d655f;margin:6px 8px 0}
+/* section views */
+.vbar{display:none}
+body.inview .vbar{display:block}body.inview .home{display:none!important}
+.back{display:inline-flex;align-items:center;gap:6px;width:auto;background:none;color:var(--g);border:0;padding:8px 2px;font-size:15px;font-weight:600}
+.vtitle{display:flex;align-items:center;gap:10px;margin:4px 0 0;font-size:24px;line-height:1.15;color:var(--ink)}.vtitle .ti{flex:none;width:36px;height:36px;background-repeat:no-repeat;background-position:center;background-size:contain}
+.vsec{display:none}body.inview .vsec.show{display:block}
+body.inview .vsec.show>details>summary{display:none}
+body.inview .vsec.show>details.panel{margin-top:12px}
+body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hulp .cityrow,body.inview.v-hulp #nearMsg{display:none}
+.brandbox{padding:22px 12px 32px;margin-top:22px}.brandbox img{height:80px}
+@media (max-width:370px){.hero2 .art{max-width:200px}.tile{min-height:124px;padding:14px 6px 12px}.tile b{font-size:14.5px}.tile span{font-size:12.5px}.near{padding:0 11px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a class="pby" id="pby" href="https://www.patunela.com/" target="_blank" rel="noopener" aria-label="patunela.com"><span class="arr">←</span><img src="logo-icon.svg" alt="" width="22" height="24"><span>Patunela</span></a><div class="lang"><select id="lang" aria-label="Language"><option value="nl">Nederlands</option><option value="en">English</option></select></div></header>
-  <section class="hero2">
+  <header class="top home"><a class="pby" id="pby" href="https://www.patunela.com/" target="_blank" rel="noopener" aria-label="patunela.com"><span class="arr">←</span><img src="logo-icon.svg" alt="" width="22" height="24"><span>Patunela</span></a><div class="lang"><select id="lang" aria-label="Language"><option value="nl">Nederlands</option><option value="en">English</option></select></div></header>
+  <section class="hero2 home">
     <img class="art" src="hero-art.svg" alt="" width="400" height="340">
     <a class="wm" id="wm" href="https://www.patunela.com/" target="_blank" rel="noopener"><img src="logo-word.svg" alt="Patunela" width="300"></a>
     <h1 id="tTitle"></h1>
@@ -108,21 +142,32 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
     <p class="tags" id="tTags"></p>
   </section>
 
+  <div class="vbar"><button type="button" class="back" id="back">← <span id="tBack"></span></button><h2 class="vtitle"><span class="ti" id="vIco"></span><span id="vTitle"></span></h2></div>
+
   <div class="cityrow"><select id="city" class="city" aria-label="City"></select><button id="near" class="near" type="button"></button></div>
   <div class="nearmsg" id="nearMsg" hidden></div>
 
-  <div id="season"></div>
+  <div id="season" class="home"></div>
+
+  <nav class="tiles home" id="tiles" aria-label="Pet Explorer">
+    <button type="button" class="tile" data-go="parken"><span class="ti tree"></span><b id="tTP"></b><span id="tTPs"></span></button>
+    <button type="button" class="tile" data-go="dierenartsen"><span class="ti cross"></span><b id="tTV"></b><span id="tTVs"></span></button>
+    <button type="button" class="tile" data-go="nieuws"><span class="ti news"></span><b id="tTN"></b><span id="tTNs"></span></button>
+    <button type="button" class="tile" data-go="mijndier"><span class="ti card"></span><b id="tTC"></b><span id="tTCs"></span></button>
+  </nav>
+  <button type="button" class="gtile home" data-go="hulp"><span class="ti steth"></span><span class="gt"><b id="tTG"></b><span id="tTGs"></span></span><span class="arr2" aria-hidden="true">›</span></button>
+  <p class="gdisc home" id="tGd"></p>
 
   <div id="sos"></div>
 
-  <div id="guide"></div>
+  <div id="guide" class="vsec" data-v="hulp"></div>
 
   <div id="content"></div>
 
-  <div id="pets"></div>
+  <div id="pets" class="vsec" data-v="mijndier"></div>
 
 
-  <details class="appbox" id="appbox">
+  <details class="appbox home" id="appbox">
     <summary><span class="apph" id="tAppH"></span><span class="appsub" id="tAppS"></span><span class="appmore" id="tAppM"></span></summary>
     <div class="abody">
       <div class="half">
@@ -141,13 +186,13 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
     </div>
   </details>
 
-  <footer id="tFoot"></footer>
+  <footer id="tFoot" class="home"></footer>
 
-  <div class="brandbox">
+  <div class="brandbox home">
     <img id="brandLogo" alt="Patunela">
     <p class="slogan">Thoughtfully chosen for happy paws 🐾</p>
     <p id="tBrand"></p>
-    <p class="shoplink"><a href="https://www.patunela.com" target="_blank" rel="noopener">www.patunela.com</a></p>
+    <p class="shoplink"><a href="https://www.patunela.com" id="shopA" target="_blank" rel="noopener">patunela.com</a></p>
     <p class="social"><a href="https://www.instagram.com/patunela.pets/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@patunelapets" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/profile.php?id=61596870401434" target="_blank" rel="noopener">Facebook</a></p>
     <p class="lbl" style="font-size:13px"><span id="tAsk"></span> <a href="mailto:hello@patunela.com">hello@patunela.com</a></p>
   </div>
@@ -156,15 +201,15 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=33"></script>
-<script src="mapas.js?v=33"></script>
-<script src="data.js?v=33"></script>
+<script src="logo.js?v=34"></script>
+<script src="mapas.js?v=34"></script>
+<script src="data.js?v=34"></script>
 <script>
 const I18N = {
   en: {
     title: "Pet Explorer", sub: "Find parks, vets and local tips for your pet.", tags: "Parks · Vets · Local tips",
     parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Local news & tips", inCity: "Good to know in {c}", cityRulesMap: "Check the official map for where your dog may run off-leash and follow the signs.",
-    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map", near: "📍 Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowTag: "now", seasonLink: "Check here",
+    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map", hTP: "Parks & walks", hTPs: "Off-leash areas & routes", hTV: "Veterinary clinics", hTVs: "Care & emergency", hTN: "Local news & tips", hTNs: "See what's going on", hTC: "My pet card", hTCs: "Details at hand", hTG: "What's up with your companion?", hTGs: "First information about symptoms", hGd: "No diagnosis. In an emergency, contact a vet.", hBack: "Overview", near: "Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowS: "Right now", nowTag: "now", seasonLink: "Check here",
     dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
     appH: "Stuck without signal? No problem!", appS: "Save Pet Explorer for offline use, or add it to your phone as an app.", appM: "Show me how", offH: "Save offline", offNot: "Not saved yet.",
@@ -180,7 +225,7 @@ const I18N = {
   nl: {
     title: "Pet Explorer", sub: "Vind parken, dierenartsen en lokale tips voor jouw huisdier.", tags: "Parken · Dierenartsen · Lokale tips",
     parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Lokaal nieuws & tips", inCity: "Goed om te weten in {c}", cityRulesMap: "Kijk op de officiële kaart waar je hond los mag en volg de borden.",
-    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart", near: "📍 In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowTag: "nu", seasonLink: "Bekijk hier",
+    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart", hTP: "Parken & wandelroutes", hTPs: "Losloopgebieden & routes", hTV: "Dierenklinieken", hTVs: "Zorg & spoed", hTN: "Lokaal nieuws & tips", hTNs: "Ontdek wat er speelt", hTC: "Kaart van mijn huisdier", hTCs: "Gegevens bij de hand", hTG: "Wat is er met je maatje?", hTGs: "Eerste informatie over klachten", hGd: "Geen diagnose. Neem bij spoed contact op met een dierenarts.", hBack: "Overzicht", near: "In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowS: "Nu actueel", nowTag: "nu", seasonLink: "Bekijk hier",
     dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
     appH: "Vast zonder bereik? Geen probleem!", appS: "Sla Pet Explorer offline op, of zet hem als app op je telefoon.", appM: "Laat zien hoe", offH: "Offline opslaan", offNot: "Nog niet opgeslagen.",
@@ -243,7 +288,10 @@ function applyStatic(){
   $("tOffN").textContent = t("dlNote");
   $("tFoot").textContent = t("foot");
   $("tBrand").textContent = t("brand"); $("tAsk").textContent = t("ask");
-  if (window.PE_LOGO) $("brandLogo").src = window.PE_LOGO; else $("brandLogo").remove();
+  $("shopA").href = $("pby").href;
+  if (window.PE_LOGO) { if ($("brandLogo")) $("brandLogo").src = window.PE_LOGO; } else if ($("brandLogo")) $("brandLogo").remove();
+  ["TP","TPs","TV","TVs","TN","TNs","TC","TCs","TG","TGs","Gd","Back"].forEach(k => { $("t" + k).textContent = t("h" + k); });
+  if (typeof applyView === "function") applyView();
   if (typeof installUI === "function") installUI();
   document.documentElement.lang = L;
 }
@@ -313,17 +361,31 @@ function renderGuide(c){
 }
 function findVetUI(){
   const d = document.querySelector("#guide details.guide"); const b = $("findVet");
-  b.textContent = gt("find"); b.hidden = !(d && d.open); document.body.style.paddingBottom = b.hidden ? "" : "70px";
+  b.textContent = gt("find"); b.hidden = !(d && d.open && curView() === "hulp"); document.body.style.paddingBottom = b.hidden ? "" : "70px";
 }
-$("findVet").addEventListener("click", () => { const v = $("vetsPanel"); if (!v) return; v.open = true; v.scrollIntoView({ behavior: "smooth", block: "start" }); });
-window.addEventListener("hashchange", () => { if (location.hash === "#hulp") { const d = document.querySelector("#guide details.guide"); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } } });
+$("findVet").addEventListener("click", () => { location.hash = "#dierenartsen"; });
+
+// ---- Views: home (tiles) and one section at a time. Sections are only shown/hidden, never rebuilt, so typed data stays. ----
+const VIEWS = { parken: ["TP","tree"], dierenartsen: ["TV","cross"], nieuws: ["TN","news"], mijndier: ["TC","card"], hulp: ["TG","steth"] };
+let homeY = 0;
+function curView(){ const h = location.hash.slice(1); return VIEWS[h] ? h : null; }
+function applyView(){
+  const v = curView(); const b = document.body;
+  b.classList.toggle("inview", !!v); Object.keys(VIEWS).forEach(k => b.classList.toggle("v-" + k, v === k));
+  document.querySelectorAll(".vsec").forEach(el => { const on = el.dataset.v === v; el.classList.toggle("show", on); if (on) { const d = el.querySelector(":scope>details"); if (d && !d.open) d.open = true; } });
+  if (v) { $("vTitle").textContent = t("h" + VIEWS[v][0]); $("vIco").className = "ti " + VIEWS[v][1]; }
+  if (typeof findVetUI === "function") findVetUI();
+}
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (!g) return; homeY = window.scrollY; location.hash = "#" + g.dataset.go; });
+$("back").addEventListener("click", () => { if (history.length > 1 && curView() && sessionStorage.getItem("pe_nav")) history.back(); else location.hash = ""; });
+window.addEventListener("hashchange", () => { const v = curView(); if (v) sessionStorage.setItem("pe_nav", "1"); applyView(); window.scrollTo(0, v ? 0 : homeY); });
 
 // Seasonal notices: an entry with from/to ("MM-DD") is shown only inside that window (window may cross New Year).
 const md = d => String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 const inSeason = (x, d = new Date()) => { if (!x.from || !x.to) return false; const m = md(d); return x.from <= x.to ? (m >= x.from && m <= x.to) : (m >= x.from || m <= x.to); };
 function renderSeason(){
   const list = ((window.PE_DATA && window.PE_DATA.tips) || []).filter(x => inSeason(x));
-  $("season").innerHTML = list.length ? `<details class="season" open><summary>⚠️ ${fill(t("nowH"), { n: list.length })}</summary>${list.map(x => `
+  $("season").innerHTML = list.length ? `<details class="season"><summary><span class="bell"></span><span class="sh"><b>${t("nowS")}</b> · ${esc(tx(list[0],"title"))}</span>${list.length > 1 ? `<span class="more">+${list.length - 1}</span>` : ""}</summary>${list.map(x => `
     <details class="item"><summary>${esc(tx(x,"title"))}</summary><div class="row">${esc(tx(x,"text"))}</div>${x.link && /^https:\/\//.test(x.link) ? `<div class="row"><a href="${esc(x.link)}" target="_blank" rel="noopener">${t("seasonLink")}: ${esc(x.link.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></div>` : ""}${src(x.source)}</details>`).join("")}</details>` : "";
 }
 // "Near me": distance (km, straight line) from the phone's position; nothing is stored or sent.
@@ -371,9 +433,10 @@ function renderCity(){
   const tips = (tipList.length || cityTip) ? `<details class="panel"><summary>${t("tips")}</summary>${cityTip}${tipList.map(x => `
     <div class="item"><b>${esc(tx(x,"title"))}</b>${inSeason(x) ? `<span class="nowtag">${t("nowTag")}</span>` : ""}<div class="row">${esc(tx(x,"text"))}</div>${src(x.source)}</div>`).join("")}</details>` : "";
   $("content").innerHTML = `
-    <details class="panel" open><summary>${t("parks")}</summary>${parks}</details>
-    <details class="panel" id="vetsPanel"><summary>${t("vets")}</summary>${vets}</details>
-    ${tips}`;
+    <div class="vsec" data-v="parken"><details class="panel"><summary>${t("parks")}</summary>${parks}</details></div>
+    <div class="vsec" data-v="dierenartsen"><details class="panel" id="vetsPanel"><summary>${t("vets")}</summary>${vets}</details></div>
+    <div class="vsec" data-v="nieuws">${tips}</div>`;
+  applyView();
   try { localStorage.setItem("pe_city", c.id); } catch(e){}
 }
 
