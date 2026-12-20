@@ -140,6 +140,7 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.copt{margin:0;width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
 .copt:hover{border-color:var(--g)}.copt.sel{background:var(--g);border-color:var(--g);color:#fff}.copt .ck{font-size:13px}
 .item.news .nmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mut);margin-bottom:4px}.nb{background:#e8efe6;color:var(--g);border-radius:999px;padding:1px 8px;font-weight:600}.nb.reg{background:#f1ece0;color:#6b5a3a}.ntip{font-style:italic;color:#3d4a42}
+.tile{position:relative}.tbell{position:absolute;top:9px;right:9px;width:26px;height:26px;border-radius:50%;background:#fff3d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d49a2a'%3E%3Cpath d='M12 2a6 6 0 0 0-6 6v4l-2 3v1h16v-1l-2-3V8a6 6 0 0 0-6-6zm-2 16a2 2 0 0 0 4 0z'/%3E%3C/svg%3E") no-repeat center/15px}.tbell i{position:absolute;top:-4px;right:-5px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#c4452f;color:#fff;font:700 11px/17px system-ui,sans-serif;font-style:normal;text-align:center;border:2px solid var(--card)}
 </style>
 </head>
 <body>
@@ -212,9 +213,9 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=40"></script>
-<script src="mapas.js?v=40"></script>
-<script src="data.js?v=40"></script>
+<script src="logo.js?v=41"></script>
+<script src="mapas.js?v=41"></script>
+<script src="data.js?v=41"></script>
 <script>
 const I18N = {
   en: {
@@ -388,6 +389,7 @@ function applyView(){
   document.querySelectorAll(".vsec").forEach(el => { const on = el.dataset.v === v; el.classList.toggle("show", on); if (on) { const d = el.querySelector(":scope>details"); if (d && !d.open) d.open = true; } });
   if (v) { $("vTitle").textContent = t("h" + VIEWS[v][0]); $("vIco").className = "ti " + VIEWS[v][1]; }
   if (typeof findVetUI === "function") findVetUI();
+  if (v === "nieuws") renderSeason();
 }
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (!g) return; homeY = window.scrollY; location.hash = "#" + g.dataset.go; });
 $("back").addEventListener("click", () => { if (history.length > 1 && curView() && sessionStorage.getItem("pe_nav")) history.back(); else location.hash = ""; });
@@ -397,9 +399,18 @@ window.addEventListener("hashchange", () => { const v = curView(); if (v) sessio
 const md = d => String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 const inSeason = (x, d = new Date()) => { if (!x.from || !x.to) return false; const m = md(d); return x.from <= x.to ? (m >= x.from && m <= x.to) : (m >= x.from || m <= x.to); };
 function renderSeason(){
-  const list = ((window.PE_DATA && window.PE_DATA.tips) || []).filter(x => inSeason(x));
-  $("season").innerHTML = list.length ? `<details class="season"><summary><span class="bell"></span><span class="sh"><b>${t("nowS")}</b> · ${esc(tx(list[0],"title"))}</span>${list.length > 1 ? `<span class="more">+${list.length - 1}</span>` : ""}</summary>${list.map(x => `
-    <details class="item"><summary>${esc(tx(x,"title"))}</summary><div class="row">${esc(tx(x,"text"))}</div>${x.link && /^https:\/\//.test(x.link) ? `<div class="row"><a href="${esc(x.link)}" target="_blank" rel="noopener">${t("seasonLink")}: ${esc(x.link.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></div>` : ""}${src(x.source)}</details>`).join("")}</details>` : "";
+  // "Nu actueel" is no longer a strip on the home screen: a bell on the "Local news & tips" tile shows
+  // there is something current, with a dot for items not opened yet on this phone.
+  const c = cities().find(x => x.id === $("city").value);
+  const keys = ((window.PE_DATA && window.PE_DATA.tips) || []).filter(x => x.from && inSeason(x)).map(x => "t:" + x.title).concat(((c && c.news) || []).map(x => "n:" + x.id));
+  let seen = []; try { seen = JSON.parse(localStorage.getItem("pe_seen") || "[]"); } catch(e){}
+  const unseen = keys.filter(k => !seen.includes(k)).length;
+  if (curView() === "nieuws" && unseen) { try { localStorage.setItem("pe_seen", JSON.stringify([...new Set(seen.concat(keys))].slice(-200))); } catch(e){} return renderSeason(); }
+  const tile = document.querySelector('.tile[data-go="nieuws"]'); if (!tile) return;
+  let b = tile.querySelector(".tbell"); if (!keys.length) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement("span"); b.className = "tbell"; tile.appendChild(b); }
+  b.classList.toggle("new", unseen > 0); b.setAttribute("aria-label", t("nowS") + (unseen ? " (" + unseen + ")" : ""));
+  b.innerHTML = unseen ? `<i>${unseen}</i>` : "";
 }
 // "Near me": distance (km, straight line) from the phone's position; nothing is stored or sent.
 let POS = null;
@@ -461,12 +472,12 @@ function renderCity(){
   const news = (c.news || []).slice().sort((a, b) => b.date.localeCompare(a.date)).map(x => `
     <div class="item news"><div class="nmeta">${x.regional ? `<span class="nb reg">${t("nRegional")}</span>` : ""}${KIND[x.kind] ? `<span class="nb">${KIND[x.kind]}</span>` : ""}<span>📍 ${esc(x.where)} · ${x.date.split("-").reverse().join("-")}</span></div><b>${esc(tx(x,"title"))}</b><div class="row">${esc(tx(x,"text"))}</div>${x.tip ? `<div class="row ntip">🐾 ${esc(tx(x,"tip"))}</div>` : ""}${/^https:\/\//.test(x.source) ? `<div class="row lbl">${t("source")}: <a href="${esc(x.source)}" target="_blank" rel="noopener">${esc(srcName(x.source))} ↗</a></div>` : ""}</div>`).join("");
   const tips = (tipList.length || cityTip || news) ? `<details class="panel"><summary>${t("tips")}</summary>${cityTip}${news}${tipList.map(x => `
-    <div class="item"><b>${esc(tx(x,"title"))}</b>${inSeason(x) ? `<span class="nowtag">${t("nowTag")}</span>` : ""}<div class="row">${esc(tx(x,"text"))}</div>${src(x.source)}</div>`).join("")}</details>` : "";
+    <div class="item"><b>${esc(tx(x,"title"))}</b>${inSeason(x) ? `<span class="nowtag">${t("nowTag")}</span>` : ""}<div class="row">${esc(tx(x,"text"))}</div>${x.link && /^https:\/\//.test(x.link) ? `<div class="row"><a href="${esc(x.link)}" target="_blank" rel="noopener">${t("seasonLink")}: ${esc(x.link.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></div>` : ""}${src(x.source)}</div>`).join("")}</details>` : "";
   $("content").innerHTML = `
     <div class="vsec" data-v="parken"><details class="panel"><summary>${t("parks")}</summary>${parks}</details></div>
     <div class="vsec" data-v="dierenartsen"><details class="panel" id="vetsPanel"><summary>${t("vets")}</summary>${vets}</details></div>
     <div class="vsec" data-v="nieuws">${tips}</div>`;
-  applyView();
+  applyView(); renderSeason();
   try { localStorage.setItem("pe_city", c.id); } catch(e){}
 }
 
