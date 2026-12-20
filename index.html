@@ -139,6 +139,7 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
 .cpick.open .cmenu{display:block}.cmenu h4{margin:8px 4px 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}.cmenu h4:first-child{margin-top:2px}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.copt{margin:0;width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
 .copt:hover{border-color:var(--g)}.copt.sel{background:var(--g);border-color:var(--g);color:#fff}.copt .ck{font-size:13px}
+.item.news .nmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mut);margin-bottom:4px}.nb{background:#e8efe6;color:var(--g);border-radius:999px;padding:1px 8px;font-weight:600}.nb.reg{background:#f1ece0;color:#6b5a3a}.ntip{font-style:italic;color:#3d4a42}
 </style>
 </head>
 <body>
@@ -211,15 +212,15 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=39"></script>
-<script src="mapas.js?v=39"></script>
-<script src="data.js?v=39"></script>
+<script src="logo.js?v=40"></script>
+<script src="mapas.js?v=40"></script>
+<script src="data.js?v=40"></script>
 <script>
 const I18N = {
   en: {
     title: "Pet Explorer", sub: "Find parks, vets and local tips for your pet.", tags: "Parks · Vets · Local tips",
     parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Local news & tips", inCity: "Good to know in {c}", cityRulesMap: "Check the official map for where your dog may run off-leash and follow the signs.",
-    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map", hTP: "Parks & walks", hTPs: "Off-leash areas & routes", hTV: "Veterinary clinics", hTVs: "Care & emergency", hTN: "Local news & tips", hTNs: "See what's going on", hTC: "My pet card", hTCs: "Details at hand", hTG: "What's up with your companion?", hTGs: "First information about symptoms", hGd: "No diagnosis. In an emergency, contact a vet.", hBack: "Overview", near: "Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowS: "Right now", nowTag: "now", seasonLink: "Check here",
+    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map", hTP: "Parks & walks", hTPs: "Off-leash areas & routes", hTV: "Veterinary clinics", hTVs: "Care & emergency", hTN: "Local news & tips", hTNs: "See what's going on", hTC: "My pet card", hTCs: "Details at hand", hTG: "What's up with your companion?", hTGs: "First information about symptoms", hGd: "No diagnosis. In an emergency, contact a vet.", hBack: "Overview", near: "Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowS: "Right now", nowTag: "now", seasonLink: "Check here", nPlanned: "Planned", nWorks: "Works", nRegional: "Region",
     dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed", openNow: "Open now · until {t}", closedOpens: "Closed now · opens at {t}", closedNow: "Closed now", unknownToday: "Today's hours: check the website",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
     appH: "Stuck without signal? No problem!", appS: "Save Pet Explorer for offline use, or add it to your phone as an app.", appM: "Show me how", offH: "Save offline", offNot: "Not saved yet.",
@@ -235,7 +236,7 @@ const I18N = {
   nl: {
     title: "Pet Explorer", sub: "Vind parken, dierenartsen en lokale tips voor jouw huisdier.", tags: "Parken · Dierenartsen · Lokale tips",
     parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Lokaal nieuws & tips", inCity: "Goed om te weten in {c}", cityRulesMap: "Kijk op de officiële kaart waar je hond los mag en volg de borden.",
-    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart", hTP: "Parken & wandelroutes", hTPs: "Losloopgebieden & routes", hTV: "Dierenklinieken", hTVs: "Zorg & spoed", hTN: "Lokaal nieuws & tips", hTNs: "Ontdek wat er speelt", hTC: "Kaart van mijn huisdier", hTCs: "Gegevens bij de hand", hTG: "Wat is er met je maatje?", hTGs: "Eerste informatie over klachten", hGd: "Geen diagnose. Neem bij spoed contact op met een dierenarts.", hBack: "Overzicht", near: "In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowS: "Nu actueel", nowTag: "nu", seasonLink: "Bekijk hier",
+    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart", hTP: "Parken & wandelroutes", hTPs: "Losloopgebieden & routes", hTV: "Dierenklinieken", hTVs: "Zorg & spoed", hTN: "Lokaal nieuws & tips", hTNs: "Ontdek wat er speelt", hTC: "Kaart van mijn huisdier", hTCs: "Gegevens bij de hand", hTG: "Wat is er met je maatje?", hTGs: "Eerste informatie over klachten", hGd: "Geen diagnose. Neem bij spoed contact op met een dierenarts.", hBack: "Overzicht", near: "In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowS: "Nu actueel", nowTag: "nu", seasonLink: "Bekijk hier", nPlanned: "Gepland", nWorks: "Werkzaamheden", nRegional: "Regio",
     dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd", openNow: "Nu open · tot {t}", closedOpens: "Nu gesloten · opent om {t}", closedNow: "Nu gesloten", unknownToday: "Tijden vandaag: kijk op de website",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
     appH: "Vast zonder bereik? Geen probleem!", appS: "Sla Pet Explorer offline op, of zet hem als app op je telefoon.", appM: "Laat zien hoe", offH: "Offline opslaan", offNot: "Nog niet opgeslagen.",
@@ -456,7 +457,10 @@ function renderCity(){
   const offA = c.officialMap && /^https:\/\//.test(c.officialMap) ? `<div class="row"><a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}</a></div>` : "";
   const cityTip = (lt || offA) ? `
     <div class="item"><b>${fill(t("inCity"), { c: esc(c.name) })}</b>${lt ? `<div class="row">${esc(tx(lt,"text"))}</div>` : `<div class="row">${t("cityRulesMap")}</div>`}${offA}${lt ? src(lt.source) + reviewed(lt.reviewed) : ""}</div>` : "";
-  const tips = (tipList.length || cityTip) ? `<details class="panel"><summary>${t("tips")}</summary>${cityTip}${tipList.map(x => `
+  const KIND = { planned: t("nPlanned"), works: t("nWorks") };
+  const news = (c.news || []).slice().sort((a, b) => b.date.localeCompare(a.date)).map(x => `
+    <div class="item news"><div class="nmeta">${x.regional ? `<span class="nb reg">${t("nRegional")}</span>` : ""}${KIND[x.kind] ? `<span class="nb">${KIND[x.kind]}</span>` : ""}<span>📍 ${esc(x.where)} · ${x.date.split("-").reverse().join("-")}</span></div><b>${esc(tx(x,"title"))}</b><div class="row">${esc(tx(x,"text"))}</div>${x.tip ? `<div class="row ntip">🐾 ${esc(tx(x,"tip"))}</div>` : ""}${/^https:\/\//.test(x.source) ? `<div class="row lbl">${t("source")}: <a href="${esc(x.source)}" target="_blank" rel="noopener">${esc(srcName(x.source))} ↗</a></div>` : ""}</div>`).join("");
+  const tips = (tipList.length || cityTip || news) ? `<details class="panel"><summary>${t("tips")}</summary>${cityTip}${news}${tipList.map(x => `
     <div class="item"><b>${esc(tx(x,"title"))}</b>${inSeason(x) ? `<span class="nowtag">${t("nowTag")}</span>` : ""}<div class="row">${esc(tx(x,"text"))}</div>${src(x.source)}</div>`).join("")}</details>` : "";
   $("content").innerHTML = `
     <div class="vsec" data-v="parken"><details class="panel"><summary>${t("parks")}</summary>${parks}</details></div>
