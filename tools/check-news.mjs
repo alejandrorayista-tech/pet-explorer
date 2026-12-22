@@ -6,7 +6,7 @@ const read = f => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const window = {};
 new Function("window", read("data.js"))(window);
 const cities = new Set(window.PE_DATA.cities.filter(c => !c.demo).map(c => c.id));
-const { news } = JSON.parse(read("noticias.json"));
+const { news, cafes = {} } = JSON.parse(read("noticias.json"));
 
 const today = new Date().toISOString().slice(0, 10);
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
@@ -27,6 +27,18 @@ for (const [city, items] of Object.entries(news)) {
     ids.add(n.id);
     if (n.until < today) notes.push(`${city}/${n.id}: expired on ${n.until}, can be removed`);
     else if (n.reviewBy <= today) notes.push(`${city}/${n.id}: due for review since ${n.reviewBy}`);
+  }
+}
+for (const [city, items] of Object.entries(cafes)) {
+  if (!cities.has(city)) errors.push(`${city}: unknown city`);
+  for (const x of items) {
+    const bad = m => errors.push(`${city}/${x.id || "?"}: ${m}`);
+    for (const k of ["id", "name", "address", "text", "text_nl", "lat", "lng"]) if (!x[k]) bad(`missing ${k}`);
+    if (!/^https:\/\//.test(x.source || "")) bad("source must be an https link");
+    for (const k of ["reviewed", "reviewBy"]) if (!isDate(x[k] || "")) bad(`${k} must be YYYY-MM-DD`);
+    if (ids.has(x.id)) bad("duplicate id");
+    ids.add(x.id);
+    if (x.reviewBy <= today) notes.push(`${city}/${x.id}: café due for review since ${x.reviewBy}`);
   }
 }
 for (const c of cities) if (!(news[c] || []).some(n => n.until >= today)) notes.push(`${c}: no current news`);

@@ -239,20 +239,20 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=45"></script>
-<script src="data.js?v=45"></script>
+<script src="logo.js?v=46"></script>
+<script src="data.js?v=46"></script>
 <script>
 const I18N = {
   en: {
     title: "Pet Explorer", sub: "Find parks, vets and local tips for your pet.", tags: "Parks · Vets · Local tips",
     parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Local news & tips", inCity: "Good to know in {c}", cityRulesMap: "Check the official map for where your dog may run off-leash and follow the signs.",
-    notVer: "Not yet verified", source: "Source", notYet: "not yet", offMap: "Official dog map", hTP: "Parks & walks", hTPs: "Off-leash areas & routes", hTV: "Veterinary clinics", hTVs: "Care & emergency", hTN: "Local news & tips", hTNs: "See what's going on", hTC: "My pet card", hTCs: "Details at hand", hTG: "What's up with your companion?", hTGs: "First information about symptoms", hGd: "No diagnosis. In an emergency, contact a vet.", hBack: "Overview", near: "Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowS: "Right now", seasonLink: "Check here", nPlanned: "Planned", nWorks: "Works", nRegional: "Region",
+    notVer: "Not yet verified", source: "Source", notYet: "not yet", offMap: "Official dog map", hTP: "Parks & walks", hTPs: "Off-leash areas & routes", hTV: "Veterinary clinics", hTVs: "Care & emergency", hTN: "Local news & tips", hTNs: "News, tips & cafés", hTC: "My pet card", hTCs: "Details at hand", hTG: "What's up with your companion?", hTGs: "First information about symptoms", hGd: "No diagnosis. In an emergency, contact a vet.", hBack: "Overview", near: "Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowS: "Right now", seasonLink: "Check here", nPlanned: "Planned", nWorks: "Works", nRegional: "Region",
     fAll: "All", fOff: "Off-leash", fLeash: "On a leash", fFence: "Fenced", fLabel: "Filter parks",
     tOff: "Off-leash areas", tLeash: "On a leash only", tFence1: "Fenced area", tFence0: "Not fenced", tFenceU: "Fenced: unknown",
     fNone: "No park found in {c} with this filter.", fUnk: "For {n} of the {m} parks here we don't know if there is a fenced area.", fElse: "Found in:",
     wrong: "Something not right? Tell us", wrongS: "Pet Explorer: something is not right at {p}", wrongB: "Place: {p} ({c})\n\nWhat is not right:\n\nHow do you know (sign, website, phone call):\n",
     dogs: "Dogs:", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed", openNow: "Open now · until {t}", closedOpens: "Closed now · opens at {t}", closedNow: "Closed now", unknownToday: "Today's hours: check the website",
-    route: "Open in Maps", share: "Share", shared: "Link copied", call: "Call", sosB: "Emergency", checked: "checked on {d}", nwH: "News from {c}", nwNone: "No current local news for {c}. We only show news that we have checked at the source.", favH: "My favourite parks", favAdd: "Save {p} as a favourite", nwWait: "Loading the news…", nwFail: "The news could not be loaded. Check your connection.", dlPart: "Saved, but {n} drawings are missing. Try again with a better signal.", nowIn: "In season now", genH: "Always good to know", shTxt: "{p} in {c}, on Pet Explorer:", dlBusy: "Saving… {n} of {m} drawings", mapCap: "Illustrative map, not official.",
+    route: "Open in Maps", share: "Share", shared: "Link copied", call: "Call", sosB: "Emergency", checked: "checked on {d}", nwH: "News from {c}", nwNone: "No current local news for {c}. We only show news that we have checked at the source.", favH: "My favourite parks", favAdd: "Save {p} as a favourite", cafH: "Cafés and restaurants where dogs are welcome", cafNote: "Rules can change. Call ahead if you are coming with a large dog or more than one.", nwWait: "Loading the news…", nwFail: "The news could not be loaded. Check your connection.", dlPart: "Saved, but {n} drawings are missing. Try again with a better signal.", nowIn: "In season now", genH: "Always good to know", shTxt: "{p} in {c}, on Pet Explorer:", dlBusy: "Saving… {n} of {m} drawings", mapCap: "Illustrative map, not official.",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
     appH: "Stuck without signal? No problem!", appS: "Save Pet Explorer for offline use, or add it to your phone as an app.", appM: "Show me how", offH: "Save offline", offNot: "Not saved yet.",
     offCopy: "Saved on this device ({d}).",
@@ -267,13 +267,13 @@ const I18N = {
   nl: {
     title: "Pet Explorer", sub: "Vind parken, dierenartsen en lokale tips voor jouw huisdier.", tags: "Parken · Dierenartsen · Lokale tips",
     parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Lokaal nieuws & tips", inCity: "Goed om te weten in {c}", cityRulesMap: "Kijk op de officiële kaart waar je hond los mag en volg de borden.",
-    notVer: "Nog niet gecontroleerd", source: "Bron", notYet: "nog niet", offMap: "Officiële hondenkaart", hTP: "Parken & wandelroutes", hTPs: "Losloopgebieden & routes", hTV: "Dierenklinieken", hTVs: "Zorg & spoed", hTN: "Lokaal nieuws & tips", hTNs: "Ontdek wat er speelt", hTC: "Kaart van mijn huisdier", hTCs: "Gegevens bij de hand", hTG: "Wat is er met je maatje?", hTGs: "Eerste informatie over klachten", hGd: "Geen diagnose. Neem bij spoed contact op met een dierenarts.", hBack: "Overzicht", near: "In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowS: "Nu actueel", seasonLink: "Bekijk hier", nPlanned: "Gepland", nWorks: "Werkzaamheden", nRegional: "Regio",
+    notVer: "Nog niet gecontroleerd", source: "Bron", notYet: "nog niet", offMap: "Officiële hondenkaart", hTP: "Parken & wandelroutes", hTPs: "Losloopgebieden & routes", hTV: "Dierenklinieken", hTVs: "Zorg & spoed", hTN: "Lokaal nieuws & tips", hTNs: "Nieuws, tips & horeca", hTC: "Kaart van mijn huisdier", hTCs: "Gegevens bij de hand", hTG: "Wat is er met je maatje?", hTGs: "Eerste informatie over klachten", hGd: "Geen diagnose. Neem bij spoed contact op met een dierenarts.", hBack: "Overzicht", near: "In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowS: "Nu actueel", seasonLink: "Bekijk hier", nPlanned: "Gepland", nWorks: "Werkzaamheden", nRegional: "Regio",
     fAll: "Alle", fOff: "Loslopen", fLeash: "Aan de lijn", fFence: "Omheind", fLabel: "Parken filteren",
     tOff: "Losloopzones", tLeash: "Alleen aan de lijn", tFence1: "Omheind gebied", tFence0: "Niet omheind", tFenceU: "Omheind: onbekend",
     fNone: "Geen park gevonden in {c} met dit filter.", fUnk: "Van {n} van de {m} parken hier weten we niet of er een omheind gebied is.", fElse: "Wel in:",
     wrong: "Klopt er iets niet? Laat het ons weten", wrongS: "Pet Explorer: er klopt iets niet bij {p}", wrongB: "Plek: {p} ({c})\n\nWat klopt er niet:\n\nHoe weet je dit (bord, website, telefoon):\n",
     dogs: "Honden:", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd", openNow: "Nu open · tot {t}", closedOpens: "Nu gesloten · opent om {t}", closedNow: "Nu gesloten", unknownToday: "Tijden vandaag: kijk op de website",
-    route: "Open in Maps", share: "Delen", shared: "Link gekopieerd", call: "Bellen", sosB: "Spoed", checked: "gecontroleerd op {d}", nwH: "Nieuws uit {c}", nwNone: "Geen actueel lokaal nieuws voor {c}. We tonen alleen nieuws dat we bij de bron hebben gecontroleerd.", favH: "Mijn favoriete parken", favAdd: "Bewaar {p} als favoriet", nwWait: "Nieuws laden…", nwFail: "Het nieuws kon niet worden geladen. Controleer je verbinding.", dlPart: "Opgeslagen, maar er ontbreken {n} tekeningen. Probeer het opnieuw met beter bereik.", nowIn: "Nu in het seizoen", genH: "Altijd goed om te weten", shTxt: "{p} in {c}, op Pet Explorer:", dlBusy: "Opslaan… {n} van {m} tekeningen", mapCap: "Illustratieve kaart, niet officieel.",
+    route: "Open in Maps", share: "Delen", shared: "Link gekopieerd", call: "Bellen", sosB: "Spoed", checked: "gecontroleerd op {d}", nwH: "Nieuws uit {c}", nwNone: "Geen actueel lokaal nieuws voor {c}. We tonen alleen nieuws dat we bij de bron hebben gecontroleerd.", favH: "Mijn favoriete parken", favAdd: "Bewaar {p} als favoriet", cafH: "Horeca waar je hond welkom is", cafNote: "De regels kunnen veranderen. Bel even als je met een grote hond of meer honden komt.", nwWait: "Nieuws laden…", nwFail: "Het nieuws kon niet worden geladen. Controleer je verbinding.", dlPart: "Opgeslagen, maar er ontbreken {n} tekeningen. Probeer het opnieuw met beter bereik.", nowIn: "Nu in het seizoen", genH: "Altijd goed om te weten", shTxt: "{p} in {c}, op Pet Explorer:", dlBusy: "Opslaan… {n} van {m} tekeningen", mapCap: "Illustratieve kaart, niet officieel.",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
     appH: "Vast zonder bereik? Geen probleem!", appS: "Sla Pet Explorer offline op, of zet hem als app op je telefoon.", appM: "Laat zien hoe", offH: "Offline opslaan", offNot: "Nog niet opgeslagen.",
     offCopy: "Opgeslagen op dit apparaat ({d}).",
@@ -446,11 +446,11 @@ const md = d => String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate(
 const inSeason = (x, d = new Date()) => { if (!x.from || !x.to) return false; const m = md(d); return x.from <= x.to ? (m >= x.from && m <= x.to) : (m >= x.from || m <= x.to); };
 // Local news lives in noticias.json, so it can change without a new version of the app.
 // Each item disappears by itself after its "until" date.
-let NEWS = {}, newsState = "wait";
+let NEWS = {}, CAFES = {}, newsState = "wait";
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
 const cityNews = c => { const now = today();
   return ((c && NEWS[c.id]) || []).filter(x => x.until >= now).sort((a, b) => b.date.localeCompare(a.date)); };
-fetch("noticias.json").then(r => r.ok ? r.json() : Promise.reject()).then(j => { NEWS = j.news || {}; newsState = "ok"; }).catch(() => { newsState = "fail"; }).then(() => { renderNews(); renderSeason(); });
+fetch("noticias.json").then(r => r.ok ? r.json() : Promise.reject()).then(j => { NEWS = j.news || {}; CAFES = j.cafes || {}; newsState = "ok"; }).catch(() => { newsState = "fail"; }).then(() => { renderNews(); renderSeason(); });
 function renderSeason(){
   // "Nu actueel" is no longer a strip on the home screen: a bell on the "Local news & tips" tile shows
   // there is something current, with a dot for items not opened yet on this phone.
@@ -585,8 +585,12 @@ function renderNews(){
   const tips = (DATA && DATA.tips) || [], lt = c.localTip;
   const cityTip = lt || isUrl(c.officialMap) ? [`
     <article class="item"><div class="row">${lt ? esc(tx(lt,"text")) : t("cityRulesMap")}</div>${isUrl(c.officialMap) ? `<div class="acts"><a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${ICO.map}${t("offMap")}</a></div>` : ""}${lt ? foot(lt) : ""}</article>`] : [];
+  const cafes = byDist(CAFES[c.id] || []).map(x => `
+    <article class="item"><b>${esc(x.name)}</b>${distTag(x)}<div class="row">🐾 ${esc(tx(x,"text"))}</div><div class="row addr">📍 ${esc(x.address)}</div>
+      <div class="acts"><a href="${mapsUrl(x, x.name + ", " + x.address)}" target="_blank" rel="noopener">${ICO.pin}${t("route")}</a></div>
+      <div class="foot"><p>${t("source")}: <a href="${esc(x.source)}" target="_blank" rel="noopener">${esc(srcName(x.source))}&nbsp;↗</a> · ${fill(t("checked"), { d: day(x.reviewed) })}</p>${wrongLink(x.name, c)}</div></article>`);
   box.innerHTML = list(fill(t("nwH"), { c: esc(c.name) }), news.length ? news : [`<div class="item lbl">${newsState === "ok" ? fill(t("nwNone"), { c: esc(c.name) }) : t(newsState === "fail" ? "nwFail" : "nwWait")}</div>`])
-    + list(t("nowIn"), tips.filter(x => inSeason(x)).map(tip)) + list(fill(t("inCity"), { c: esc(c.name) }), cityTip) + list(t("genH"), tips.filter(x => !x.from).map(tip));
+    + list(t("nowIn"), tips.filter(x => inSeason(x)).map(tip)) + list(t("cafH"), cafes) + (cafes.length ? `<p class="row lbl">${t("cafNote")}</p>` : "") + list(fill(t("inCity"), { c: esc(c.name) }), cityTip) + list(t("genH"), tips.filter(x => !x.from).map(tip));
 }
 
 // Share a park: the link opens the app on that park (?c=city&p=park#parken).

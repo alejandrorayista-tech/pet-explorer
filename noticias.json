@@ -147,5 +147,243 @@
         "until": "2027-09-15"
       }
     ]
+  },
+  "cafes": {
+    "tilburg": [
+      {
+        "id": "anvers",
+        "name": "Anvers",
+        "address": "Oude Markt 8, 5038 TJ Tilburg",
+        "text": "Dogs are welcome, inside and outside. Ask for a bowl of water.",
+        "text_nl": "Honden zijn welkom, binnen en buiten. Vraag gerust om een bakje water.",
+        "source": "https://anvers.nl/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.5551,
+        "lng": 5.0847
+      },
+      {
+        "id": "vandervalk-tilburg",
+        "name": "Brasserie Van der Valk Hotel Tilburg",
+        "address": "Dr. Bloemenlaan 8, 5022 KW Tilburg",
+        "text": "Dogs are welcome in the brasserie, not in the restaurant.",
+        "text_nl": "Honden zijn welkom in de brasserie, niet in het restaurant.",
+        "source": "https://www.hoteltilburg.nl/faciliteiten/honden/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.5438,
+        "lng": 5.1104
+      }
+    ],
+    "breda": [
+      {
+        "id": "boschwachter",
+        "name": "De Boschwachter in 't Mastbos",
+        "address": "Huisdreef 4, 4836 AM Breda",
+        "text": "Dogs are welcome. There is a dog menu with natural snacks.",
+        "text_nl": "Honden zijn welkom. Er is een hondenmenu met natuurlijke snacks.",
+        "source": "https://www.visitbrabant.com/en/tips/11-dog-friendly-places-to-eat-and-drink-amid-the-north-brabant-countryside",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.5603,
+        "lng": 4.7659
+      },
+      {
+        "id": "loetje-breda",
+        "name": "Loetje Breda",
+        "address": "Dr. Batenburglaan 76, 4837 BR Breda",
+        "text": "Dogs are welcome on a leash, as long as they do not disturb other guests.",
+        "text_nl": "Honden zijn welkom aan de lijn, als ze andere gasten niet storen.",
+        "source": "https://www.loetje.nl/en/locations/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.5662,
+        "lng": 4.7454
+      }
+    ],
+    "amsterdam": [
+      {
+        "id": "blauwe-theehuis",
+        "name": "'t Blauwe Theehuis",
+        "address": "Vondelpark 5, 1071 AA Amsterdam",
+        "text": "Dogs are more than welcome, in the middle of the Vondelpark.",
+        "text_nl": "Honden zijn meer dan welkom, midden in het Vondelpark.",
+        "source": "https://brouwerijhetij.nl/en/tasting-rooms/t-blauwe-theehuis",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 52.3584,
+        "lng": 4.8706
+      },
+      {
+        "id": "woof-me",
+        "name": "Woof & Me",
+        "address": "Verbindingstraat 3H, 1073 TJ Amsterdam",
+        "text": "Dog café: brunch with your dog by your side. Walk-ins only, no reservations.",
+        "text_nl": "Hondencafé: brunchen met je hond naast je. Je kunt niet reserveren.",
+        "source": "https://www.woofandme.nl/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 52.3532,
+        "lng": 4.899
+      }
+    ],
+    "rotterdam": [
+      {
+        "id": "ooievaar",
+        "name": "Café De Ooievaar",
+        "address": "Havenstraat 11B, 3024 SE Rotterdam",
+        "text": "Dogs are very welcome.",
+        "text_nl": "Honden zijn van harte welkom.",
+        "source": "https://www.cafedeooievaar.nl/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.9094,
+        "lng": 4.4491
+      },
+      {
+        "id": "loetje-rotterdam",
+        "name": "Loetje Rotterdam Blaak",
+        "address": "Binnenrotte 192, 3011 HC Rotterdam",
+        "text": "Dogs are welcome on a leash, as long as they do not disturb other guests.",
+        "text_nl": "Honden zijn welkom aan de lijn, als ze andere gasten niet storen.",
+        "source": "https://www.loetje.nl/en/locations/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.9216,
+        "lng": 4.4874
+      }
+    ],
+    "den-haag": [
+      {
+        "id": "loetje-den-haag",
+        "name": "Loetje Den Haag Centrum",
+        "address": "Haagsche Bluf 23, 2511 CN Den Haag",
+        "text": "Dogs are welcome on a leash, as long as they do not disturb other guests.",
+        "text_nl": "Honden zijn welkom aan de lijn, als ze andere gasten niet storen.",
+        "source": "https://www.loetje.nl/en/locations/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 52.0773,
+        "lng": 4.3091
+      }
+    ],
+    "utrecht": [
+      {
+        "id": "soia",
+        "name": "SOIA (Strand Oog in Al)",
+        "address": "Kanaalweg 199, 3533 HL Utrecht",
+        "text": "Dogs are welcome on a leash. They get a bowl of water.",
+        "text_nl": "Honden zijn welkom aan de lijn. Ze krijgen een bakje water.",
+        "source": "https://soia.nl/faq/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 52.0949,
+        "lng": 5.0788
+      },
+      {
+        "id": "happiness-utrecht",
+        "name": "The Happiness Café Utrecht",
+        "address": "Voorstraat 20, 3512 AN Utrecht",
+        "text": "Dogs are welcome on a leash. There is fresh water and a dog biscuit.",
+        "text_nl": "Honden zijn welkom aan de lijn. Er staat vers water klaar en er is een hondenkoekje.",
+        "source": "https://www.thehappinesscafe.nl/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 52.0943,
+        "lng": 5.1191
+      }
+    ],
+    "eindhoven": [
+      {
+        "id": "happiness-eindhoven",
+        "name": "The Happiness Café Eindhoven",
+        "address": "Nieuwe Emmasingel 9, 5611 AM Eindhoven",
+        "text": "Dogs are welcome on a leash. There is fresh water and a dog biscuit.",
+        "text_nl": "Honden zijn welkom aan de lijn. Er staat vers water klaar en er is een hondenkoekje.",
+        "source": "https://www.thehappinesscafe.nl/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.4406,
+        "lng": 5.4764
+      },
+      {
+        "id": "loetje-eindhoven",
+        "name": "Loetje Eindhoven",
+        "address": "Kastanjelaan 1, 5616 LH Eindhoven",
+        "text": "Dogs are welcome on a leash, as long as they do not disturb other guests.",
+        "text_nl": "Honden zijn welkom aan de lijn, als ze andere gasten niet storen.",
+        "source": "https://www.loetje.nl/en/locations/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.4441,
+        "lng": 5.4584
+      }
+    ],
+    "den-bosch": [
+      {
+        "id": "happiness-den-bosch",
+        "name": "The Happiness Café Den Bosch",
+        "address": "Orthenstraat 5-7, 5211 SV 's-Hertogenbosch",
+        "text": "Dogs are welcome on a leash. There is fresh water and a dog biscuit.",
+        "text_nl": "Honden zijn welkom aan de lijn. Er staat vers water klaar en er is een hondenkoekje.",
+        "source": "https://www.thehappinesscafe.nl/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.6907,
+        "lng": 5.3015
+      },
+      {
+        "id": "brasserie-ce",
+        "name": "Brasserie Cé",
+        "address": "Markt 57, 5211 JW 's-Hertogenbosch",
+        "text": "Dogs are welcome.",
+        "text_nl": "Honden zijn welkom.",
+        "source": "https://denboschcity.com/eten-en-drinken/met-je-hond-op-pad-in-deze-hondvriendelijke-restaurants-ben-je-welkom/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.6898,
+        "lng": 5.3044
+      }
+    ],
+    "nijmegen": [
+      {
+        "id": "glaswerk",
+        "name": "Glaswerk",
+        "address": "Hobbemastraat 2, 6521 LJ Nijmegen",
+        "text": "Dogs are welcome in the restaurant, on a leash and well-behaved.",
+        "text_nl": "Honden zijn welkom in het restaurant, aan de lijn en welopgevoed.",
+        "source": "https://glaswerk-nijmegen.nl/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.8389,
+        "lng": 5.8746
+      },
+      {
+        "id": "loetje-nijmegen",
+        "name": "Loetje Nijmegen",
+        "address": "Kraanstraat 214, 6541 EJ Nijmegen",
+        "text": "Dogs are welcome on a leash, as long as they do not disturb other guests.",
+        "text_nl": "Honden zijn welkom aan de lijn, als ze andere gasten niet storen.",
+        "source": "https://www.loetje.nl/en/locations/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.8492,
+        "lng": 5.8541
+      }
+    ],
+    "arnhem": [
+      {
+        "id": "loetje-arnhem",
+        "name": "Loetje Arnhem",
+        "address": "Gele Rijders Plein 39, 6811 AR Arnhem",
+        "text": "Dogs are welcome on a leash, as long as they do not disturb other guests.",
+        "text_nl": "Honden zijn welkom aan de lijn, als ze andere gasten niet storen.",
+        "source": "https://www.loetje.nl/en/locations/",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-06-22",
+        "lat": 51.9837,
+        "lng": 5.9073
+      }
+    ]
   }
 }
