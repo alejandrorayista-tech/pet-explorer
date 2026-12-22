@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-22-1",
+  "version": "2026-12-22-2",
   "updated": "2026-12-22",
   "cities": [
     {
@@ -529,8 +529,15 @@ window.PE_DATA = {
               ]
             ],
             "sa": [],
-            "su": []
-          }
+            "su": [],
+            "special": {
+              "2026-12-25": [],
+              "2026-12-26": [],
+              "2027-01-01": []
+            }
+          },
+          "sosName": "AniCura Ommoord-Hillegersberg, outside opening hours",
+          "sosName_nl": "AniCura Ommoord-Hillegersberg, buiten openingstijden"
         }
       ],
       "rules": [
@@ -612,6 +619,7 @@ window.PE_DATA = {
         {
           "id": "anicura-haaglanden",
           "name": "AniCura Haaglanden (emergency clinic)",
+          "name_nl": "AniCura Haaglanden (spoedkliniek)",
           "address": "Frijdastraat 20a, 2288 EZ Rijswijk",
           "phone": "+31 85 483 1300",
           "web": "https://www.anicura.nl/klinieken/zuid-holland/haaglanden/",
@@ -905,8 +913,31 @@ window.PE_DATA = {
               ]
             ],
             "sa": null,
-            "su": null
-          }
+            "su": null,
+            "special": {
+              "2026-12-23": [
+                [
+                  "08:30",
+                  "12:00"
+                ],
+                [
+                  "15:00",
+                  "19:30"
+                ]
+              ],
+              "2026-12-24": [
+                [
+                  "08:30",
+                  "15:00"
+                ]
+              ],
+              "2026-12-25": [],
+              "2026-12-26": [],
+              "2026-12-27": []
+            }
+          },
+          "sosName": "Kring Dierenartsen, clients only, outside opening hours",
+          "sosName_nl": "Kring Dierenartsen, alleen klanten, buiten openingstijden"
         }
       ],
       "rules": [],
@@ -1214,7 +1245,8 @@ window.PE_DATA = {
           "source": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/arnhem/spoed/",
           "reviewed": "2026-12-20",
           "lat": 51.9749,
-          "lng": 5.9653
+          "lng": 5.9653,
+          "sosPhone": "026 333 37 30"
         }
       ],
       "rules": [
