@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Patunela Pet Explorer</title>
-<meta name="description" content="Parken, dierenartsen en lokale regels voor hond- en kattenbezitters in Nederland.">
+<meta name="description" content="Losloopgebieden, dierenartsen met spoednummers en lokaal nieuws voor honden- en kattenbaasjes in 10 Nederlandse steden. Gratis.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://explorer.patunela.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patunela">
+<meta property="og:title" content="Pet Explorer: parken, dierenartsen en tips voor je huisdier">
+<meta property="og:description" content="Losloopgebieden, spoednummers en lokaal nieuws in 10 Nederlandse steden. Gratis en ook zonder bereik.">
+<meta property="og:url" content="https://explorer.patunela.com/">
+<meta property="og:image" content="https://explorer.patunela.com/icons/icon-512.png">
 <meta name="theme-color" content="#2f5d46">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
@@ -68,9 +76,19 @@ form input,form select{width:100%;padding:9px;border:1px solid var(--line);borde
 .legend{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px;font-size:13px;margin:0 0 10px}
 .guide{background:#f3f7f4;border-color:#c9dccf}
 .guide .intro{font-size:14px;margin:0 0 8px}
-.pfil{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.pfil button,.pgo{width:auto;margin:0;min-height:40px;padding:8px 12px;font-size:14px;font-weight:600;border:1px solid var(--g);border-radius:999px;background:#fff;color:var(--g);cursor:pointer}.pfil button.on{background:var(--g);color:#fff}
+.pfil{display:flex;margin:12px 0;border:1px solid var(--g);border-radius:999px;overflow:hidden;background:#fff}.pfil button{flex:1 1 auto;width:auto;margin:0;min-height:44px;padding:8px 6px;font-size:14px;font-weight:600;border-radius:0;background:none;color:var(--g);white-space:nowrap}.pfil button+button{border-left:1px solid #c9dccf}.pfil button:focus-visible{outline:3px solid #8fb39d;outline-offset:-3px}.pgo{width:auto;margin:0;min-height:40px;padding:8px 12px;font-size:14px;font-weight:600;border:1px solid var(--g);border-radius:999px;background:#fff;color:var(--g);cursor:pointer}.pfil button.on{background:var(--g);color:#fff}
 .ptags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ptag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#e3eee6;color:#234a37}.ptag.unk{background:#eeeae0;color:#56615a}
-.wrong{display:inline-block;padding:8px 0;font-size:13px}
+.wrong{display:inline-block;padding:6px 0;font-size:13px}
+.item h3{display:inline;margin:0;font-size:17px;line-height:1.25}.item .row{font-size:15px}.item .row.lbl,.item .foot{font-size:13px}.item .row b{font-size:inherit}.item .addr{color:var(--mut);font-size:14px}
+.pmap{position:relative;margin:10px 0}.pmap img{display:block;width:100%;height:auto;border-radius:12px;background:#e8efe6}.pmap figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.acts a,.acts button{flex:1 1 auto;width:auto;white-space:nowrap;min-height:44px;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border:1px solid var(--g);border-radius:999px;background:#fff;color:var(--g);font:inherit;font-size:14.5px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}.acts .main{background:var(--g);color:#fff}.acts .sosb{flex:1 1 100%;background:#b3361f;border-color:#b3361f;color:#fff}
+.acts svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hrs{list-style:none;margin:2px 0 0;padding:0}.foot{color:var(--mut);margin-top:8px}.foot p{margin:0}
+.nh{margin:16px 0 8px;font-size:15px;color:var(--g)}.nh:first-of-type{margin-top:14px}
+.item.hit{box-shadow:inset 4px 0 0 #d49a2a;padding-left:12px}
+body.inview.v-mijndier .vsec.show>details.panel{padding-top:14px}
+@media (max-width:350px){.cbtn .pin{display:none!important}.acts a,.acts button{padding:9px 10px;font-size:14px}.pfil button{font-size:12.5px;padding:8px 3px}}
+@media (min-width:900px){body.v-parken .wrap,body.v-dierenartsen .wrap,body.v-nieuws .wrap{max-width:940px}.cards{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}}
 .chips{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .chips button{background:#fff;color:var(--g);border:1px solid var(--g);text-align:left;font-weight:600}
 .chips button.on{background:var(--g);color:#fff}
@@ -217,25 +235,26 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
 <button id="findVet" hidden></button>
 <div id="printArea"></div>
 
-<script src="logo.js?v=44"></script>
-<script src="data.js?v=44"></script>
+<script src="logo.js?v=45"></script>
+<script src="data.js?v=45"></script>
 <script>
 const I18N = {
   en: {
     title: "Pet Explorer", sub: "Find parks, vets and local tips for your pet.", tags: "Parks · Vets · Local tips",
     parks: "Parks & walks", vets: "Veterinary clinics", rules: "Local rules", tips: "Local news & tips", inCity: "Good to know in {c}", cityRulesMap: "Check the official map for where your dog may run off-leash and follow the signs.",
-    notVer: "Not yet verified", source: "Source", reviewed: "Last reviewed", notYet: "not yet", mapNote: "Illustrative map, not official. To check the zones:", gmaps: "Open in Google Maps", offMap: "Official dog map", hTP: "Parks & walks", hTPs: "Off-leash areas & routes", hTV: "Veterinary clinics", hTVs: "Care & emergency", hTN: "Local news & tips", hTNs: "See what's going on", hTC: "My pet card", hTCs: "Details at hand", hTG: "What's up with your companion?", hTGs: "First information about symptoms", hGd: "No diagnosis. In an emergency, contact a vet.", hBack: "Overview", near: "Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowS: "Right now", nowTag: "now", seasonLink: "Check here", nPlanned: "Planned", nWorks: "Works", nRegional: "Region",
-    fAll: "All", fOff: "🐕 Off-leash", fLeash: "🦮 On a leash", fFence: "🚧 Fenced", fLabel: "Filter parks",
+    notVer: "Not yet verified", source: "Source", notYet: "not yet", offMap: "Official dog map", hTP: "Parks & walks", hTPs: "Off-leash areas & routes", hTV: "Veterinary clinics", hTVs: "Care & emergency", hTN: "Local news & tips", hTNs: "See what's going on", hTC: "My pet card", hTCs: "Details at hand", hTG: "What's up with your companion?", hTGs: "First information about symptoms", hGd: "No diagnosis. In an emergency, contact a vet.", hBack: "Overview", near: "Near me", nearWait: "Looking for your location…", nearOk: "Sorted by distance from you (as the crow flies).", nearFail: "Location not available. Allow location access or choose a city.", nowH: "Right now ({n})", nowS: "Right now", seasonLink: "Check here", nPlanned: "Planned", nWorks: "Works", nRegional: "Region",
+    fAll: "All", fOff: "Off-leash", fLeash: "On a leash", fFence: "Fenced", fLabel: "Filter parks",
     tOff: "Off-leash areas", tLeash: "On a leash only", tFence1: "Fenced area", tFence0: "Not fenced", tFenceU: "Fenced: unknown",
     fNone: "No park found in {c} with this filter.", fUnk: "For {n} of the {m} parks here we don't know if there is a fenced area.", fElse: "Found in:",
     wrong: "Something not right? Tell us", wrongS: "Pet Explorer: something is not right at {p}", wrongB: "Place: {p} ({c})\n\nWhat is not right:\n\nHow do you know (sign, website, phone call):\n",
-    dogs: "Dogs:", phone: "Phone:", callNote: "(calling needs signal)", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed", openNow: "Open now · until {t}", closedOpens: "Closed now · opens at {t}", closedNow: "Closed now", unknownToday: "Today's hours: check the website",
+    dogs: "Dogs:", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed", openNow: "Open now · until {t}", closedOpens: "Closed now · opens at {t}", closedNow: "Closed now", unknownToday: "Today's hours: check the website",
+    route: "Open in Maps", share: "Share", shared: "Link copied", call: "Call", sosB: "Emergency", checked: "checked on {d}", nwH: "News from {c}", nwNone: "No current local news for {c}. We only show news that we have checked at the source.", nowIn: "In season now", genH: "Always good to know", shTxt: "{p} in {c}, on Pet Explorer:", dlBusy: "Saving… {n} of {m} drawings", mapCap: "Illustrative map, not official.",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
     appH: "Stuck without signal? No problem!", appS: "Save Pet Explorer for offline use, or add it to your phone as an app.", appM: "Show me how", offH: "Save offline", offNot: "Not saved yet.",
     offCopy: "Saved on this device ({d}).",
     offUpd: "Saved ({d}). New version available: save again.",
     dlBtn: "Save", dlNote: "Calling still needs signal.",
-    dlOk: "Saved. You can read the directory without signal.", dlFail: "Could not download. Check your connection and try again.", dlErr: "Could not save on this device (storage is blocked or full).",
+    dlFail: "Could not download. Check your connection and try again.", dlErr: "Could not save on this device (storage is blocked or full).",
     instH: "As an app", instBtn: "Install", instAndroid: "", instWhy: "Opens like an app: no QR code needed, and it also works without signal.", instStepBtn: "", instStepA: "Chrome ⋮ › “Install app”",
     instIos: "Safari › Share › “Add to Home Screen”", instOk: "✓ You’re already using it as an app.",
     brand: "Pet Explorer is a free guide by Patunela, everyday accessories for dogs and cats from the Netherlands.", shop: "Visit patunela.com", ask: "Questions or tips?",
@@ -244,18 +263,19 @@ const I18N = {
   nl: {
     title: "Pet Explorer", sub: "Vind parken, dierenartsen en lokale tips voor jouw huisdier.", tags: "Parken · Dierenartsen · Lokale tips",
     parks: "Parken & wandelroutes", vets: "Dierenklinieken", rules: "Lokale regels", tips: "Lokaal nieuws & tips", inCity: "Goed om te weten in {c}", cityRulesMap: "Kijk op de officiële kaart waar je hond los mag en volg de borden.",
-    notVer: "Nog niet gecontroleerd", source: "Bron", reviewed: "Laatst gecontroleerd", notYet: "nog niet", mapNote: "Illustratieve kaart, niet officieel. Zones controleren:", gmaps: "Openen in Google Maps", offMap: "Officiële hondenkaart", hTP: "Parken & wandelroutes", hTPs: "Losloopgebieden & routes", hTV: "Dierenklinieken", hTVs: "Zorg & spoed", hTN: "Lokaal nieuws & tips", hTNs: "Ontdek wat er speelt", hTC: "Kaart van mijn huisdier", hTCs: "Gegevens bij de hand", hTG: "Wat is er met je maatje?", hTGs: "Eerste informatie over klachten", hGd: "Geen diagnose. Neem bij spoed contact op met een dierenarts.", hBack: "Overzicht", near: "In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowS: "Nu actueel", nowTag: "nu", seasonLink: "Bekijk hier", nPlanned: "Gepland", nWorks: "Werkzaamheden", nRegional: "Regio",
-    fAll: "Alle", fOff: "🐕 Loslopen", fLeash: "🦮 Aan de lijn", fFence: "🚧 Omheind", fLabel: "Parken filteren",
+    notVer: "Nog niet gecontroleerd", source: "Bron", notYet: "nog niet", offMap: "Officiële hondenkaart", hTP: "Parken & wandelroutes", hTPs: "Losloopgebieden & routes", hTV: "Dierenklinieken", hTVs: "Zorg & spoed", hTN: "Lokaal nieuws & tips", hTNs: "Ontdek wat er speelt", hTC: "Kaart van mijn huisdier", hTCs: "Gegevens bij de hand", hTG: "Wat is er met je maatje?", hTGs: "Eerste informatie over klachten", hGd: "Geen diagnose. Neem bij spoed contact op met een dierenarts.", hBack: "Overzicht", near: "In de buurt", nearWait: "Je locatie zoeken…", nearOk: "Gesorteerd op afstand vanaf jou (hemelsbreed).", nearFail: "Locatie niet beschikbaar. Sta locatietoegang toe of kies een stad.", nowH: "Nu actueel ({n})", nowS: "Nu actueel", seasonLink: "Bekijk hier", nPlanned: "Gepland", nWorks: "Werkzaamheden", nRegional: "Regio",
+    fAll: "Alle", fOff: "Loslopen", fLeash: "Aan de lijn", fFence: "Omheind", fLabel: "Parken filteren",
     tOff: "Losloopzones", tLeash: "Alleen aan de lijn", tFence1: "Omheind gebied", tFence0: "Niet omheind", tFenceU: "Omheind: onbekend",
     fNone: "Geen park gevonden in {c} met dit filter.", fUnk: "Van {n} van de {m} parken hier weten we niet of er een omheind gebied is.", fElse: "Wel in:",
     wrong: "Klopt er iets niet? Laat het ons weten", wrongS: "Pet Explorer: er klopt iets niet bij {p}", wrongB: "Plek: {p} ({c})\n\nWat klopt er niet:\n\nHoe weet je dit (bord, website, telefoon):\n",
-    dogs: "Honden:", phone: "Telefoon:", callNote: "(bellen vereist verbinding)", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd", openNow: "Nu open · tot {t}", closedOpens: "Nu gesloten · opent om {t}", closedNow: "Nu gesloten", unknownToday: "Tijden vandaag: kijk op de website",
+    dogs: "Honden:", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd", openNow: "Nu open · tot {t}", closedOpens: "Nu gesloten · opent om {t}", closedNow: "Nu gesloten", unknownToday: "Tijden vandaag: kijk op de website",
+    route: "Open in Maps", share: "Delen", shared: "Link gekopieerd", call: "Bellen", sosB: "Spoed", checked: "gecontroleerd op {d}", nwH: "Nieuws uit {c}", nwNone: "Geen actueel lokaal nieuws voor {c}. We tonen alleen nieuws dat we bij de bron hebben gecontroleerd.", nowIn: "Nu in het seizoen", genH: "Altijd goed om te weten", shTxt: "{p} in {c}, op Pet Explorer:", dlBusy: "Opslaan… {n} van {m} tekeningen", mapCap: "Illustratieve kaart, niet officieel.",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
     appH: "Vast zonder bereik? Geen probleem!", appS: "Sla Pet Explorer offline op, of zet hem als app op je telefoon.", appM: "Laat zien hoe", offH: "Offline opslaan", offNot: "Nog niet opgeslagen.",
     offCopy: "Opgeslagen op dit apparaat ({d}).",
     offUpd: "Opgeslagen ({d}). Nieuwe versie beschikbaar: sla opnieuw op.",
     dlBtn: "Opslaan", dlNote: "Bellen heeft wel bereik nodig.",
-    dlOk: "Opgeslagen. Je kunt de map nu lezen zonder bereik.", dlFail: "Downloaden mislukt. Controleer je verbinding en probeer opnieuw.", dlErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol).",
+    dlFail: "Downloaden mislukt. Controleer je verbinding en probeer opnieuw.", dlErr: "Kon niet opslaan op dit apparaat (opslag geblokkeerd of vol).",
     instH: "Als app", instBtn: "Installeren", instAndroid: "", instWhy: "Opent als een app: geen QR-code nodig, en werkt ook zonder bereik.", instStepBtn: "", instStepA: "Chrome ⋮ › “App installeren”",
     instIos: "Safari › Deel › “Zet op beginscherm”", instOk: "✓ Je gebruikt hem al als app.",
     brand: "Pet Explorer is een gratis gids van Patunela, accessoires voor honden en katten uit Nederland.", shop: "Bezoek patunela.com", ask: "Vragen of tips?",
@@ -280,7 +300,8 @@ const badge = v => v ? "" : `<div><span class="badge">${t("notVer")}</span></div
 const telify = s => esc(s).replace(/(?<![\d+])(0900[\s-]?\d{4}[\s-]?\d{3}|\+31[\s\d]{9,13}\d|0\d{2,3}[\s-]?\d{3}(?:[\s-]?\d{3,4}|[\s-]\d{2}[\s-]\d{2}))(?!\d)/g, m => `<a href="tel:${m.replace(/[\s-]/g,"").replace(/^0(?!900)/,"+31")}">${m}</a>`);
 // Text of an entry in the chosen language (Dutch field when present, English otherwise).
 const tx = (x, f) => (L === "nl" && x[f + "_nl"]) || x[f] || "";
-const reviewed = r => `<div class="row lbl">${t("reviewed")}: ${esc(r || t("notYet"))}</div>`;
+// "2026-12-11" as "11 dec 2026" (the date itself is never shifted by the phone's time zone).
+const day = s => { const d = new Date(s + "T12:00:00Z"); return isNaN(d) ? esc(s) : d.toLocaleDateString(L === "nl" ? "nl-NL" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 // Source shown as plain text (who published it), not as a link.
 const SRC_NAMES = [
   [/tilburg\.maps\.arcgis\.com/, {en:"Gemeente Tilburg (official dog map)", nl:"Gemeente Tilburg (officiële hondenkaart)"}],
@@ -290,6 +311,7 @@ const SRC_NAMES = [
   [/data\.overheid\.nl\/dataset\/22470|data\.eindhoven\.nl/, "Gemeente Eindhoven (open data)"],
   [/lokaleregelgeving\.overheid\.nl\/CVDR743197/, {en:"Gemeente Eindhoven (local regulations)", nl:"Gemeente Eindhoven (lokale regelgeving)"}], [/lokaleregelgeving\.overheid\.nl/, {en:"Gemeente Breda (local regulations)", nl:"Gemeente Breda (lokale regelgeving)"}],
   [/stad-in-kaart-gmdb\.hub\.arcgis\.com/, {en:"Gemeente 's-Hertogenbosch (official dog map)", nl:"Gemeente 's-Hertogenbosch (officiële hondenkaart)"}],
+  [/officielebekendmakingen\.nl/, {en:"Official Gazette (officielebekendmakingen.nl)", nl:"Gemeenteblad (officielebekendmakingen.nl)"}], [/staatsbosbeheer\.nl/, "Staatsbosbeheer"],
   [/(^|\.)s-hertogenbosch\.nl$/, "Gemeente 's-Hertogenbosch"], [/(^|\.)nijmegen\.nl$/, "Gemeente Nijmegen"], [/arnhem\.maps\.arcgis\.com/, {en:"Gemeente Arnhem (official dog map)", nl:"Gemeente Arnhem (officiële hondenkaart)"}], [/(^|\.)arnhem\.nl$/, "Gemeente Arnhem"], [/glk\.nl/, "Geldersch Landschap & Kasteelen"], [/sintanna404\.nl/, "Dierenkliniek St. Anna 404"], [/dierenkliniekdenbosch\.nl/, "Dierenkliniek Den Bosch"], [/evidensiadierenziekenhuis\.nl/, "Evidensia Dierenziekenhuis"],
   [/(^|\.)tilburg\.nl$/, "Gemeente Tilburg"], [/(^|\.)breda\.nl$/, "Gemeente Breda"], [/(^|\.)rotterdam\.nl$/, "Gemeente Rotterdam"],
   [/(^|\.)denhaag\.nl$/, "Gemeente Den Haag"], [/(^|\.)utrecht\.nl$/, "Gemeente Utrecht"], [/(^|\.)amsterdam\.nl$/, "Gemeente Amsterdam"],
@@ -300,7 +322,11 @@ const SRC_NAMES = [
 const srcName = s => { let h; try { h = new URL(s).hostname; } catch(e) { return ""; }
   const m = SRC_NAMES.find(([re]) => re.test(re.source.includes("\\/") ? s : h)); const n = m ? m[1] : h.replace(/^www\./, "");
   return typeof n === "string" ? n : (n[L] || n.en); };
-const src = s => s && /^https:\/\//.test(s) && srcName(s) ? `<div class="row lbl">${t("source")}: ${esc(srcName(s))}</div>` : "";
+const isUrl = s => /^https:\/\//.test(s || "");
+// One closing line per entry: who published it and when we last checked it.
+const foot = (x, more = "") => `<div class="foot"><p>${[isUrl(x.source) && srcName(x.source) ? `${t("source")}: ${esc(srcName(x.source))}` : "", x.reviewed ? fill(t("checked"), { d: day(x.reviewed) }) : ""].filter(Boolean).join(" · ")}</p>${more}</div>`;
+const ICO = { pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>', phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>', share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M5 13v6h14v-6"/></svg>', map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7z M9 4v13M15 7v13"/></svg>' };
+const mapsUrl = (x, q) => isUrl(x.gmaps) ? esc(x.gmaps) : "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(q);
 
 function applyStatic(){
   $("tTitle").textContent = t("title");
@@ -402,6 +428,7 @@ function applyView(){
   if (typeof findVetUI === "function") findVetUI();
   if (v === "nieuws") renderSeason();
 }
+
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (!g) return; homeY = window.scrollY; location.hash = "#" + g.dataset.go; });
 $("back").addEventListener("click", () => { if (history.length > 1 && curView() && sessionStorage.getItem("pe_nav")) history.back(); else location.hash = ""; });
 window.addEventListener("hashchange", () => { const v = curView(); if (v) sessionStorage.setItem("pe_nav", "1"); applyView(); window.scrollTo(0, v ? 0 : homeY); });
@@ -409,11 +436,17 @@ window.addEventListener("hashchange", () => { const v = curView(); if (v) sessio
 // Seasonal notices: an entry with from/to ("MM-DD") is shown only inside that window (window may cross New Year).
 const md = d => String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 const inSeason = (x, d = new Date()) => { if (!x.from || !x.to) return false; const m = md(d); return x.from <= x.to ? (m >= x.from && m <= x.to) : (m >= x.from || m <= x.to); };
+// Local news lives in noticias.json, so it can change without a new version of the app.
+// Each item disappears by itself after its "until" date.
+let NEWS = {};
+const cityNews = c => { const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
+  return ((c && NEWS[c.id]) || []).filter(x => x.until >= today).sort((a, b) => b.date.localeCompare(a.date)); };
+fetch("noticias.json").then(r => r.ok ? r.json() : Promise.reject()).then(j => { NEWS = j.news || {}; renderNews(); renderSeason(); }).catch(() => {});
 function renderSeason(){
   // "Nu actueel" is no longer a strip on the home screen: a bell on the "Local news & tips" tile shows
   // there is something current, with a dot for items not opened yet on this phone.
   const c = cities().find(x => x.id === $("city").value);
-  const keys = ((window.PE_DATA && window.PE_DATA.tips) || []).filter(x => x.from && inSeason(x)).map(x => "t:" + x.title).concat(((c && c.news) || []).map(x => "n:" + x.id));
+  const keys = ((window.PE_DATA && window.PE_DATA.tips) || []).filter(x => x.from && inSeason(x)).map(x => "t:" + x.title).concat(cityNews(c).map(x => "n:" + x.id));
   let seen = []; try { seen = JSON.parse(localStorage.getItem("pe_seen") || "[]"); } catch(e){}
   const unseen = keys.filter(k => !seen.includes(k)).length;
   if (curView() === "nieuws" && unseen) { try { localStorage.setItem("pe_seen", JSON.stringify([...new Set(seen.concat(keys))].slice(-200))); } catch(e){} return renderSeason(); }
@@ -440,7 +473,7 @@ function openTag(v){
   const next = r.find(([a]) => now < a);
   return `<span class="otag off">${next ? fill(t("closedOpens"), { t: next[0] }) : t("closedNow")}</span>`;
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && typeof renderCity === "function") renderCity(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && curView() === "dierenartsen") renderCity(); });
 const byDist = arr => POS ? arr.slice().sort((a, b) => (kmTo(a) ?? 1e9) - (kmTo(b) ?? 1e9)) : arr;
 $("near").addEventListener("click", () => {
   const msg = $("nearMsg"); msg.hidden = false;
@@ -472,45 +505,68 @@ $("content").addEventListener("click", e => {
   renderCity(); const on = $("content").querySelector(".pfil .on"); if (on) on.focus({ preventScroll: true });
 });
 // Opens the visitor's own mail app with the place already filled in; nothing is sent by the app itself.
-const wrongLink = (name, c) => `<div class="row"><a class="wrong" href="mailto:hello@patunela.com?subject=${encodeURIComponent(fill(t("wrongS"), { p: name }))}&amp;body=${encodeURIComponent(fill(t("wrongB"), { p: name, c: c.name }))}">✏️ ${t("wrong")}</a></div>`;
+const wrongLink = (name, c) => `<a class="wrong" href="mailto:hello@patunela.com?subject=${encodeURIComponent(fill(t("wrongS"), { p: name }))}&amp;body=${encodeURIComponent(fill(t("wrongB"), { p: name, c: c.name }))}">✏️ ${t("wrong")}</a>`;
 
 function renderCity(){
   const c = cities().find(x => x.id === $("city").value);
   syncPick();
   renderGuide(c);
   if (!c) { $("content").innerHTML = `<p class="panel">${t("noData")}</p>`; return; }
-  const parks = parkFilter(c) + (byDist(c.parks).filter(PF[pFilter]).map(p => `
-    <div class="item"><b>${esc(tx(p,"name"))}</b>${distTag(p)}${badge(p.verified)}${parkTags(p)}
-      <div class="row">${esc(tx(p,"address"))}</div>
+  const parks = parkFilter(c) + `<div class="cards">` + (byDist(c.parks).filter(PF[pFilter]).map(p => `
+    <article class="item" id="p-${esc(p.id)}"><h3>${esc(tx(p,"name"))}</h3>${distTag(p)}${badge(p.verified)}${parkTags(p)}
       <div class="row">${esc(tx(p,"summary"))}</div>
-      <div class="row"><span class="lbl">${t("dogs")}</span> ${esc(tx(p,"dogs"))}</div>
-      ${p.map ? `<img ${window.PE_MAPS ? `src="${esc(window.PE_MAPS[p.map] || p.map)}"` : `data-map="${esc(p.map)}"`} alt="${esc(p.name)} map" style="width:100%;min-height:120px;border-radius:10px;margin-top:8px" loading="lazy"><div class="row lbl">${t("mapNote")} <a href="${p.gmaps && /^https:\/\//.test(p.gmaps) ? esc(p.gmaps) : "https://www.google.com/maps/search/?api=1&amp;query=" + encodeURIComponent(p.name + ", " + c.name)}" target="_blank" rel="noopener">${t("gmaps")}</a>${c.officialMap && /^https:\/\//.test(c.officialMap) ? ` · <a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}</a>` : ""}</div>` : ""}
-      ${src(p.source)}${reviewed(p.reviewed)}${wrongLink(tx(p,"name"), c)}
-    </div>`).join("") || (c.parks.length ? "" : `<div class="item lbl">${t("noParks")}</div>`));
-  const vets = byDist(c.vets).map(v => `
-    <div class="item"><b>${esc(tx(v,"name"))}</b>${distTag(v)}${badge(v.verified)}<div>${openTag(v)}</div>
-      <div class="row">${esc(v.address)}</div>
-      ${v.phone ? `<div class="row">${t("phone")} <a href="tel:${esc(v.phone.replace(/\s/g,""))}">${esc(v.phone)}</a> <span class="lbl">${t("callNote")}</span></div>` : ""}
-      ${v.hours ? `<div class="row"><span class="lbl">${t("hours")}</span> ${esc(tx(v,"hours"))}</div>` : ""}
-      <div class="row"><span class="lbl">${t("emerg")}</span> ${telify(tx(v,"emergency") || t("notConf"))}</div>
-      ${src(v.source)}${reviewed(v.reviewed)}${wrongLink(tx(v,"name"), c)}
-    </div>`).join("") || `<div class="item lbl">${t("noVets")}</div>`;
-  const tipList = ((DATA && DATA.tips) || []).filter(x => !x.from || inSeason(x));
-  const lt = c.localTip;
-  const offA = c.officialMap && /^https:\/\//.test(c.officialMap) ? `<div class="row"><a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}</a></div>` : "";
-  const cityTip = (lt || offA) ? `
-    <div class="item"><b>${fill(t("inCity"), { c: esc(c.name) })}</b>${lt ? `<div class="row">${esc(tx(lt,"text"))}</div>` : `<div class="row">${t("cityRulesMap")}</div>`}${offA}${lt ? src(lt.source) + reviewed(lt.reviewed) : ""}</div>` : "";
-  const KIND = { planned: t("nPlanned"), works: t("nWorks") };
-  const news = (c.news || []).slice().sort((a, b) => b.date.localeCompare(a.date)).map(x => `
-    <div class="item news"><div class="nmeta">${x.regional ? `<span class="nb reg">${t("nRegional")}</span>` : ""}${KIND[x.kind] ? `<span class="nb">${KIND[x.kind]}</span>` : ""}<span>📍 ${esc(x.where)} · ${x.date.split("-").reverse().join("-")}</span></div><b>${esc(tx(x,"title"))}</b><div class="row">${esc(tx(x,"text"))}</div>${x.tip ? `<div class="row ntip">🐾 ${esc(tx(x,"tip"))}</div>` : ""}${/^https:\/\//.test(x.source) ? `<div class="row lbl">${t("source")}: <a href="${esc(x.source)}" target="_blank" rel="noopener">${esc(srcName(x.source))} ↗</a></div>` : ""}</div>`).join("");
-  const tips = (tipList.length || cityTip || news) ? `<details class="panel"><summary>${t("tips")}</summary>${cityTip}${news}${tipList.map(x => `
-    <div class="item"><b>${esc(tx(x,"title"))}</b>${inSeason(x) ? `<span class="nowtag">${t("nowTag")}</span>` : ""}<div class="row">${esc(tx(x,"text"))}</div>${x.link && /^https:\/\//.test(x.link) ? `<div class="row"><a href="${esc(x.link)}" target="_blank" rel="noopener">${t("seasonLink")}: ${esc(x.link.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></div>` : ""}${src(x.source)}</div>`).join("")}</details>` : "";
+      ${p.map ? `<figure class="pmap"><img src="${esc(p.map)}" alt="" width="1080" height="${p.mapH || 725}" loading="lazy" decoding="async"><figcaption>${t("mapCap")}${isUrl(c.officialMap) ? ` <a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${t("offMap")}&nbsp;↗</a>` : ""}</figcaption></figure>` : ""}
+      <div class="row"><b>${t("dogs")}</b> ${esc(tx(p,"dogs"))}</div>
+      <div class="row addr">📍 ${esc(tx(p,"address"))}</div>
+      <div class="acts"><a class="main" href="${mapsUrl(p, p.name + ", " + c.name)}" target="_blank" rel="noopener">${ICO.pin}${t("route")}</a><button type="button" data-share="${esc(p.id)}">${ICO.share}${t("share")}</button></div>
+      ${foot(p, wrongLink(tx(p,"name"), c))}
+    </article>`).join("") || (c.parks.length ? "" : `<div class="item lbl">${t("noParks")}</div>`)) + `</div>`;
+  const vets = `<div class="cards">` + (byDist(c.vets).map(v => `
+    <article class="item"><h3>${esc(tx(v,"name"))}</h3>${distTag(v)}${badge(v.verified)}<div>${openTag(v)}</div>
+      <div class="row addr">📍 ${esc(v.address)}</div>
+      ${v.hours ? `<div class="row"><b>${t("hours")}</b><ul class="hrs">${tx(v,"hours").split(" · ").map(h => `<li>${esc(h)}</li>`).join("")}</ul></div>` : ""}
+      <div class="row"><b>${t("emerg")}</b> ${telify(tx(v,"emergency") || t("notConf"))}</div>
+      <div class="acts">${v.sosPhone ? `<a class="sosb" href="${telHref(v.sosPhone)}">${ICO.phone}${t("sosB")} · ${esc(v.sosPhone)}</a>` : ""}${v.phone && !(v.sosPhone && telHref(v.sosPhone) === telHref(v.phone)) ? `<a class="main" href="${telHref(v.phone)}">${ICO.phone}${t("call")}</a>` : ""}<a href="${mapsUrl(v, v.name + ", " + v.address)}" target="_blank" rel="noopener">${ICO.pin}${t("route")}</a></div>
+      ${foot(v, wrongLink(tx(v,"name"), c))}
+    </article>`).join("") || `<div class="item lbl">${t("noVets")}</div>`) + `</div>`;
   $("content").innerHTML = `
     <div class="vsec" data-v="parken"><details class="panel"><summary>${t("parks")}</summary>${parks}</details></div>
     <div class="vsec" data-v="dierenartsen"><details class="panel" id="vetsPanel"><summary>${t("vets")}</summary>${vets}</details></div>
-    <div class="vsec" data-v="nieuws">${tips}</div>`;
+    <div class="vsec" data-v="nieuws"><details class="panel"><summary>${t("tips")}</summary><div id="news"></div></details></div>`;
+  renderNews();
   applyView(); renderSeason();
   try { localStorage.setItem("pe_city", c.id); } catch(e){}
+}
+
+// News view, from most to least pressing: this city, this season, this city's rules, general tips.
+function renderNews(){
+  const c = cities().find(x => x.id === $("city").value), box = $("news"); if (!c || !box) return;
+  const KIND = { planned: t("nPlanned"), works: t("nWorks") };
+  const list = (h, items) => items.length ? `<h3 class="nh">${h}</h3><div class="cards">${items.join("")}</div>` : "";
+  const news = cityNews(c).map(x => `
+    <article class="item news"><div class="nmeta">${x.regional ? `<span class="nb reg">${t("nRegional")}</span>` : ""}${KIND[x.kind] ? `<span class="nb">${KIND[x.kind]}</span>` : ""}<span>📍 ${esc(x.where)} · ${day(x.date)}</span></div><b>${esc(tx(x,"title"))}</b><div class="row">${esc(tx(x,"text"))}</div>${x.tip ? `<div class="row ntip">🐾 ${esc(tx(x,"tip"))}</div>` : ""}${isUrl(x.source) ? `<div class="row lbl">${t("source")}: <a href="${esc(x.source)}" target="_blank" rel="noopener">${esc(srcName(x.source))} ↗</a></div>` : ""}</article>`);
+  const tip = x => `
+    <article class="item"><b>${esc(tx(x,"title"))}</b><div class="row">${esc(tx(x,"text"))}</div>${isUrl(x.link) ? `<div class="row"><a href="${esc(x.link)}" target="_blank" rel="noopener">${t("seasonLink")}: ${esc(x.link.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></div>` : ""}${foot(x)}</article>`;
+  const tips = (DATA && DATA.tips) || [], lt = c.localTip;
+  const cityTip = lt || isUrl(c.officialMap) ? [`
+    <article class="item"><div class="row">${lt ? esc(tx(lt,"text")) : t("cityRulesMap")}</div>${isUrl(c.officialMap) ? `<div class="acts"><a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${ICO.map}${t("offMap")}</a></div>` : ""}${lt ? foot(lt) : ""}</article>`] : [];
+  box.innerHTML = list(fill(t("nwH"), { c: esc(c.name) }), news.length ? news : [`<div class="item lbl">${fill(t("nwNone"), { c: esc(c.name) })}</div>`])
+    + list(t("nowIn"), tips.filter(x => inSeason(x)).map(tip)) + list(fill(t("inCity"), { c: esc(c.name) }), cityTip) + list(t("genH"), tips.filter(x => !x.from).map(tip));
+}
+
+// Share a park: the link opens the app on that park (?c=city&p=park#parken).
+$("content").addEventListener("click", e => {
+  const b = e.target.closest("[data-share]"); if (!b) return;
+  const c = cities().find(x => x.id === $("city").value), p = c.parks.find(x => x.id === b.dataset.share);
+  const url = `${location.origin}${location.pathname}?c=${encodeURIComponent(c.id)}&p=${encodeURIComponent(p.id)}#parken`, text = fill(t("shTxt"), { p: tx(p,"name"), c: c.name });
+  if (navigator.share) { navigator.share({ title: tx(p,"name"), text, url }).catch(() => {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(() => { const h = b.innerHTML; b.textContent = t("shared"); setTimeout(() => { b.innerHTML = h; }, 1800); }, () => {});
+});
+function openShared(){
+  const q = new URLSearchParams(location.search), c = cities().find(x => x.id === q.get("c")); if (!c) return;
+  $("city").value = c.id; const p = c.parks.find(x => x.id === q.get("p"));
+  history.replaceState(null, "", location.pathname + (p ? "#parken" : location.hash));
+  renderCity(); const el = p && $("p-" + p.id); if (el) { el.classList.add("hit"); el.scrollIntoView({ block: "start" }); }
 }
 
 function offlineStatus(){
@@ -523,15 +579,20 @@ function offlineStatus(){
     : fill(t("offCopy"), { v, d: saved.savedAt.split("-").reverse().join("-") });
 }
 
-$("dl").addEventListener("click", () => {
+// Drawings are saved in the same store the service worker reads (IMAGES in sw.js).
+const saveDrawings = async (list, onStep) => { if (!("caches" in window)) return; const box = await caches.open("pe-img-v1"); let n = 0;
+  for (const u of list) { if (!(await box.match(u))) await box.add(u); if (onStep) onStep(++n, list.length); } };
+$("dl").addEventListener("click", async () => {
   if (!window.PE_DATA) { $("offStatus").textContent = t("dlFail"); return; }
+  const b = $("dl"); b.disabled = true;
+  try { await saveDrawings(cities().flatMap(c => c.parks.map(p => p.map)).filter(Boolean), (n, m) => { $("offStatus").textContent = fill(t("dlBusy"), { n, m }); }); }
+  catch(e) { $("offStatus").textContent = t("dlFail"); b.disabled = false; return; }
   try {
     localStorage.setItem(KEY, JSON.stringify({ savedAt: new Date().toISOString().slice(0,10), data: window.PE_DATA }));
-    $("offStatus").textContent = t("dlOk");
     offlineStatus();
   } catch(e) { $("offStatus").textContent = t("dlErr"); }
+  b.disabled = false;
 });
-
 
 // City picker: styled menu grouped by province; the hidden <select> stays the source of truth.
 const PROV = {tilburg:"Noord-Brabant",breda:"Noord-Brabant",eindhoven:"Noord-Brabant","den-bosch":"Noord-Brabant",amsterdam:"Noord-Holland",rotterdam:"Zuid-Holland","den-haag":"Zuid-Holland",utrecht:"Utrecht",nijmegen:"Gelderland",arnhem:"Gelderland"};
@@ -678,15 +739,15 @@ $("pets").addEventListener("click", e => {
 });
 renderPets();
 
-// The park drawings are heavy (4 MB): load them after the page is usable, then fill in the ones already on screen.
-const swStart = () => { if ("serviceWorker" in navigator && location.protocol === "https:") {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-} };
+applyView(); // again, now that the pet card exists (page opened directly on #mijndier)
+openShared();
+
 window.addEventListener("load", () => {
-  const m = document.createElement("script"); m.src = "mapas.js?v=44";
-  m.onload = () => { document.querySelectorAll("img[data-map]").forEach(i => { i.src = (window.PE_MAPS && window.PE_MAPS[i.dataset.map]) || i.dataset.map; i.removeAttribute("data-map"); }); swStart(); };
-  m.onerror = swStart;
-  document.body.appendChild(m);
+  if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Keep the drawings of the chosen city at hand for a walk without signal, unless the visitor saves data.
+  const c = cities().find(x => x.id === $("city").value);
+  if (c && !(navigator.connection && navigator.connection.saveData)) setTimeout(() => saveDrawings(c.parks.map(p => p.map).filter(Boolean)).catch(() => {}), 4000);
 });
 
 // Install card: Android/desktop Chrome get a button; iPhone gets the Share > Add to Home Screen hint.

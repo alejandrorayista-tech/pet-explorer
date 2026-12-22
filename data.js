@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-22-3",
+  "version": "2026-12-22-4",
   "updated": "2026-12-22",
   "cities": [
     {
@@ -14,6 +14,7 @@ window.PE_DATA = {
           "id": "oude-warande",
           "name": "Oude Warande",
           "map": "mapas/oude-warande-orientativo.webp",
+          "mapH": 589,
           "address": "Access from Bredaseweg and Zwartvenseweg, Tilburg",
           "summary": "Large park with woodland and open fields.",
           "dogs": "The city's official map shows several off-leash zones in the north part of the park (woods and a meadow, towards Zwartvenseweg). Elsewhere dogs on a leash. Pick up dog waste.",
@@ -31,6 +32,7 @@ window.PE_DATA = {
           "id": "spoorpark",
           "name": "Spoorpark",
           "map": "mapas/spoorpark-orientativo.webp",
+          "mapH": 603,
           "address": "Spoorpark, 5038 LS Tilburg",
           "summary": "City park.",
           "dogs": "Inside the built-up area, so dogs on a leash and waste picked up. The city's official map shows no off-leash zone in the park; the nearest is just north, near Pieter Postplein. Local news has reported a dog ban in the park: check the signs at the entrance.",
@@ -47,6 +49,7 @@ window.PE_DATA = {
           "id": "het-wandelbos",
           "name": "Het Wandelbos (Stadsbos 013)",
           "map": "mapas/wandelbos-orientativo.webp",
+          "mapH": 589,
           "address": "Stadsbos 013, Tilburg",
           "summary": "Forest park inside the Tilburg built-up area.",
           "dogs": "Dogs on a leash: the city's official map shows no off-leash zone in Het Wandelbos. Pick up dog waste. Reported: no dogs in the fenced playground.",
@@ -142,24 +145,7 @@ window.PE_DATA = {
         "text_nl": "Honden mogen alleen los in de losloopzones die de gemeente heeft aangewezen.",
         "source": "https://www.tilburg.nl/inwoners/belastingen/hondenbelasting/",
         "reviewed": "2026-12-06"
-      },
-      "news": [
-        {
-          "id": "tilburg-wilhelminapark-renovation-2027",
-          "where": "Wilhelminapark",
-          "date": "2026-12-11",
-          "kind": "planned",
-          "title": "Wilhelminapark renovation planned from spring 2027",
-          "title_nl": "Renovatie Wilhelminapark gepland vanaf voorjaar 2027",
-          "text": "Tilburg has published the final design for the Wilhelminapark, aiming for more biodiversity, more safety and more to enjoy while respecting its history. The first work is expected from March 2027.",
-          "text_nl": "Tilburg heeft het definitieve ontwerp voor het Wilhelminapark gepubliceerd, met meer biodiversiteit, meer veiligheid en meer beleving, met respect voor de geschiedenis. De eerste werkzaamheden worden vanaf maart 2027 verwacht.",
-          "tip": "The park is not closed now; check the municipality for changes closer to the start.",
-          "tip_nl": "Het park is nu niet dicht; kijk dichter bij de start bij de gemeente voor wijzigingen.",
-          "source": "https://www.tilburg.nl/nieuws/item/definitief-ontwerp-voor-het-wilhelminapark/",
-          "reviewed": "2026-12-20",
-          "reviewBy": "2027-02-15"
-        }
-      ]
+      }
     },
     {
       "id": "breda",
@@ -171,6 +157,7 @@ window.PE_DATA = {
           "name": "Mastbos (north part)",
           "name_nl": "Mastbos (noordelijk deel)",
           "map": "mapas/mastbos-orientativo.webp",
+          "mapH": 603,
           "address": "Between Duivelsbruglaan, Bouvignedreef and Huisdreef, Breda",
           "summary": "Large historic forest with a castle next to it.",
           "dogs": "Off-leash area in the north part, between Duivelsbruglaan, Bouvignedreef and Huisdreef (about 82 ha, not fenced), with the Snuffelroute (4 km) and a dog pond. Your dog must come when called. Keep it on a leash at car parks and road crossings, and everywhere south of Bouvignedreef.",
@@ -190,6 +177,7 @@ window.PE_DATA = {
           "id": "valkenberg",
           "name": "Stadspark Valkenberg",
           "map": "mapas/valkenberg-orientativo.webp",
+          "mapH": 603,
           "address": "Near Breda station, Willemstraat and Kennedylaan, Breda",
           "summary": "Central city park with a large pond and the Valkenberg castle.",
           "dogs": "Dogs are welcome but must be on a leash (Breda's rule inside the built-up area). Pick up dog waste. No dogs in the playground. There are ducks and swans by the water: keep your dog close.",
@@ -209,6 +197,7 @@ window.PE_DATA = {
           "name": "Asterdplas (Rietdijk fenced area)",
           "name_nl": "Asterdplas (omheind gebied Rietdijk)",
           "map": "mapas/asterdplas-orientativo.webp",
+          "mapH": 603,
           "address": "Rietdijk and Kesterenlaan, Breda",
           "summary": "Park around the Asterdplas lake.",
           "dogs": "Official off-leash area (about 1,700 m²) at Rietdijk, by the car park near the lake. Here dogs may run off-leash and picking up waste is not required. Reported: no dogs on the Dagstrand beach.",
@@ -325,24 +314,7 @@ window.PE_DATA = {
         "text_nl": "Honden mogen alleen los in aangewezen losloopgebieden, bijvoorbeeld de Rietdijk bij de Asterdplas.",
         "source": "https://lokaleregelgeving.overheid.nl/CVDR762814",
         "reviewed": "2026-12-06"
-      },
-      "news": [
-        {
-          "id": "breda-galderse-meren-dog-area-2026",
-          "where": "Galderse Meren (P1/P2, Moerstraat)",
-          "date": "2026-09-29",
-          "kind": "dogs",
-          "title": "Official off-leash area at the Galderse Meren in the quiet season",
-          "title_nl": "Officieel losloopgebied bij de Galderse Meren buiten het seizoen",
-          "text": "Outside the recreation season (from October until spring) dogs may run off-leash in a designated area near car parks P1 and P2 on the Moerstraat. Outside that area dogs stay on a leash and you must pick up after them.",
-          "text_nl": "Buiten het recreatieseizoen (van oktober tot het voorjaar) mogen honden los in een aangewezen gebied bij parkeerplaatsen P1 en P2 aan de Moerstraat. Buiten dat gebied blijft je hond aan de lijn en ruim je de poep op.",
-          "tip": "Use the signed area, not the whole lake, and check the signs for dates and swimming.",
-          "tip_nl": "Gebruik het aangegeven gebied, niet het hele meer, en kijk op de borden voor data en zwemmen.",
-          "source": "https://www.breda.nl/nieuws/officieel-hondenlosloopgebied-bij-galderse-meren",
-          "reviewed": "2026-12-20",
-          "reviewBy": "2027-01-15"
-        }
-      ]
+      }
     },
     {
       "id": "amsterdam",
@@ -353,6 +325,7 @@ window.PE_DATA = {
           "id": "vondelpark",
           "name": "Vondelpark",
           "map": "mapas/vondelpark-orientativo.webp",
+          "mapH": 725,
           "address": "Between Stadhouderskade and Amstelveenseweg, Amsterdam",
           "summary": "Amsterdam's best-known city park, with ponds and long lawns.",
           "dogs": "City dog map: off-leash zones in parts of the park. One large area is off-leash from 1 October to 1 April and dog-free from 1 April to 1 October. Some areas are dog-free all year; follow the signs.",
@@ -370,6 +343,7 @@ window.PE_DATA = {
           "id": "rembrandtpark",
           "name": "Rembrandtpark",
           "map": "mapas/rembrandtpark-orientativo.webp",
+          "mapH": 725,
           "address": "Rembrandtpark, Amsterdam-West",
           "summary": "Large park in Amsterdam-West with lawns, ponds and woodland strips.",
           "dogs": "City dog map: several off-leash areas (not the fenced picnic strip). One zone is on-leash from 1 May to 31 October and off-leash from 1 November to 30 April. One area is dog-free.",
@@ -386,6 +360,7 @@ window.PE_DATA = {
           "id": "flevopark",
           "name": "Flevopark",
           "map": "mapas/flevopark-orientativo.webp",
+          "mapH": 725,
           "address": "Flevopark, Amsterdam-Oost, next to the Nieuwe Diep",
           "summary": "Green park in Amsterdam-Oost with old trees and ponds, next to the Nieuwe Diep lake.",
           "dogs": "City dog map: several off-leash areas; two zones are off-leash only from 1 October to 1 May. Some small areas are dog-free.",
@@ -420,24 +395,7 @@ window.PE_DATA = {
         }
       ],
       "rules": [],
-      "officialMap": "https://maps.amsterdam.nl/honden/",
-      "news": [
-        {
-          "id": "amsterdam-vondelpark-dredging-2026",
-          "where": "Vondelpark",
-          "date": "2026-12-01",
-          "kind": "works",
-          "title": "Path diversions during dredging in the Vondelpark",
-          "title_nl": "Omleidingen tijdens baggerwerk in het Vondelpark",
-          "text": "The municipality is dredging at several spots in the Vondelpark from 30 November 2026 until spring 2027, on weekdays 07:00–16:00. Expect machines, noise and some closed paths with diversions. A further phase is planned from September 2027.",
-          "text_nl": "De gemeente baggert van 30 november 2026 tot het voorjaar van 2027 op verschillende plekken in het Vondelpark, op werkdagen van 07:00 tot 16:00. Houd rekening met machines, geluid en afgesloten paden met omleidingen. Vanaf september 2027 volgt nog een fase.",
-          "tip": "Allow extra time for your walk and follow the temporary signs.",
-          "tip_nl": "Neem wat extra tijd voor je wandeling en volg de tijdelijke borden.",
-          "source": "https://www.amsterdam.nl/baggerwerkzaamheden-het-vondelpark",
-          "reviewed": "2026-12-20",
-          "reviewBy": "2027-01-15"
-        }
-      ]
+      "officialMap": "https://maps.amsterdam.nl/honden/"
     },
     {
       "id": "rotterdam",
@@ -448,6 +406,7 @@ window.PE_DATA = {
           "id": "kralingse-bos",
           "name": "Kralingse Bos",
           "map": "mapas/kralingse-bos-orientativo.webp",
+          "mapH": 725,
           "address": "Around the Kralingse Plas lake, Rotterdam",
           "summary": "Rotterdam's largest city park: woods and fields around a lake.",
           "dogs": "Dogs on a leash unless signs say otherwise. Several off-leash zones are marked on the boards at the entrances; some are off-leash only from 1 October to 1 April. No dogs in the herb garden (heemtuin), on playgrounds or on the beach in summer. Pick up dog waste.",
@@ -465,6 +424,7 @@ window.PE_DATA = {
           "id": "het-park-rotterdam",
           "name": "Het Park (Euromast)",
           "map": "mapas/het-park-rotterdam-orientativo.webp",
+          "mapH": 725,
           "address": "Next to the Euromast, between Westzeedijk and Kievitslaan, Rotterdam",
           "summary": "Historic landscape park next to the Euromast and the river.",
           "dogs": "Dogs are allowed, but not everywhere. Off-leash zone on the Westzeedijk side (pick up waste). A dog-free area on the Kievitslaan side. Pick up dog waste everywhere.",
@@ -482,6 +442,7 @@ window.PE_DATA = {
           "id": "zuiderpark-rotterdam",
           "name": "Zuiderpark",
           "map": "mapas/zuiderpark-rotterdam-orientativo.webp",
+          "mapH": 725,
           "address": "Zuiderpark, Rotterdam-Zuid (around Ahoypad)",
           "summary": "One of the largest city parks in the Netherlands, in Rotterdam-Zuid.",
           "dogs": "City dog map: several off-leash zones (for example along Ahoypad and Valkeniersweg) where waste pick-up is not required, and a dog beach (off-leash, pick up waste). Some areas are dog-free.",
@@ -585,6 +546,7 @@ window.PE_DATA = {
           "id": "zuiderpark-den-haag",
           "name": "Zuiderpark",
           "map": "mapas/zuiderpark-den-haag-orientativo.webp",
+          "mapH": 725,
           "address": "Zuiderpark, Den Haag (near Marie Heinenweg)",
           "summary": "Large city park in the south of The Hague.",
           "dogs": "City data: off-leash all year between the Doorenbosheuvel and Marie Heinenweg, in the Landengebied (Noord-Europa) and behind restaurant Parkoers. No dogs in the rosarium, the perennial garden, the water playground and sunbathing lawn, the western playground and Ot en Sien.",
@@ -603,6 +565,7 @@ window.PE_DATA = {
           "id": "scheveningse-bosjes",
           "name": "Scheveningse Bosjes",
           "map": "mapas/scheveningse-bosjes-orientativo.webp",
+          "mapH": 725,
           "address": "Between Koninginnegracht, Prof. B.M. Teldersweg and Scheveningseweg, Den Haag",
           "summary": "Woodland park between the city centre and Scheveningen.",
           "dogs": "City data: several off-leash zones all year, for example between Koninginnegracht and Aletta Jacobsweg, between Hogeweg and Prof. B.M. Teldersweg, at the Belvedère and between Duinweg and the Waterpartij. One area on the Teldersweg side is dog-free.",
@@ -621,6 +584,7 @@ window.PE_DATA = {
           "id": "madestein",
           "name": "Stadspark Madestein",
           "map": "mapas/madestein-orientativo.webp",
+          "mapH": 725,
           "address": "Madesteinweg, Den Haag (Loosduinen)",
           "summary": "Recreation park with woods, fields and water on the edge of Loosduinen.",
           "dogs": "City data: off-leash all year along Madesteinweg (between Madepolderweg and the sports fields), on the Lozerlaan side and along Madepolderweg. No dogs in the bird reserve De Witte Vlek, the butterfly garden near Kraayensteinpad and the day camping by the water.",
@@ -670,24 +634,7 @@ window.PE_DATA = {
         "text_nl": "Ruim poep ook op in losloopgebieden en op het strand. Geen honden op speelplaatsen en ligweiden.",
         "source": "https://www.denhaag.nl/en/nature-and-environment/rules-for-walking-dogs-and-cleaning-up-dog-poop/",
         "reviewed": "2026-12-05"
-      },
-      "news": [
-        {
-          "id": "den-haag-groene-kamer-2026",
-          "where": "De Groene Kamer, Loosduinen",
-          "date": "2026-12-06",
-          "kind": "nature",
-          "title": "Former football pitches become nature in Loosduinen",
-          "title_nl": "Oude voetbalvelden worden natuur in Loosduinen",
-          "text": "Two former football pitches in Loosduinen have become De Groene Kamer, a nature area of about 28,000 m² that gives plants and animals more space and links green areas in the south of the city.",
-          "text_nl": "Twee voormalige voetbalvelden in Loosduinen zijn De Groene Kamer geworden, een natuurgebied van ongeveer 28.000 m² dat planten en dieren meer ruimte geeft en groen in het zuiden van de stad verbindt.",
-          "tip": "The rules for dogs are not announced: check the signs and don't treat it as an off-leash area.",
-          "tip_nl": "De regels voor honden zijn niet bekendgemaakt: kijk op de borden en ga niet uit van een losloopgebied.",
-          "source": "https://www.denhaag.nl/pers/persberichten/den-haag-krijgt-er-met-de-groene-kamer-een-nieuw-natuurgebied-bij/",
-          "reviewed": "2026-12-20",
-          "reviewBy": "2027-01-20"
-        }
-      ]
+      }
     },
     {
       "id": "utrecht",
@@ -698,6 +645,7 @@ window.PE_DATA = {
           "id": "maximapark",
           "name": "Máximapark",
           "map": "mapas/maximapark-orientativo.webp",
+          "mapH": 725,
           "address": "Máximapark, Leidsche Rijn / Vleuten-De Meern, Utrecht",
           "summary": "Large new city park between Leidsche Rijn and Vleuten-De Meern.",
           "dogs": "City rule: dogs must be on a leash in the park. Off-leash only on the signed dog play meadows (hondenspeelweiden).",
@@ -715,6 +663,7 @@ window.PE_DATA = {
           "id": "amelisweerd",
           "name": "Amelisweerd",
           "map": "mapas/amelisweerd-orientativo.webp",
+          "mapH": 725,
           "address": "Amelisweerd estate, east of Utrecht, along the Kromme Rijn",
           "summary": "Historic estate with old woodland along the Kromme Rijn river.",
           "dogs": "City rule: dogs must be on a leash in this nature area, because badgers, foxes, squirrels and hares live there.",
@@ -733,6 +682,7 @@ window.PE_DATA = {
           "id": "griftpark",
           "name": "Griftpark",
           "map": "mapas/griftpark-orientativo.webp",
+          "mapH": 725,
           "address": "Van Swindenstraat 129, Utrecht",
           "summary": "City park in Utrecht-Noordoost.",
           "dogs": "Dogs on a leash in the park (Utrecht rule for parks). Off-leash only on the signed dog play meadow (hondenspeelweide) on the north-west side, by Stieltjesstraat, if your dog listens well. No dogs on playgrounds or in sandpits. Pick up dog waste, except in signed dog toilets.",
@@ -842,6 +792,7 @@ window.PE_DATA = {
           "id": "park-meerland",
           "name": "Park Meerland",
           "map": "mapas/park-meerland-orientativo.webp",
+          "mapH": 725,
           "address": "Park Meerland, Meerhoven (Meerrijk), Eindhoven",
           "summary": "Park around a lake in the Meerhoven district.",
           "dogs": "City open data lists several off-leash fields (hondenlosloopterreinen) in the park. Follow the signs on site.",
@@ -859,6 +810,7 @@ window.PE_DATA = {
           "id": "henri-dunantpark",
           "name": "Henri Dunantpark",
           "map": "mapas/henri-dunantpark-orientativo.webp",
+          "mapH": 725,
           "address": "Henri Dunantpark, Woensel (Tempel), Eindhoven",
           "summary": "Neighbourhood park in Woensel.",
           "dogs": "City open data lists an off-leash field (about 3,400 m²) in the park. Follow the signs on site.",
@@ -876,6 +828,7 @@ window.PE_DATA = {
           "id": "philips-van-lenneppark",
           "name": "Park Philips van Lennep",
           "map": "mapas/philips-van-lenneppark-orientativo.webp",
+          "mapH": 725,
           "address": "Philips van Lenneppark, Strijp (Lievendaal), Eindhoven",
           "summary": "Park in the Strijp district.",
           "dogs": "City open data lists two off-leash fields (about 2,800 m² and 400 m²) in the park. Follow the signs on site.",
@@ -983,6 +936,7 @@ window.PE_DATA = {
           "id": "zuiderpark-den-bosch",
           "name": "Zuiderpark",
           "map": "mapas/zuiderpark-denbosch-orientativo.webp",
+          "mapH": 725,
           "address": "Limietlaan, 's-Hertogenbosch (Zuidoost)",
           "summary": "City park in the south-east of Den Bosch, with a small animal park.",
           "summary_nl": "Stadspark in Den Bosch-Zuidoost, met een klein dierenpark.",
@@ -999,6 +953,7 @@ window.PE_DATA = {
           "id": "prins-hendrikpark",
           "name": "Prins Hendrikpark",
           "map": "mapas/prins-hendrikpark-orientativo.webp",
+          "mapH": 725,
           "address": "Geldersedam, 's-Hertogenbosch (Muntel/Vliert)",
           "summary": "Park around the IJzeren Vrouw lake, with a small animal park.",
           "summary_nl": "Park rond de IJzeren Vrouw, met een klein dierenpark.",
@@ -1015,6 +970,7 @@ window.PE_DATA = {
           "id": "diezemonding",
           "name": "Natuurgebied de Diezemonding",
           "map": "mapas/diezemonding-orientativo.webp",
+          "mapH": 725,
           "address": "Engelsedijk area, between Orthen, the A59 and the Ertveldplas, 's-Hertogenbosch",
           "address_nl": "Omgeving Engelsedijk, tussen Orthen, de A59 en de Ertveldplas, 's-Hertogenbosch",
           "summary": "Wet nature area on the edge of the city, between Orthen, the A59 and the Ertveldplas.",
@@ -1136,24 +1092,7 @@ window.PE_DATA = {
         "text_nl": "Officiële zwemplekken zijn alleen voor mensen: honden zijn daar niet welkom. De gemeente raadt ook af om je hond in ander water te laten zwemmen, omdat de waterkwaliteit daar niet wordt gecontroleerd.",
         "source": "https://www.s-hertogenbosch.nl/product/dieren/",
         "reviewed": "2026-12-20"
-      },
-      "news": [
-        {
-          "id": "den-bosch-empel-wildlife-tunnel-2027",
-          "where": "Het Hooghemaal, Empel",
-          "date": "2026-12-16",
-          "kind": "planned",
-          "title": "New wildlife tunnel under Het Hooghemaal",
-          "title_nl": "Nieuwe faunatunnel onder Het Hooghemaal",
-          "text": "A small wildlife tunnel is planned under Het Hooghemaal in Empel so small animals can cross safely. Work is due to start on 11 January 2027 and finish by the end of January; fences will guide animals to the tunnel.",
-          "text_nl": "Onder Het Hooghemaal in Empel komt een kleine faunatunnel, zodat kleine dieren veilig kunnen oversteken. Het werk start naar verwachting op 11 januari 2027 en is eind januari klaar; rasters leiden de dieren naar de tunnel.",
-          "tip": "This is a crossing for wildlife, not a path for people or dogs.",
-          "tip_nl": "Dit is een oversteek voor dieren, geen pad voor mensen of honden.",
-          "source": "https://www.s-hertogenbosch.nl/nieuws/aanleg-faunatunnel-onder-het-hooghemaal/",
-          "reviewed": "2026-12-20",
-          "reviewBy": "2027-01-11"
-        }
-      ]
+      }
     },
     {
       "id": "nijmegen",
@@ -1164,6 +1103,7 @@ window.PE_DATA = {
           "id": "goffertpark",
           "name": "Goffertpark",
           "map": "mapas/goffertpark-orientativo.webp",
+          "mapH": 725,
           "address": "Steinweglaan, Nijmegen",
           "summary": "Large city park with an open meadow and wooded areas.",
           "summary_nl": "Groot stadspark met een open weide en bosrijke delen.",
@@ -1180,6 +1120,7 @@ window.PE_DATA = {
           "id": "park-staddijk",
           "name": "Park Staddijk",
           "map": "mapas/park-staddijk-orientativo.webp",
+          "mapH": 725,
           "address": "Staddijk, Dukenburg, Nijmegen",
           "summary": "Green park in the Dukenburg district.",
           "summary_nl": "Groen park in de wijk Dukenburg.",
@@ -1196,6 +1137,7 @@ window.PE_DATA = {
           "id": "heumensoord",
           "name": "Heumensoord",
           "map": "mapas/heumensoord-orientativo.webp",
+          "mapH": 725,
           "address": "Start: Parkeerplaats Beukenlaan, Nijmegen",
           "address_nl": "Start: parkeerplaats Beukenlaan, Nijmegen",
           "summary": "Woodland and heath nature area on the edge of Nijmegen (Natuurmonumenten).",
@@ -1309,6 +1251,7 @@ window.PE_DATA = {
           "id": "park-sonsbeek",
           "name": "Park Sonsbeek",
           "map": "mapas/park-sonsbeek-orientativo.webp",
+          "mapH": 725,
           "address": "Zijpendaalseweg / Sonsbeekweg, Arnhem",
           "summary": "Landscaped park with woodland, sloping lawns, ponds and the Sint-Jansbeek stream.",
           "summary_nl": "Landschapspark met bos, glooiende gazons, vijvers en de Sint-Jansbeek.",
@@ -1325,6 +1268,7 @@ window.PE_DATA = {
           "id": "park-zypendaal",
           "name": "Park Zypendaal",
           "map": "mapas/park-zypendaal-orientativo.webp",
+          "mapH": 725,
           "address": "Parking Zijpendaalseweg 44, 6814 CL Arnhem (opposite Huis Zypendaal)",
           "address_nl": "Parkeerplaats Zijpendaalseweg 44, 6814 CL Arnhem (tegenover Huis Zypendaal)",
           "summary": "Estate park with woodland, lawns, ponds and streams around Huis Zypendaal.",
@@ -1342,6 +1286,7 @@ window.PE_DATA = {
           "id": "park-gulden-bodem",
           "name": "Park Gulden Bodem",
           "map": "mapas/park-gulden-bodem-orientativo.webp",
+          "mapH": 725,
           "address": "Zijpendaalseweg, Arnhem (opposite Park Zypendaal)",
           "address_nl": "Zijpendaalseweg, Arnhem (tegenover Park Zypendaal)",
           "summary": "Hilly, mostly wooded park with open grassy clearings and winding paths.",
@@ -1393,25 +1338,7 @@ window.PE_DATA = {
         "text_nl": "Losloopgebieden hebben een paal met een groen bordje \"Losloopgebied\"; er zijn er zo'n 30 in de stad (zie de officiële kaart). Ook daar moet je hondenpoep opruimen en altijd zakjes bij je hebben. Boete voor niet aanlijnen of niet opruimen: €170.",
         "source": "https://www.arnhem.nl/alle-onderwerpen/dierenwelzijn/regels-voor-hondenbezitters/",
         "reviewed": "2026-12-20"
-      },
-      "news": [
-        {
-          "id": "arnhem-region-wildfire-prevention-2026",
-          "where": "Veluwezoom & Deelerwoud",
-          "date": "2026-10-28",
-          "kind": "works",
-          "regional": true,
-          "title": "Winter fire-prevention work in Veluwezoom and Deelerwoud",
-          "title_nl": "Brandpreventie deze winter in de Veluwezoom en het Deelerwoud",
-          "text": "From November 2026 to January 2027 Natuurmonumenten is trimming shrubs and trees along paths so fire engines can get through. You may meet large machines and noise.",
-          "text_nl": "Van november 2026 tot januari 2027 snoeit Natuurmonumenten struiken en bomen langs paden, zodat brandweerwagens erdoor kunnen. Je kunt grote machines en geluid tegenkomen.",
-          "tip": "Keep your dog close near machines. This does not concern Sonsbeek, Zypendaal or Gulden Bodem.",
-          "tip_nl": "Houd je hond dicht bij je in de buurt van machines. Dit gaat niet over Sonsbeek, Zypendaal of Gulden Bodem.",
-          "source": "https://www.natuurmonumenten.nl/bezoekerscentrum-veluwezoom/nieuws/brandpreventiemaatregelen-veluwezoom-en-deelerwoud",
-          "reviewed": "2026-12-20",
-          "reviewBy": "2027-01-15"
-        }
-      ]
+      }
     },
     {
       "id": "demo-city",

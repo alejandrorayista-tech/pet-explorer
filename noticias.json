@@ -1,0 +1,151 @@
+{
+  "updated": "2026-12-22",
+  "news": {
+    "tilburg": [
+      {
+        "id": "tilburg-wilhelminapark-renovation-2027",
+        "where": "Wilhelminapark",
+        "date": "2026-12-11",
+        "kind": "planned",
+        "title": "Wilhelminapark renovation planned from spring 2027",
+        "title_nl": "Renovatie Wilhelminapark gepland vanaf voorjaar 2027",
+        "text": "Tilburg has published the final design for the Wilhelminapark, aiming for more biodiversity, more safety and more to enjoy while respecting its history. The first work is expected from March 2027.",
+        "text_nl": "Tilburg heeft het definitieve ontwerp voor het Wilhelminapark gepubliceerd, met meer biodiversiteit, meer veiligheid en meer beleving, met respect voor de geschiedenis. De eerste werkzaamheden worden vanaf maart 2027 verwacht.",
+        "tip": "The park is not closed now; check the municipality for changes closer to the start.",
+        "tip_nl": "Het park is nu niet dicht; kijk dichter bij de start bij de gemeente voor wijzigingen.",
+        "source": "https://www.tilburg.nl/nieuws/item/definitief-ontwerp-voor-het-wilhelminapark/",
+        "reviewed": "2026-12-20",
+        "reviewBy": "2027-02-15",
+        "until": "2027-03-31"
+      }
+    ],
+    "breda": [
+      {
+        "id": "breda-galderse-meren-dog-area-2026",
+        "where": "Galderse Meren (P1/P2, Moerstraat)",
+        "date": "2026-09-29",
+        "kind": "dogs",
+        "title": "Official off-leash area at the Galderse Meren in the quiet season",
+        "title_nl": "Officieel losloopgebied bij de Galderse Meren buiten het seizoen",
+        "text": "Outside the recreation season (from October until spring) dogs may run off-leash in a designated area near car parks P1 and P2 on the Moerstraat. Outside that area dogs stay on a leash and you must pick up after them.",
+        "text_nl": "Buiten het recreatieseizoen (van oktober tot het voorjaar) mogen honden los in een aangewezen gebied bij parkeerplaatsen P1 en P2 aan de Moerstraat. Buiten dat gebied blijft je hond aan de lijn en ruim je de poep op.",
+        "tip": "Use the signed area, not the whole lake, and check the signs for dates and swimming.",
+        "tip_nl": "Gebruik het aangegeven gebied, niet het hele meer, en kijk op de borden voor data en zwemmen.",
+        "source": "https://www.breda.nl/nieuws/officieel-hondenlosloopgebied-bij-galderse-meren",
+        "reviewed": "2026-12-20",
+        "reviewBy": "2027-01-15",
+        "until": "2027-04-01"
+      }
+    ],
+    "amsterdam": [
+      {
+        "id": "amsterdam-vondelpark-dredging-2026",
+        "where": "Vondelpark",
+        "date": "2026-12-01",
+        "kind": "works",
+        "title": "Path diversions during dredging in the Vondelpark",
+        "title_nl": "Omleidingen tijdens baggerwerk in het Vondelpark",
+        "text": "The municipality is dredging at several spots in the Vondelpark from 30 November 2026 until spring 2027, on weekdays 07:00–16:00. Expect machines, noise and some closed paths with diversions. A further phase is planned from September 2027.",
+        "text_nl": "De gemeente baggert van 30 november 2026 tot het voorjaar van 2027 op verschillende plekken in het Vondelpark, op werkdagen van 07:00 tot 16:00. Houd rekening met machines, geluid en afgesloten paden met omleidingen. Vanaf september 2027 volgt nog een fase.",
+        "tip": "Allow extra time for your walk and follow the temporary signs.",
+        "tip_nl": "Neem wat extra tijd voor je wandeling en volg de tijdelijke borden.",
+        "source": "https://www.amsterdam.nl/baggerwerkzaamheden-het-vondelpark",
+        "reviewed": "2026-12-20",
+        "reviewBy": "2027-01-15",
+        "until": "2027-02-28"
+      }
+    ],
+    "den-haag": [
+      {
+        "id": "den-haag-groene-kamer-2026",
+        "where": "De Groene Kamer, Loosduinen",
+        "date": "2026-12-06",
+        "kind": "nature",
+        "title": "Former football pitches become nature in Loosduinen",
+        "title_nl": "Oude voetbalvelden worden natuur in Loosduinen",
+        "text": "Two former football pitches in Loosduinen have become De Groene Kamer, a nature area of about 28,000 m² that gives plants and animals more space and links green areas in the south of the city.",
+        "text_nl": "Twee voormalige voetbalvelden in Loosduinen zijn De Groene Kamer geworden, een natuurgebied van ongeveer 28.000 m² dat planten en dieren meer ruimte geeft en groen in het zuiden van de stad verbindt.",
+        "tip": "The rules for dogs are not announced: check the signs and don't treat it as an off-leash area.",
+        "tip_nl": "De regels voor honden zijn niet bekendgemaakt: kijk op de borden en ga niet uit van een losloopgebied.",
+        "source": "https://www.denhaag.nl/pers/persberichten/den-haag-krijgt-er-met-de-groene-kamer-een-nieuw-natuurgebied-bij/",
+        "reviewed": "2026-12-20",
+        "reviewBy": "2027-01-20",
+        "until": "2027-03-01"
+      }
+    ],
+    "den-bosch": [
+      {
+        "id": "den-bosch-empel-wildlife-tunnel-2027",
+        "where": "Het Hooghemaal, Empel",
+        "date": "2026-12-16",
+        "kind": "planned",
+        "title": "New wildlife tunnel under Het Hooghemaal",
+        "title_nl": "Nieuwe faunatunnel onder Het Hooghemaal",
+        "text": "A small wildlife tunnel is planned under Het Hooghemaal in Empel so small animals can cross safely. Work is due to start on 11 January 2027 and finish by the end of January; fences will guide animals to the tunnel.",
+        "text_nl": "Onder Het Hooghemaal in Empel komt een kleine faunatunnel, zodat kleine dieren veilig kunnen oversteken. Het werk start naar verwachting op 11 januari 2027 en is eind januari klaar; rasters leiden de dieren naar de tunnel.",
+        "tip": "This is a crossing for wildlife, not a path for people or dogs.",
+        "tip_nl": "Dit is een oversteek voor dieren, geen pad voor mensen of honden.",
+        "source": "https://www.s-hertogenbosch.nl/nieuws/aanleg-faunatunnel-onder-het-hooghemaal/",
+        "reviewed": "2026-12-20",
+        "reviewBy": "2027-01-11",
+        "until": "2027-03-01"
+      }
+    ],
+    "arnhem": [
+      {
+        "id": "arnhem-region-wildfire-prevention-2026",
+        "where": "Veluwezoom & Deelerwoud",
+        "date": "2026-10-28",
+        "kind": "works",
+        "regional": true,
+        "title": "Winter fire-prevention work in Veluwezoom and Deelerwoud",
+        "title_nl": "Brandpreventie deze winter in de Veluwezoom en het Deelerwoud",
+        "text": "From November 2026 to January 2027 Natuurmonumenten is trimming shrubs and trees along paths so fire engines can get through. You may meet large machines and noise.",
+        "text_nl": "Van november 2026 tot januari 2027 snoeit Natuurmonumenten struiken en bomen langs paden, zodat brandweerwagens erdoor kunnen. Je kunt grote machines en geluid tegenkomen.",
+        "tip": "Keep your dog close near machines. This does not concern Sonsbeek, Zypendaal or Gulden Bodem.",
+        "tip_nl": "Houd je hond dicht bij je in de buurt van machines. Dit gaat niet over Sonsbeek, Zypendaal of Gulden Bodem.",
+        "source": "https://www.natuurmonumenten.nl/bezoekerscentrum-veluwezoom/nieuws/brandpreventiemaatregelen-veluwezoom-en-deelerwoud",
+        "reviewed": "2026-12-20",
+        "reviewBy": "2027-01-15",
+        "until": "2027-03-15"
+      }
+    ],
+    "rotterdam": [
+      {
+        "id": "rotterdam-prinsemolenpark-dogs-2026",
+        "where": "Prinsemolenpark",
+        "date": "2026-04-29",
+        "kind": "dogs",
+        "title": "New dog rules in the Prinsemolenpark",
+        "title_nl": "Nieuwe hondenregels in het Prinsemolenpark",
+        "text": "Dogs are no longer allowed on the peninsula in the Bergse Voorplas. Another part of the park changed from an off-leash area to a leash area.",
+        "text_nl": "Op het schiereiland in de Bergse Voorplas mogen geen honden meer komen. Een ander deel van het park is van losloopgebied veranderd in aanlijngebied.",
+        "tip": "Check the official dog map before you let your dog off the leash.",
+        "tip_nl": "Kijk op de officiële hondenkaart voordat je je hond loslaat.",
+        "source": "https://zoek.officielebekendmakingen.nl/gmb-2026-200281.html",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-03-01",
+        "until": "2027-04-30"
+      }
+    ],
+    "utrecht": [
+      {
+        "id": "utrecht-heuvelrug-leash-wolves-2026",
+        "where": "Utrechtse Heuvelrug",
+        "date": "2026-02-24",
+        "kind": "dogs",
+        "regional": true,
+        "title": "Dogs on the leash where wolves live on the Heuvelrug",
+        "title_nl": "Hond aan de lijn in het wolvengebied op de Heuvelrug",
+        "text": "In large parts around the Leusderheide, including Landgoed Den Treek, dogs must be on a leash all year. In the forests of Austerlitz and Zeist this applies from 15 March to 15 September.",
+        "text_nl": "In grote delen rond de Leusderheide, waaronder Landgoed Den Treek, moet je hond het hele jaar aan de lijn. In de bossen van Austerlitz en Zeist geldt dat van 15 maart tot 15 september.",
+        "tip": "Elsewhere on the Heuvelrug a leash is advised. Follow the signs on site.",
+        "tip_nl": "Elders op de Heuvelrug is aanlijnen het advies. Volg de borden ter plaatse.",
+        "source": "https://www.staatsbosbeheer.nl/-/media/15-nieuws/vragen-en-antwoorden-240226-docx.pdf",
+        "reviewed": "2026-12-22",
+        "reviewBy": "2027-03-01",
+        "until": "2027-09-15"
+      }
+    ]
+  }
+}
