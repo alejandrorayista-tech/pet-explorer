@@ -248,7 +248,7 @@ const I18N = {
     fNone: "No park found in {c} with this filter.", fUnk: "For {n} of the {m} parks here we don't know if there is a fenced area.", fElse: "Found in:",
     wrong: "Something not right? Tell us", wrongS: "Pet Explorer: something is not right at {p}", wrongB: "Place: {p} ({c})\n\nWhat is not right:\n\nHow do you know (sign, website, phone call):\n",
     dogs: "Dogs:", hours: "Usual hours:", emerg: "Emergency:", notConf: "Not confirmed", openNow: "Open now · until {t}", closedOpens: "Closed now · opens at {t}", closedNow: "Closed now", unknownToday: "Today's hours: check the website",
-    route: "Open in Maps", share: "Share", shared: "Link copied", call: "Call", sosB: "Emergency", checked: "checked on {d}", nwH: "News from {c}", nwNone: "No current local news for {c}. We only show news that we have checked at the source.", nowIn: "In season now", genH: "Always good to know", shTxt: "{p} in {c}, on Pet Explorer:", dlBusy: "Saving… {n} of {m} drawings", mapCap: "Illustrative map, not official.",
+    route: "Open in Maps", share: "Share", shared: "Link copied", call: "Call", sosB: "Emergency", checked: "checked on {d}", nwH: "News from {c}", nwNone: "No current local news for {c}. We only show news that we have checked at the source.", nwWait: "Loading the news…", nwFail: "The news could not be loaded. Check your connection.", dlPart: "Saved, but {n} drawings are missing. Try again with a better signal.", nowIn: "In season now", genH: "Always good to know", shTxt: "{p} in {c}, on Pet Explorer:", dlBusy: "Saving… {n} of {m} drawings", mapCap: "Illustrative map, not official.",
     noParks: "No parks listed yet.", noVets: "No clinics listed yet.", noRules: "No local rules listed yet.", noData: "No data available.",
     appH: "Stuck without signal? No problem!", appS: "Save Pet Explorer for offline use, or add it to your phone as an app.", appM: "Show me how", offH: "Save offline", offNot: "Not saved yet.",
     offCopy: "Saved on this device ({d}).",
@@ -269,7 +269,7 @@ const I18N = {
     fNone: "Geen park gevonden in {c} met dit filter.", fUnk: "Van {n} van de {m} parken hier weten we niet of er een omheind gebied is.", fElse: "Wel in:",
     wrong: "Klopt er iets niet? Laat het ons weten", wrongS: "Pet Explorer: er klopt iets niet bij {p}", wrongB: "Plek: {p} ({c})\n\nWat klopt er niet:\n\nHoe weet je dit (bord, website, telefoon):\n",
     dogs: "Honden:", hours: "Gebruikelijke openingstijden:", emerg: "Spoed:", notConf: "Niet bevestigd", openNow: "Nu open · tot {t}", closedOpens: "Nu gesloten · opent om {t}", closedNow: "Nu gesloten", unknownToday: "Tijden vandaag: kijk op de website",
-    route: "Open in Maps", share: "Delen", shared: "Link gekopieerd", call: "Bellen", sosB: "Spoed", checked: "gecontroleerd op {d}", nwH: "Nieuws uit {c}", nwNone: "Geen actueel lokaal nieuws voor {c}. We tonen alleen nieuws dat we bij de bron hebben gecontroleerd.", nowIn: "Nu in het seizoen", genH: "Altijd goed om te weten", shTxt: "{p} in {c}, op Pet Explorer:", dlBusy: "Opslaan… {n} van {m} tekeningen", mapCap: "Illustratieve kaart, niet officieel.",
+    route: "Open in Maps", share: "Delen", shared: "Link gekopieerd", call: "Bellen", sosB: "Spoed", checked: "gecontroleerd op {d}", nwH: "Nieuws uit {c}", nwNone: "Geen actueel lokaal nieuws voor {c}. We tonen alleen nieuws dat we bij de bron hebben gecontroleerd.", nwWait: "Nieuws laden…", nwFail: "Het nieuws kon niet worden geladen. Controleer je verbinding.", dlPart: "Opgeslagen, maar er ontbreken {n} tekeningen. Probeer het opnieuw met beter bereik.", nowIn: "Nu in het seizoen", genH: "Altijd goed om te weten", shTxt: "{p} in {c}, op Pet Explorer:", dlBusy: "Opslaan… {n} van {m} tekeningen", mapCap: "Illustratieve kaart, niet officieel.",
     noParks: "Nog geen parken toegevoegd.", noVets: "Nog geen klinieken toegevoegd.", noRules: "Nog geen lokale regels toegevoegd.", noData: "Geen gegevens beschikbaar.",
     appH: "Vast zonder bereik? Geen probleem!", appS: "Sla Pet Explorer offline op, of zet hem als app op je telefoon.", appM: "Laat zien hoe", offH: "Offline opslaan", offNot: "Nog niet opgeslagen.",
     offCopy: "Opgeslagen op dit apparaat ({d}).",
@@ -431,17 +431,17 @@ function applyView(){
 
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (!g) return; homeY = window.scrollY; location.hash = "#" + g.dataset.go; });
 $("back").addEventListener("click", () => { if (history.length > 1 && curView() && sessionStorage.getItem("pe_nav")) history.back(); else location.hash = ""; });
-window.addEventListener("hashchange", () => { const v = curView(); if (v) sessionStorage.setItem("pe_nav", "1"); applyView(); window.scrollTo(0, v ? 0 : homeY); });
+window.addEventListener("hashchange", () => { const v = curView(); if (v) sessionStorage.setItem("pe_nav", "1"); refreshTimes(); applyView(); window.scrollTo(0, v ? 0 : homeY); });
 
 // Seasonal notices: an entry with from/to ("MM-DD") is shown only inside that window (window may cross New Year).
 const md = d => String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
 const inSeason = (x, d = new Date()) => { if (!x.from || !x.to) return false; const m = md(d); return x.from <= x.to ? (m >= x.from && m <= x.to) : (m >= x.from || m <= x.to); };
 // Local news lives in noticias.json, so it can change without a new version of the app.
 // Each item disappears by itself after its "until" date.
-let NEWS = {};
+let NEWS = {}, newsState = "wait";
 const cityNews = c => { const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Amsterdam" });
   return ((c && NEWS[c.id]) || []).filter(x => x.until >= today).sort((a, b) => b.date.localeCompare(a.date)); };
-fetch("noticias.json").then(r => r.ok ? r.json() : Promise.reject()).then(j => { NEWS = j.news || {}; renderNews(); renderSeason(); }).catch(() => {});
+fetch("noticias.json").then(r => r.ok ? r.json() : Promise.reject()).then(j => { NEWS = j.news || {}; newsState = "ok"; }).catch(() => { newsState = "fail"; }).then(() => { renderNews(); renderSeason(); });
 function renderSeason(){
   // "Nu actueel" is no longer a strip on the home screen: a bell on the "Local news & tips" tile shows
   // there is something current, with a dot for items not opened yet on this phone.
@@ -473,7 +473,10 @@ function openTag(v){
   const next = r.find(([a]) => now < a);
   return `<span class="otag off">${next ? fill(t("closedOpens"), { t: next[0] }) : t("closedNow")}</span>`;
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && curView() === "dierenartsen") renderCity(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshTimes(); });
+// Only the "open now" labels and the news depend on the time; the rest of the page stays as it is.
+function refreshTimes(){ const c = cities().find(x => x.id === $("city").value); if (!c) return;
+  document.querySelectorAll("[data-open]").forEach(el => { const v = c.vets.find(x => x.id === el.dataset.open); if (v) el.innerHTML = openTag(v); }); renderNews(); renderSeason(); }
 const byDist = arr => POS ? arr.slice().sort((a, b) => (kmTo(a) ?? 1e9) - (kmTo(b) ?? 1e9)) : arr;
 $("near").addEventListener("click", () => {
   const msg = $("nearMsg"); msg.hidden = false;
@@ -482,7 +485,7 @@ $("near").addEventListener("click", () => {
   navigator.geolocation.getCurrentPosition(p => {
     POS = [p.coords.latitude, p.coords.longitude]; $("near").classList.add("on");
     let best = null, bk = 1e9; cities().forEach(c => [...c.parks, ...c.vets].forEach(x => { const k = kmTo(x); if (k != null && k < bk) { bk = k; best = c; } }));
-    if (best) $("city").value = best.id;
+    if (best) $("city").value = best.id; keepCity();
     msg.textContent = t("nearOk"); renderCity();
   }, () => { msg.textContent = t("nearFail"); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
 });
@@ -522,11 +525,11 @@ function renderCity(){
       ${foot(p, wrongLink(tx(p,"name"), c))}
     </article>`).join("") || (c.parks.length ? "" : `<div class="item lbl">${t("noParks")}</div>`)) + `</div>`;
   const vets = `<div class="cards">` + (byDist(c.vets).map(v => `
-    <article class="item"><h3>${esc(tx(v,"name"))}</h3>${distTag(v)}${badge(v.verified)}<div>${openTag(v)}</div>
+    <article class="item"><h3>${esc(tx(v,"name"))}</h3>${distTag(v)}${badge(v.verified)}<div data-open="${esc(v.id)}">${openTag(v)}</div>
       <div class="row addr">📍 ${esc(v.address)}</div>
       ${v.hours ? `<div class="row"><b>${t("hours")}</b><ul class="hrs">${tx(v,"hours").split(" · ").map(h => `<li>${esc(h)}</li>`).join("")}</ul></div>` : ""}
       <div class="row"><b>${t("emerg")}</b> ${telify(tx(v,"emergency") || t("notConf"))}</div>
-      <div class="acts">${v.sosPhone ? `<a class="sosb" href="${telHref(v.sosPhone)}">${ICO.phone}${t("sosB")} · ${esc(v.sosPhone)}</a>` : ""}${v.phone && !(v.sosPhone && telHref(v.sosPhone) === telHref(v.phone)) ? `<a class="main" href="${telHref(v.phone)}">${ICO.phone}${t("call")}</a>` : ""}<a href="${mapsUrl(v, v.name + ", " + v.address)}" target="_blank" rel="noopener">${ICO.pin}${t("route")}</a></div>
+      <div class="acts">${v.sosPhone ? `<a class="sosb" href="${telHref(v.sosPhone)}">${ICO.phone}${t("sosB")} · ${esc(v.sosPhone)}</a>` : ""}${v.phone && !(v.sosPhone && telHref(v.sosPhone) === telHref(v.phone)) ? `<a class="main" href="${telHref(v.phone)}">${ICO.phone}${t("call")} · ${esc(v.phone)}</a>` : ""}<a href="${mapsUrl(v, v.name + ", " + v.address)}" target="_blank" rel="noopener">${ICO.pin}${t("route")}</a></div>
       ${foot(v, wrongLink(tx(v,"name"), c))}
     </article>`).join("") || `<div class="item lbl">${t("noVets")}</div>`) + `</div>`;
   $("content").innerHTML = `
@@ -550,7 +553,7 @@ function renderNews(){
   const tips = (DATA && DATA.tips) || [], lt = c.localTip;
   const cityTip = lt || isUrl(c.officialMap) ? [`
     <article class="item"><div class="row">${lt ? esc(tx(lt,"text")) : t("cityRulesMap")}</div>${isUrl(c.officialMap) ? `<div class="acts"><a href="${esc(c.officialMap)}" target="_blank" rel="noopener">${ICO.map}${t("offMap")}</a></div>` : ""}${lt ? foot(lt) : ""}</article>`] : [];
-  box.innerHTML = list(fill(t("nwH"), { c: esc(c.name) }), news.length ? news : [`<div class="item lbl">${fill(t("nwNone"), { c: esc(c.name) })}</div>`])
+  box.innerHTML = list(fill(t("nwH"), { c: esc(c.name) }), news.length ? news : [`<div class="item lbl">${newsState === "ok" ? fill(t("nwNone"), { c: esc(c.name) }) : t(newsState === "fail" ? "nwFail" : "nwWait")}</div>`])
     + list(t("nowIn"), tips.filter(x => inSeason(x)).map(tip)) + list(fill(t("inCity"), { c: esc(c.name) }), cityTip) + list(t("genH"), tips.filter(x => !x.from).map(tip));
 }
 
@@ -580,19 +583,28 @@ function offlineStatus(){
 }
 
 // Drawings are saved in the same store the service worker reads (IMAGES in sw.js).
-const saveDrawings = async (list, onStep) => { if (!("caches" in window)) return; const box = await caches.open("pe-img-v1"); let n = 0;
-  for (const u of list) { if (!(await box.match(u))) await box.add(u); if (onStep) onStep(++n, list.length); } };
+// A drawing that fails is skipped; returns how many are missing.
+const saveDrawings = async (list, onStep) => {
+  if (!("caches" in window)) return list.length;
+  let n = 0, missing = 0; const box = await caches.open("pe-img-v1");
+  for (const u of list) { try { if (!(await box.match(u))) await box.add(u); } catch(e) { missing++; } if (onStep) onStep(++n, list.length); }
+  return missing; };
+const drawingsOf = c => c.parks.map(p => p.map).filter(Boolean);
 $("dl").addEventListener("click", async () => {
   if (!window.PE_DATA) { $("offStatus").textContent = t("dlFail"); return; }
-  const b = $("dl"); b.disabled = true;
-  try { await saveDrawings(cities().flatMap(c => c.parks.map(p => p.map)).filter(Boolean), (n, m) => { $("offStatus").textContent = fill(t("dlBusy"), { n, m }); }); }
-  catch(e) { $("offStatus").textContent = t("dlFail"); b.disabled = false; return; }
-  try {
-    localStorage.setItem(KEY, JSON.stringify({ savedAt: new Date().toISOString().slice(0,10), data: window.PE_DATA }));
-    offlineStatus();
-  } catch(e) { $("offStatus").textContent = t("dlErr"); }
+  try { localStorage.setItem(KEY, JSON.stringify({ savedAt: new Date().toISOString().slice(0,10), data: window.PE_DATA })); }
+  catch(e) { $("offStatus").textContent = t("dlErr"); return; }
+  const b = $("dl"), all = cities().flatMap(drawingsOf); b.disabled = true;
+  const missing = await saveDrawings(all, (n, m) => { $("offStatus").textContent = fill(t("dlBusy"), { n, m }); }).catch(() => all.length);
+  if (missing) $("offStatus").textContent = fill(t("dlPart"), { n: missing }); else offlineStatus();
   b.disabled = false;
 });
+// Keep the drawings of the chosen city at hand for a walk without signal, unless the visitor saves data.
+let keepTimer;
+function keepCity(){
+  if (location.protocol !== "https:" || (navigator.connection && navigator.connection.saveData)) return;
+  clearTimeout(keepTimer); keepTimer = setTimeout(() => { const c = cities().find(x => x.id === $("city").value); if (c) saveDrawings(drawingsOf(c)).catch(() => {}); }, 4000);
+}
 
 // City picker: styled menu grouped by province; the hidden <select> stays the source of truth.
 const PROV = {tilburg:"Noord-Brabant",breda:"Noord-Brabant",eindhoven:"Noord-Brabant","den-bosch":"Noord-Brabant",amsterdam:"Noord-Holland",rotterdam:"Zuid-Holland","den-haag":"Zuid-Holland",utrecht:"Utrecht",nijmegen:"Gelderland",arnhem:"Gelderland"};
@@ -605,7 +617,7 @@ $("cmenu").addEventListener("click", e => { const b = e.target.closest(".copt");
   if ($("city").value !== b.dataset.c) { $("city").value = b.dataset.c; $("city").dispatchEvent(new Event("change")); } });
 document.addEventListener("click", e => { if (!e.target.closest("#cpick")) pickOpen(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") pickOpen(false); });
-$("city").addEventListener("change", () => { renderCity(); });
+$("city").addEventListener("change", () => { renderCity(); keepCity(); });
 $("lang").addEventListener("change", e => { L = e.target.value; try { localStorage.setItem("pe_lang", L); } catch(err){} applyStatic(); renderSeason(); renderCity(); renderPets(); offlineStatus(); });
 
 try { const s = localStorage.getItem("pe_lang"); if (s && I18N[s]) L = s; } catch(e){}
@@ -678,10 +690,10 @@ function renderPets(msg){
       <form data-form="card" style="margin-top:8px">
         <div class="pform">
           <input name="name" placeholder="${pt("name")}" required maxlength="40" value="${v("name")}">
-          <select name="species"><option value="dog">${pt("dog")}</option><option value="cat"${e.species === "cat" ? " selected" : ""}>${pt("cat")}</option></select>
+          <select name="species" aria-label="${pt("dog")} / ${pt("cat")}"><option value="dog">${pt("dog")}</option><option value="cat"${e.species === "cat" ? " selected" : ""}>${pt("cat")}</option></select>
           <input name="breed" placeholder="${pt("breed")}" maxlength="40" value="${v("breed")}">
           <label>${pt("birth")}<input name="birth" type="date" value="${v("birth")}"></label>
-          <select name="sex"><option value="">${pt("sex")}</option><option value="m"${e.sex === "m" ? " selected" : ""}>${pt("male")}</option><option value="f"${e.sex === "f" ? " selected" : ""}>${pt("female")}</option></select>
+          <select name="sex" aria-label="${pt("sex")}"><option value="">${pt("sex")}</option><option value="m"${e.sex === "m" ? " selected" : ""}>${pt("male")}</option><option value="f"${e.sex === "f" ? " selected" : ""}>${pt("female")}</option></select>
           <label class="chk"><input name="neutered" type="checkbox"${e.neutered ? " checked" : ""}> ${pt("neutered")}</label>
           <input name="color" placeholder="${pt("color")}" maxlength="40" value="${v("color")}">
           <input name="weight" placeholder="${pt("weight")}" inputmode="decimal" maxlength="6" value="${v("weight")}">
@@ -745,9 +757,7 @@ openShared();
 window.addEventListener("load", () => {
   if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
   navigator.serviceWorker.register("sw.js").catch(() => {});
-  // Keep the drawings of the chosen city at hand for a walk without signal, unless the visitor saves data.
-  const c = cities().find(x => x.id === $("city").value);
-  if (c && !(navigator.connection && navigator.connection.saveData)) setTimeout(() => saveDrawings(c.parks.map(p => p.map).filter(Boolean)).catch(() => {}), 4000);
+  keepCity();
 });
 
 // Install card: Android/desktop Chrome get a button; iPhone gets the Share > Add to Home Screen hint.

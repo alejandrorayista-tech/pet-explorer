@@ -21,22 +21,33 @@ self.addEventListener("activate", e => {
   self.clients.claim();
 });
 
-// Drawings: saved copy first, they do not change.
-async function drawing(req){
-  const cache = await caches.open(IMAGES);
-  const hit = await cache.match(req);
+// Saving must never spoil an answer that did arrive (phone storage can be full).
+const keep = (cache, key, res) => cache.put(key, res).catch(() => {});
+
+// Drawings and files with a ?v= number never change under the same address: saved copy first.
+// Without signal, a file of another version is better than none.
+async function fixed(e, name){
+  const cache = await caches.open(name);
+  const hit = await cache.match(e.request);
   if (hit) return hit;
-  const res = await fetch(req);
-  if (res.ok) await cache.put(req, res.clone());
-  return res;
+  try {
+    const res = await fetch(e.request);
+    if (res.ok) e.waitUntil(keep(cache, e.request, res.clone()));
+    return res;
+  } catch (err) {
+    const other = await cache.match(e.request, { ignoreSearch: true });
+    if (other) return other;
+    throw err;
+  }
 }
 
 // Everything else: network first (fresh data), but with a weak signal the saved copy is shown after SLOW_MS.
 // The page itself is saved once under "./", whatever comes after the "?" in a shared link.
-async function page(e){
-  const isPage = e.request.mode === "navigate" && /\/(index\.html)?$/.test(new URL(e.request.url).pathname), key = isPage ? "./" : e.request;
+async function fresh(e){
+  const isPage = e.request.mode === "navigate" && /\/(index\.html)?$/.test(new URL(e.request.url).pathname);
+  const key = isPage ? "./" : e.request;
   const cache = await caches.open(CACHE);
-  const net = fetch(e.request, { cache: "no-cache" }).then(async res => { if (res.ok) await cache.put(key, res.clone()); return res; });
+  const net = fetch(e.request, { cache: "no-cache" }).then(res => { if (res.ok) e.waitUntil(keep(cache, key, res.clone())); return res; });
   e.waitUntil(net.catch(() => {}));
   const saved = await cache.match(key);
   if (!saved) return net;
@@ -47,5 +58,5 @@ async function page(e){
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  e.respondWith(url.pathname.includes("/mapas/") ? drawing(e.request) : page(e));
+  e.respondWith(url.pathname.includes("/mapas/") ? fixed(e, IMAGES) : url.searchParams.has("v") ? fixed(e, CACHE) : fresh(e));
 });
