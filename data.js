@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-22-2",
+  "version": "2026-12-22-3",
   "updated": "2026-12-22",
   "cities": [
     {
@@ -24,7 +24,8 @@ window.PE_DATA = {
           "dogs_nl": "Op de officiële kaart van de gemeente staan meerdere losloopzones in het noordelijke deel van het park (bos en een grasveld, richting de Zwartvenseweg). Elders honden aangelijnd. Ruim hondenpoep op.",
           "address_nl": "Ingang via de Bredaseweg en de Zwartvenseweg, Tilburg",
           "lat": 51.5635,
-          "lng": 5.0325
+          "lng": 5.0325,
+          "leash": "off"
         },
         {
           "id": "spoorpark",
@@ -39,7 +40,8 @@ window.PE_DATA = {
           "summary_nl": "Stadspark.",
           "dogs_nl": "Binnen de bebouwde kom, dus honden aangelijnd en poep opruimen. Op de officiële kaart van de gemeente staat geen losloopzone in het park; de dichtstbijzijnde ligt net ten noorden, bij het Pieter Postplein. Lokaal nieuws meldde een hondenverbod in het park: let op de borden bij de ingang.",
           "lat": 51.562,
-          "lng": 5.0688
+          "lng": 5.0688,
+          "leash": "on"
         },
         {
           "id": "het-wandelbos",
@@ -54,7 +56,8 @@ window.PE_DATA = {
           "summary_nl": "Bospark binnen de bebouwde kom van Tilburg.",
           "dogs_nl": "Honden aangelijnd: op de officiële kaart van de gemeente staat geen losloopzone in Het Wandelbos. Ruim hondenpoep op. Gemeld: geen honden in de omheinde speeltuin.",
           "lat": 51.5702,
-          "lng": 5.0378
+          "lng": 5.0378,
+          "leash": "on"
         }
       ],
       "vets": [
@@ -166,6 +169,7 @@ window.PE_DATA = {
         {
           "id": "mastbos",
           "name": "Mastbos (north part)",
+          "name_nl": "Mastbos (noordelijk deel)",
           "map": "mapas/mastbos-orientativo.webp",
           "address": "Between Duivelsbruglaan, Bouvignedreef and Huisdreef, Breda",
           "summary": "Large historic forest with a castle next to it.",
@@ -178,7 +182,9 @@ window.PE_DATA = {
           "address_nl": "Tussen de Duivelsbruglaan, de Bouvignedreef en de Huisdreef, Breda",
           "gmaps": "https://www.google.com/maps/search/?api=1&query=Snuffelroute+Mastbos+Breda",
           "lat": 51.5599,
-          "lng": 4.7705
+          "lng": 4.7705,
+          "leash": "off",
+          "fenced": false
         },
         {
           "id": "valkenberg",
@@ -195,11 +201,13 @@ window.PE_DATA = {
           "address_nl": "Bij station Breda, Willemstraat en Kennedylaan, Breda",
           "gmaps": "https://maps.app.goo.gl/AydGDKZorgM4sTWe7",
           "lat": 51.5914,
-          "lng": 4.7789
+          "lng": 4.7789,
+          "leash": "on"
         },
         {
           "id": "asterdplas",
           "name": "Asterdplas (Rietdijk fenced area)",
+          "name_nl": "Asterdplas (omheind gebied Rietdijk)",
           "map": "mapas/asterdplas-orientativo.webp",
           "address": "Rietdijk and Kesterenlaan, Breda",
           "summary": "Park around the Asterdplas lake.",
@@ -211,7 +219,9 @@ window.PE_DATA = {
           "dogs_nl": "Officiële hondenlosloopplaats (ongeveer 1.700 m²) aan de Rietdijk, bij het parkeerterrein bij het meer. Hier mogen honden loslopen en is opruimen niet verplicht. Gemeld: geen honden op het Dagstrand.",
           "address_nl": "Rietdijk en Kesterenlaan, Breda",
           "lat": 51.6285,
-          "lng": 4.7446
+          "lng": 4.7446,
+          "leash": "off",
+          "fenced": true
         }
       ],
       "vets": [
@@ -353,7 +363,8 @@ window.PE_DATA = {
           "dogs_nl": "Hondenkaart van de gemeente: losloopzones in delen van het park. Eén groot gebied is van 1 oktober tot 1 april losloopgebied en van 1 april tot 1 oktober verboden voor honden. Sommige gebieden zijn het hele jaar hondvrij; volg de borden.",
           "address_nl": "Tussen de Stadhouderskade en de Amstelveenseweg, Amsterdam",
           "lat": 52.3594,
-          "lng": 4.8706
+          "lng": 4.8706,
+          "leash": "off"
         },
         {
           "id": "rembrandtpark",
@@ -368,7 +379,8 @@ window.PE_DATA = {
           "summary_nl": "Groot park in Amsterdam-West met grasvelden, vijvers en bosstroken.",
           "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopgebieden (niet de omheinde picknickstrook). Eén zone is van 1 mei tot 31 oktober aanlijngebied en van 1 november tot 30 april losloopgebied. Eén gebied is hondvrij.",
           "lat": 52.3632,
-          "lng": 4.8476
+          "lng": 4.8476,
+          "leash": "off"
         },
         {
           "id": "flevopark",
@@ -384,7 +396,8 @@ window.PE_DATA = {
           "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopgebieden; twee zones zijn alleen van 1 oktober tot 1 mei losloopgebied. Enkele kleine gebieden zijn hondvrij.",
           "address_nl": "Flevopark, Amsterdam-Oost, naast het Nieuwe Diep",
           "lat": 52.3616,
-          "lng": 4.9501
+          "lng": 4.9501,
+          "leash": "off"
         }
       ],
       "vets": [
@@ -445,7 +458,8 @@ window.PE_DATA = {
           "dogs_nl": "Honden aangelijnd, tenzij de borden iets anders zeggen. Op de borden bij de ingangen staan meerdere losloopzones; sommige zijn alleen van 1 oktober tot 1 april losloopgebied. Geen honden in de heemtuin, op speelplaatsen of 's zomers op het strand. Ruim hondenpoep op.",
           "address_nl": "Rond de Kralingse Plas, Rotterdam",
           "lat": 51.9369,
-          "lng": 4.5206
+          "lng": 4.5206,
+          "leash": "off"
         },
         {
           "id": "het-park-rotterdam",
@@ -461,7 +475,8 @@ window.PE_DATA = {
           "dogs_nl": "Honden zijn welkom, maar niet overal. Losloopzone aan de kant van de Westzeedijk (poep opruimen). Een hondvrij gebied aan de kant van de Kievitslaan. Ruim overal hondenpoep op.",
           "address_nl": "Naast de Euromast, tussen de Westzeedijk en de Kievitslaan, Rotterdam",
           "lat": 51.906,
-          "lng": 4.4675
+          "lng": 4.4675,
+          "leash": "off"
         },
         {
           "id": "zuiderpark-rotterdam",
@@ -477,7 +492,8 @@ window.PE_DATA = {
           "dogs_nl": "Hondenkaart van de gemeente: meerdere losloopzones (bijvoorbeeld langs het Ahoypad en de Valkeniersweg) waar opruimen niet verplicht is, en een hondenstrand (loslopen, poep opruimen). Sommige gebieden zijn hondvrij.",
           "address_nl": "Zuiderpark, Rotterdam-Zuid (rond het Ahoypad)",
           "lat": 51.8785,
-          "lng": 4.4918
+          "lng": 4.4918,
+          "leash": "off"
         }
       ],
       "vets": [
@@ -580,7 +596,8 @@ window.PE_DATA = {
           "address_nl": "Zuiderpark, Den Haag (bij de Marie Heinenweg)",
           "gmaps": "https://maps.app.goo.gl/idCMTJKKktWijv4u7",
           "lat": 52.0561,
-          "lng": 4.2855
+          "lng": 4.2855,
+          "leash": "off"
         },
         {
           "id": "scheveningse-bosjes",
@@ -597,7 +614,8 @@ window.PE_DATA = {
           "address_nl": "Tussen de Koninginnegracht, de Prof. B.M. Teldersweg en de Scheveningseweg, Den Haag",
           "gmaps": "https://maps.app.goo.gl/XKsoLyvHPuuvLd1CA",
           "lat": 52.0973,
-          "lng": 4.2923
+          "lng": 4.2923,
+          "leash": "off"
         },
         {
           "id": "madestein",
@@ -612,7 +630,8 @@ window.PE_DATA = {
           "summary_nl": "Recreatiepark met bos, velden en water aan de rand van Loosduinen.",
           "dogs_nl": "Gegevens van de gemeente: het hele jaar losloopgebied langs de Madesteinweg (tussen de Madepolderweg en de sportvelden), aan de kant van de Lozerlaan en langs de Madepolderweg. Geen honden in vogelreservaat De Witte Vlek, de vlindertuin bij het Kraayensteinpad en de dagcamping aan het water.",
           "lat": 52.0451,
-          "lng": 4.2286
+          "lng": 4.2286,
+          "leash": "off"
         }
       ],
       "vets": [
@@ -689,7 +708,8 @@ window.PE_DATA = {
           "dogs_nl": "Regel van de gemeente: honden moeten in het park aangelijnd zijn. Loslopen alleen op de aangegeven hondenspeelweiden.",
           "gmaps": "https://maps.app.goo.gl/K1mWYcURdEM5EMSa8",
           "lat": 52.1106,
-          "lng": 5.0328
+          "lng": 5.0328,
+          "leash": "off"
         },
         {
           "id": "amelisweerd",
@@ -706,7 +726,8 @@ window.PE_DATA = {
           "address_nl": "Landgoed Amelisweerd, ten oosten van Utrecht, langs de Kromme Rijn",
           "gmaps": "https://maps.app.goo.gl/GqoPvixYJ43WPkkd7",
           "lat": 52.0748,
-          "lng": 5.1597
+          "lng": 5.1597,
+          "leash": "on"
         },
         {
           "id": "griftpark",
@@ -721,7 +742,8 @@ window.PE_DATA = {
           "summary_nl": "Stadspark in Utrecht-Noordoost.",
           "dogs_nl": "Honden aangelijnd in het park (regel van Utrecht voor parken). Loslopen alleen op de aangegeven hondenspeelweide aan de noordwestkant, bij de Stieltjesstraat, als je hond goed luistert. Geen honden op speelplaatsen of in zandbakken. Ruim hondenpoep op, behalve in aangegeven hondentoiletten.",
           "lat": 52.1016,
-          "lng": 5.1288
+          "lng": 5.1288,
+          "leash": "off"
         }
       ],
       "vets": [
@@ -830,7 +852,8 @@ window.PE_DATA = {
           "dogs_nl": "Volgens open data van de gemeente zijn er meerdere hondenlosloopterreinen in het park. Volg de borden ter plaatse.",
           "gmaps": "https://maps.app.goo.gl/F1xZ8HcGtwKT2uj16",
           "lat": 51.4414,
-          "lng": 5.4053
+          "lng": 5.4053,
+          "leash": "off"
         },
         {
           "id": "henri-dunantpark",
@@ -846,7 +869,8 @@ window.PE_DATA = {
           "dogs_nl": "Volgens open data van de gemeente is er een hondenlosloopterrein (ongeveer 3.400 m²) in het park. Volg de borden ter plaatse.",
           "gmaps": "https://maps.app.goo.gl/UPjU5p3T8YomYPBp8",
           "lat": 51.4803,
-          "lng": 5.4799
+          "lng": 5.4799,
+          "leash": "off"
         },
         {
           "id": "philips-van-lenneppark",
@@ -861,7 +885,8 @@ window.PE_DATA = {
           "summary_nl": "Park in de wijk Strijp.",
           "dogs_nl": "Volgens open data van de gemeente zijn er twee hondenlosloopterreinen (ongeveer 2.800 m² en 400 m²) in het park. Volg de borden ter plaatse.",
           "lat": 51.4435,
-          "lng": 5.4322
+          "lng": 5.4322,
+          "leash": "off"
         }
       ],
       "vets": [
@@ -967,7 +992,8 @@ window.PE_DATA = {
           "source": "https://www.s-hertogenbosch.nl/product/dieren/",
           "reviewed": "2026-12-20",
           "lat": 51.6851,
-          "lng": 5.3159
+          "lng": 5.3159,
+          "leash": "on"
         },
         {
           "id": "prins-hendrikpark",
@@ -982,7 +1008,8 @@ window.PE_DATA = {
           "source": "https://www.s-hertogenbosch.nl/product/dieren/",
           "reviewed": "2026-12-20",
           "lat": 51.6947,
-          "lng": 5.3115
+          "lng": 5.3115,
+          "leash": "on"
         },
         {
           "id": "diezemonding",
@@ -998,7 +1025,8 @@ window.PE_DATA = {
           "source": "https://www.s-hertogenbosch.nl/product/dieren/",
           "reviewed": "2026-12-22",
           "lat": 51.7142,
-          "lng": 5.2836
+          "lng": 5.2836,
+          "leash": "on"
         }
       ],
       "vets": [
@@ -1145,7 +1173,8 @@ window.PE_DATA = {
           "source": "https://www.nijmegen.nl/wijkinformatie/honden/",
           "reviewed": "2026-12-20",
           "lat": 51.8233,
-          "lng": 5.8376
+          "lng": 5.8376,
+          "leash": "off"
         },
         {
           "id": "park-staddijk",
@@ -1160,7 +1189,8 @@ window.PE_DATA = {
           "source": "https://www.nijmegen.nl/wijkinformatie/honden/",
           "reviewed": "2026-12-20",
           "lat": 51.8065,
-          "lng": 5.7951
+          "lng": 5.7951,
+          "leash": "off"
         },
         {
           "id": "heumensoord",
@@ -1176,7 +1206,8 @@ window.PE_DATA = {
           "source": "https://www.natuurmonumenten.nl/natuurgebieden/heumensoord",
           "reviewed": "2026-12-20",
           "lat": 51.809,
-          "lng": 5.8723
+          "lng": 5.8723,
+          "leash": "off"
         }
       ],
       "vets": [
@@ -1287,7 +1318,8 @@ window.PE_DATA = {
           "source": "https://www.arnhem.nl/alle-onderwerpen/dierenwelzijn/regels-voor-hondenbezitters/",
           "reviewed": "2026-12-20",
           "lat": 51.9868,
-          "lng": 5.9062
+          "lng": 5.9062,
+          "leash": "off"
         },
         {
           "id": "park-zypendaal",
@@ -1303,7 +1335,8 @@ window.PE_DATA = {
           "source": "https://www.glk.nl/routes/wandelen/route-park-zypendaal-en-park-sonsbeek",
           "reviewed": "2026-12-20",
           "lat": 51.9992,
-          "lng": 5.893
+          "lng": 5.893,
+          "leash": "off"
         },
         {
           "id": "park-gulden-bodem",
@@ -1319,7 +1352,8 @@ window.PE_DATA = {
           "source": "https://www.arnhem.nl/alle-onderwerpen/dierenwelzijn/regels-voor-hondenbezitters/",
           "reviewed": "2026-12-20",
           "lat": 51.9924,
-          "lng": 5.8981
+          "lng": 5.8981,
+          "leash": "off"
         }
       ],
       "vets": [
