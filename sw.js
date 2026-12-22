@@ -1,11 +1,11 @@
 // Pet Explorer service worker: makes the app installable and lets it open without a connection.
 // Only works when the site is served over HTTPS (not when the file is opened directly).
 // Bump CACHE and the ?v= numbers (here and in index.html) when a file changes, so phones pick up the new version.
-const CACHE = "pet-explorer-v46";
+const CACHE = "pet-explorer-v47";
 // Park drawings, kept across versions. A changed drawing needs a new file name.
 const IMAGES = "pe-img-v1";
 const SHELL = [
-  "./", "./data.js?v=46", "./logo.js?v=46", "./noticias.json", "./hero-art.svg", "./logo-word.svg", "./logo-icon.svg", "./manifest.webmanifest",
+  "./", "./data.js?v=47", "./logo.js?v=47", "./noticias.json", "./hero-art.svg", "./logo-word.svg", "./logo-icon.svg", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png",
   "./icons/apple-touch-icon.png", "./icons/favicon-32.png"
 ];

@@ -2,7 +2,7 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-22-4",
+  "version": "2026-12-22-5",
   "updated": "2026-12-22",
   "cities": [
     {
@@ -1449,7 +1449,7 @@ window.PE_DATA = {
     "reviewed": "2026-12-06"
   },
   "guide": {
-    "reviewed": "2026-12-10",
+    "reviewed": "2026-12-22",
     "cards": [
       {
         "id": "poison",
@@ -1497,26 +1497,104 @@ window.PE_DATA = {
         "species": "both"
       },
       {
+        "id": "seizure",
+        "cat": "urgent",
+        "level": "now",
+        "title": "Seizure (fit)",
+        "title_nl": "Epileptische aanval",
+        "see": "Your pet falls over, shakes or jerks and does not respond to you.",
+        "see_nl": "Je dier valt om, schokt of trilt en reageert niet op je.",
+        "when": "Lasts longer than two minutes, or more than one seizure in 24 hours: call the vet straight away. A first, short seizure: call as soon as your pet starts to come round, even if it seems fine.",
+        "when_nl": "Duurt het langer dan twee minuten, of is er meer dan één aanval in 24 uur: bel meteen de dierenarts. Een eerste, korte aanval: bel zodra je dier bijkomt, ook als het er goed uitziet.",
+        "do": [
+          "Stay calm and time how long it lasts.",
+          "Is your pet on the sofa or bed? Lower it carefully to the floor.",
+          "Move things out of the way, dim the lights and keep the room quiet and cool.",
+          "Film it if you can: that helps the vet."
+        ],
+        "do_nl": [
+          "Blijf rustig en houd bij hoe lang het duurt.",
+          "Ligt je dier op de bank of het bed? Leg het voorzichtig op de grond.",
+          "Haal spullen weg, dim het licht en houd de kamer stil en koel.",
+          "Film het als dat kan: daar heeft de dierenarts veel aan."
+        ],
+        "dont": "Do not hold your pet down, wrap it up, shake it or shout. Stay away from its mouth. Do not move it until the seizure has stopped, unless the vet tells you to.",
+        "dont_nl": "Houd je dier niet vast, wikkel het niet in, schud het niet en schreeuw niet. Blijf weg bij de bek. Verplaats het pas als de aanval voorbij is, tenzij de dierenarts iets anders zegt.",
+        "tell": "How long it lasted, how many seizures there were, whether it is the first time and which medicines your pet takes. Show the video.",
+        "tell_nl": "Hoe lang het duurde, hoeveel aanvallen er waren, of het de eerste keer is en welke medicijnen je dier krijgt. Laat het filmpje zien.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-fitsseizures-in-pets"
+        ],
+        "species": "both"
+      },
+      {
         "id": "heat",
         "cat": "urgent",
         "level": "now",
         "title": "Too hot (heatstroke)",
         "title_nl": "Te warm (hitteberoerte)",
-        "see": "Heavy or non-stop panting, changes in breathing, bright red gums and lips, drowsy or lethargic, seeking shade, wobbly, drooling a lot, vomiting or diarrhoea, collapse, seizures.",
-        "see_nl": "Zwaar of onophoudelijk hijgen, andere ademhaling, felrood tandvlees en lippen, suf of sloom, zoekt schaduw, wankelt, kwijlt veel, braken of diarree, instorten, aanvallen.",
-        "when": "Collapsed or struggling to breathe: call the nearest vet now. Other signs: call urgently and get there as fast as is safe.",
-        "when_nl": "Ingestort of moeite met ademen: bel nu de dichtstbijzijnde dierenarts. Andere signalen: bel met spoed en ga er zo snel als veilig kan naartoe.",
-        "do": "Follow your vet's instructions on the phone.",
-        "do_nl": "Volg de aanwijzingen van je dierenarts aan de telefoon.",
-        "dont": "Never leave your dog in a car: it can die within minutes.",
-        "dont_nl": "Laat je hond nooit in de auto achter: hij kan binnen enkele minuten overlijden.",
+        "see": "Heavy or non-stop panting, fast breathing, bright or dark red gums (sometimes very pale), drooling a lot, wobbly, drowsy or confused, vomiting or diarrhoea, collapse, seizures. A panting cat is also a warning sign.",
+        "see_nl": "Zwaar of onophoudelijk hijgen, snelle ademhaling, fel- of donkerrood tandvlees (soms juist heel bleek), veel kwijlen, wankelen, suf of verward, braken of diarree, instorten, aanvallen. Ook een hijgende kat is een waarschuwing.",
+        "when": "Cool first, then travel. Start cooling straight away and call the nearest vet as soon as you can, preferably with someone helping you.",
+        "when_nl": "Eerst koelen, dan pas vervoeren. Begin meteen met koelen en bel zo snel mogelijk de dichtstbijzijnde dierenarts, het liefst met hulp van iemand.",
+        "do": [
+          "Move your pet to a cool room or into the shade.",
+          "Slowly pour cold tap water over the whole body, but not over the nose and mouth. Be very gentle with cats.",
+          "Make a breeze: a fan, air conditioning or open windows and doors.",
+          "Offer cold water to drink. Never force it.",
+          "On the way to the vet: air conditioning or windows open, without your pet being able to escape, and keep cooling."
+        ],
+        "do_nl": [
+          "Breng je dier naar een koele kamer of in de schaduw.",
+          "Giet langzaam koud kraanwater over het hele lijf, maar niet over neus en bek. Doe dit bij katten heel rustig.",
+          "Zorg voor wind: een ventilator, airco of open ramen en deuren.",
+          "Bied koud water aan om te drinken. Dwing je dier nooit.",
+          "Onderweg naar de dierenarts: airco aan of ramen open, zonder dat je dier kan ontsnappen, en blijf koelen."
+        ],
+        "dont": "Do not lay a wet towel over your pet and do not cuddle it: that keeps the heat in. Never leave your pet in a car: it can die within minutes.",
+        "dont_nl": "Leg geen natte handdoek over je dier en knuffel het niet: dat houdt de warmte vast. Laat je dier nooit in de auto achter: het kan binnen enkele minuten overlijden.",
         "tell": "How long it was in the heat or exercising, and since when it shows these signs.",
         "tell_nl": "Hoe lang je dier in de hitte was of bewoog, en sinds wanneer het deze signalen heeft.",
         "sources": [
+          "https://www.rvc.ac.uk/vetcompass/news/the-rvc-urges-owners-of-hot-dogs-to-cool-first-transport-second",
+          "https://pdsa.org.uk/heatstroke",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-cats",
           "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/seasonal/hot-weather",
           "https://www.bluecross.org.uk/advice/dog/basic-first-aid-for-dogs"
         ],
-        "species": "dog"
+        "species": "both"
+      },
+      {
+        "id": "wound",
+        "cat": "urgent",
+        "level": "now",
+        "title": "Wound, bite or bleeding",
+        "title_nl": "Wond, beet of bloeding",
+        "see": "A cut, a bite from another animal or blood. Bites are often more serious than they look and easily get infected.",
+        "see_nl": "Een snee, een beet van een ander dier of bloed. Beten zijn vaak erger dan ze lijken en gaan snel ontsteken.",
+        "when": "Bleeding that does not stop, bright red blood spurting out, missing skin, pale gums, weakness or collapse: go to the nearest vet now. Always have a bite checked, even a small one.",
+        "when_nl": "Een bloeding die niet stopt, felrood bloed dat eruit spuit, een stuk huid weg, bleek tandvlees, zwakte of instorten: ga nu naar de dichtstbijzijnde dierenarts. Laat een beet altijd nakijken, ook een kleine.",
+        "do": [
+          "Look calmly for where the blood comes from. Stop if your pet might bite you.",
+          "Press a clean cloth or bandage on it and keep it there.",
+          "Call the vet while you keep pressing.",
+          "Small wound that is not bleeding? Rinse it with lukewarm salt water: 1 teaspoon of salt in half a litre of boiled, cooled water."
+        ],
+        "do_nl": [
+          "Zoek rustig waar het bloed vandaan komt. Stop als je dier je zou kunnen bijten.",
+          "Druk er een schone doek of verband op en laat die zitten.",
+          "Bel de dierenarts terwijl je blijft drukken.",
+          "Kleine wond die niet bloedt? Spoel met lauw zout water: 1 theelepel zout op een halve liter gekookt en afgekoeld water."
+        ],
+        "dont": "Do not lift the cloth to check: the bleeding can start again. Do not rinse a wound that is bleeding heavily.",
+        "dont_nl": "Haal de doek er niet af om te kijken: dan kan het opnieuw gaan bloeden. Spoel een hevig bloedende wond niet.",
+        "tell": "How it happened, when, where the wound is and how much blood there was. After a bite: which animal it was.",
+        "tell_nl": "Hoe het gebeurde, wanneer, waar de wond zit en hoeveel bloed er was. Bij een beet: welk dier het was.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bleeding",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/medications/first-aid-for-bite-wounds"
+        ],
+        "species": "both"
       },
       {
         "id": "hit",
@@ -1564,6 +1642,27 @@ window.PE_DATA = {
         "species": "both"
       },
       {
+        "id": "bloat",
+        "cat": "urgent",
+        "level": "now",
+        "title": "Swollen belly, retching with nothing coming out",
+        "title_nl": "Dikke buik, kokhalzen zonder resultaat",
+        "see": "Your dog keeps retching but nothing comes out, often with a swollen, tight belly.",
+        "see_nl": "Je hond blijft kokhalzen maar er komt niets uit, vaak met een dikke, strakke buik.",
+        "when": "Call the vet now and go. It can be a twisted stomach, which is life-threatening.",
+        "when_nl": "Bel nu de dierenarts en ga erheen. Het kan een maagdraaiing zijn en dat is levensgevaarlijk.",
+        "do": "Call and go: there are no safe home measures.",
+        "do_nl": "Bel en ga: thuis kun je niets veiligs doen.",
+        "dont": "Do not wait to see if it passes.",
+        "dont_nl": "Wacht niet af of het overgaat.",
+        "tell": "Since when it has been retching, when it last ate and whether the belly is getting bigger.",
+        "tell_nl": "Sinds wanneer je hond kokhalst, wanneer hij voor het laatst at en of de buik dikker wordt.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/vomiting-in-dogs"
+        ],
+        "species": "dog"
+      },
+      {
         "id": "soiling",
         "cat": "home",
         "level": "soon",
@@ -1583,6 +1682,30 @@ window.PE_DATA = {
           "https://icatcare.org/articles/soiling-indoors"
         ],
         "species": "cat"
+      },
+      {
+        "id": "vomit",
+        "cat": "home",
+        "level": "soon",
+        "title": "Vomiting or diarrhoea",
+        "title_nl": "Braken of diarree",
+        "see": "Vomits, or has loose or watery poo. Once, while your pet is otherwise lively, is different from again and again.",
+        "see_nl": "Braakt, of heeft dunne of waterige ontlasting. Eén keer, terwijl je dier verder fit is, is iets anders dan steeds opnieuw.",
+        "when": "Call now: blood in the vomit or poo, cannot keep water down, painful belly, very drowsy, pale gums or collapse, or it may have eaten something harmful. Call today: it keeps vomiting, or lasts longer than 24 hours. Very young, old or already ill pets: always call.",
+        "when_nl": "Bel nu: bloed in het braaksel of de ontlasting, houdt geen water binnen, pijnlijke buik, erg suf, bleek tandvlees of instorten, of het heeft misschien iets schadelijks gegeten. Bel vandaag: je dier blijft braken, of het duurt langer dan 24 uur. Heel jong, oud of al ziek: bel altijd.",
+        "do": "Always keep fresh water available. If your pet is otherwise well: small portions of plain food, such as boiled chicken without skin or bones, and rest. Go back to the normal food slowly, over a few days.",
+        "do_nl": "Zorg altijd voor vers water. Is je dier verder fit: geef kleine porties licht eten, zoals gekookte kip zonder vel en botten, en rust. Ga in een paar dagen langzaam terug naar het gewone eten.",
+        "dont": "No rich or fatty food. Do not let a cat go hungry. Do not give human medicines.",
+        "dont_nl": "Geen vet of machtig eten. Laat een kat niet vasten. Geef geen medicijnen voor mensen.",
+        "tell": "Since when and how often, what it looks like (blood, colour, foam), what your pet ate and whether it drinks and pees. A photo helps.",
+        "tell_nl": "Sinds wanneer en hoe vaak, hoe het eruitziet (bloed, kleur, schuim), wat je dier at en of het drinkt en plast. Een foto helpt.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/vomiting-in-dogs",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/vomiting-in-cats",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/diarrhoea-in-dogs",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/diarrhoea-in-cats"
+        ],
+        "species": "both"
       },
       {
         "id": "eating",
@@ -1625,6 +1748,83 @@ window.PE_DATA = {
         "sources": [
           "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/is-my-dog-drinking-and-weeing-too-much",
           "https://icatcare.org/articles/increased-thirst-and-drinking"
+        ],
+        "species": "both"
+      },
+      {
+        "id": "itch",
+        "cat": "home",
+        "level": "soon",
+        "title": "Itching, or trouble with the ears",
+        "title_nl": "Jeuk of last van de oren",
+        "see": "Scratches, licks or bites itself more than usual, bald patches, red skin or a rash. Ears: shakes its head, or the ears are red, smelly, painful or have discharge.",
+        "see_nl": "Krabt, likt of bijt zich meer dan normaal, kale plekken, rode huid of uitslag. Oren: schudt met de kop, of de oren zijn rood, ruiken, doen pijn of er komt vocht uit.",
+        "when": "Make an appointment: itching rarely goes away by itself, and ear problems hurt and can cause lasting damage. Call straight away for a tilted head, loss of balance or a sudden swelling of the face or both ears.",
+        "when_nl": "Maak een afspraak: jeuk gaat zelden vanzelf over, en oorproblemen doen pijn en kunnen blijvende schade geven. Bel meteen bij een scheve kop, evenwichtsverlies of een plotseling dikke snuit of dikke oren.",
+        "do": "Note when it started and where it itches. Take photos of the skin or the ear.",
+        "do_nl": "Noteer wanneer het begon en waar het jeukt. Maak foto's van de huid of het oor.",
+        "dont": "Do not start a treatment before you know the cause. Never use a flea product for dogs on a cat.",
+        "dont_nl": "Begin geen behandeling voordat je de oorzaak weet. Gebruik nooit een vlooienmiddel voor honden bij een kat.",
+        "tell": "Since when, where on the body, which flea product you use and when you last gave it, and whether the food has changed.",
+        "tell_nl": "Sinds wanneer, waar op het lijf, welk vlooienmiddel je gebruikt en wanneer je het voor het laatst gaf, en of het eten veranderd is.",
+        "sources": [
+          "https://www.pdsa.org.uk/taking-care-of-your-pet/pet-health-hub/symptoms/itchy-skin-in-dogs",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/skin-allergies-atopic-dermatitis-in-cats",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/itchy-ears-and-head-shaking-in-dogs",
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/ear-problems-in-cats",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ],
+        "species": "both"
+      },
+      {
+        "id": "limpcat",
+        "cat": "home",
+        "level": "soon",
+        "title": "Limping, stiff or no longer jumping",
+        "title_nl": "Mank, stijf of springt niet meer",
+        "see": "Limps, moves stiffly, jumps or climbs less, walks slowly, licks one spot a lot, or has a swollen leg or joint.",
+        "see_nl": "Loopt mank, beweegt stijf, springt of klimt minder, loopt langzaam, likt veel op één plek of heeft een dikke poot of een dik gewricht.",
+        "when": "Sudden limp, cannot put weight on the leg or severe pain: ask for an emergency appointment. A mild limp that is not better after 24 hours, or getting stiffer: make an appointment.",
+        "when_nl": "Plotseling mank, kan niet op de poot staan of veel pijn: vraag een spoedafspraak. Een beetje mank en na 24 uur niet beter, of steeds stijver: maak een afspraak.",
+        "do": "Follow your vet's advice. Film how your cat walks: at the clinic it may move differently.",
+        "do_nl": "Volg het advies van je dierenarts. Film hoe je kat loopt: in de praktijk beweegt hij misschien anders.",
+        "dont": "Do not give painkillers for people: paracetamol is very poisonous to cats.",
+        "dont_nl": "Geef geen pijnstillers voor mensen: paracetamol is erg giftig voor katten.",
+        "tell": "Which leg, since when, whether it came on suddenly and whether your cat has fallen or fought.",
+        "tell_nl": "Welke poot, sinds wanneer, of het plotseling begon en of je kat gevallen is of gevochten heeft.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/limping-and-stiffness-in-cats",
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf"
+        ],
+        "species": "cat"
+      },
+      {
+        "id": "tick",
+        "cat": "home",
+        "title": "I found a tick",
+        "title_nl": "Ik vond een teek",
+        "see": "A small dark lump stuck to the skin, often after a walk or time outdoors.",
+        "see_nl": "Een klein donker bolletje dat vastzit in de huid, vaak na een wandeling of buiten zijn.",
+        "when": "You can often remove it yourself. Do you not dare, or did a piece stay behind? Ask your vet. Also call if the spot turns red, warm or swollen, or if your pet becomes drowsy or eats less.",
+        "when_nl": "Vaak kun je hem zelf weghalen. Durf je het niet, of bleef er een stukje zitten? Vraag je dierenarts. Bel ook als de plek rood, warm of dik wordt, of als je dier suf wordt of minder eet.",
+        "do": [
+          "Slide a tick remover under the tick, as close to the skin as possible.",
+          "Twist in one direction, without pulling, until the tick lets go.",
+          "Lift it away slowly.",
+          "Clean the spot with warm salt water and keep an eye on your pet."
+        ],
+        "do_nl": [
+          "Schuif een tekenhaakje onder de teek, zo dicht mogelijk bij de huid.",
+          "Draai in één richting, zonder te trekken, tot de teek loslaat.",
+          "Til hem rustig weg.",
+          "Maak de plek schoon met warm zout water en houd je dier in de gaten."
+        ],
+        "dont": "Do not pull, crush or squeeze the tick: parts can stay behind in the skin.",
+        "dont_nl": "Trek niet, plet niet en knijp niet in de teek: er kunnen stukjes in de huid achterblijven.",
+        "tell": "When you found the tick, where on the body and what has changed since.",
+        "tell_nl": "Wanneer je de teek vond, waar op het lijf en wat er sindsdien veranderd is.",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/how-to-remove-a-tick-from-a-dog-or-cat"
         ],
         "species": "both"
       },
@@ -1761,6 +1961,544 @@ window.PE_DATA = {
           "https://www.amivedi.nl"
         ],
         "species": "both"
+      }
+    ],
+    "toxins": [
+      {
+        "id": "chocolate",
+        "species": "both",
+        "level": "now",
+        "name": "Chocolate and cocoa",
+        "name_nl": "Chocolade en cacao",
+        "note": "The darker, the more dangerous. It can be fatal.",
+        "note_nl": "Hoe donkerder, hoe gevaarlijker. Het kan dodelijk zijn.",
+        "words": "chocolate chocola chocolade cacao cocoa brownie chocoladeletter hagelslag nutella bonbon",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "grapes",
+        "species": "both",
+        "level": "now",
+        "name": "Grapes, raisins and currants",
+        "name_nl": "Druiven, rozijnen en krenten",
+        "note": "Also in currant buns and Christmas bread. They can damage the kidneys.",
+        "note_nl": "Ook in krentenbollen, kerststol en oliebollen. Ze kunnen de nieren beschadigen.",
+        "words": "grape grapes raisin raisins sultana currant currants druif druiven rozijn rozijnen krent krenten krentenbol kerststol stollen oliebol oliebollen",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "onion",
+        "species": "both",
+        "level": "now",
+        "name": "Onion, garlic, leek and chives",
+        "name_nl": "Ui, knoflook, prei en bieslook",
+        "note": "The signs can appear only days later.",
+        "note_nl": "De klachten kunnen pas na dagen komen.",
+        "words": "onion onions garlic leek chives shallot ui uien knoflook prei bieslook sjalot sjalotten",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "xylitol",
+        "species": "dog",
+        "level": "now",
+        "name": "Xylitol (sweetener)",
+        "name_nl": "Xylitol (zoetstof)",
+        "note": "In sugar-free gum and sweets, toothpaste and some peanut butters. Signs can start within half an hour. Also called birch sugar.",
+        "note_nl": "In suikervrije kauwgom en snoep, tandpasta en sommige pindakaas. Klachten kunnen al na een half uur beginnen. Heet ook berkensuiker.",
+        "words": "xylitol sweetener gum chewinggum toothpaste sugarfree peanutbutter birch zoetstof kauwgom tandpasta suikervrij snoep sweets candy pindakaas berkensuiker",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "alcohol",
+        "species": "both",
+        "level": "now",
+        "name": "Alcohol",
+        "name_nl": "Alcohol",
+        "note": "Also in mouthwash, perfume and aftershave.",
+        "note_nl": "Ook in mondwater, parfum en aftershave.",
+        "words": "alcohol beer wine liquor mouthwash perfume bier wijn drank mondwater parfum",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "caffeine",
+        "species": "both",
+        "level": "now",
+        "name": "Coffee, tea and energy drinks",
+        "name_nl": "Koffie, thee en energiedrank",
+        "note": "Caffeine affects the heart and can cause seizures.",
+        "note_nl": "Cafeïne werkt op het hart en kan aanvallen geven.",
+        "words": "coffee caffeine tea energy espresso koffie cafeine thee energiedrank koffiedik",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "macadamia",
+        "species": "dog",
+        "level": "call",
+        "name": "Macadamia nuts",
+        "name_nl": "Macadamianoten",
+        "note": "Weak hind legs, vomiting and fever within 12 hours. A small amount can be enough.",
+        "note_nl": "Zwakke achterpoten, braken en koorts binnen 12 uur. Een kleine hoeveelheid kan al genoeg zijn.",
+        "words": "macadamia macadamianoot macadamianoten nut nuts noot noten",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "mould",
+        "species": "dog",
+        "level": "now",
+        "name": "Mouldy food, compost or rubbish",
+        "name_nl": "Beschimmeld eten, compost of afval",
+        "note": "Mould toxins act fast: vomiting, trembling, seizures.",
+        "note_nl": "Schimmelgif werkt snel: braken, trillen, aanvallen.",
+        "words": "mouldy moldy mould mold compost rubbish garbage bin trash beschimmeld schimmel afval vuilnis gft prullenbak",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "bluecheese",
+        "species": "dog",
+        "level": "call",
+        "name": "Blue cheese",
+        "name_nl": "Blauwe kaas",
+        "note": "Can cause vomiting, diarrhoea, fever and seizures.",
+        "note_nl": "Kan braken, diarree, koorts en aanvallen geven.",
+        "words": "cheese roquefort gorgonzola stilton kaas blauwe schimmelkaas",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "avocado",
+        "species": "both",
+        "level": "call",
+        "name": "Avocado",
+        "name_nl": "Avocado",
+        "note": "Mainly vomiting and stomach pain. The stone can cause a blockage.",
+        "note_nl": "Vooral braken en buikpijn. De pit kan een verstopping geven.",
+        "words": "avocado guacamole",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "bones",
+        "species": "dog",
+        "level": "call",
+        "name": "Bones",
+        "name_nl": "Botten",
+        "note": "They can injure the mouth and gut or get stuck. Cooked bones splinter most.",
+        "note_nl": "Ze kunnen bek en darmen beschadigen of vast komen te zitten. Gekookte botten splinteren het meest.",
+        "words": "bone bones rib ribs bot botten kippenbot kluif sparerib spareribs",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "pits",
+        "species": "both",
+        "level": "call",
+        "name": "Fruit stones and corn cobs",
+        "name_nl": "Fruitpitten en maiskolven",
+        "note": "They can block the gut.",
+        "note_nl": "Ze kunnen de darmen verstoppen.",
+        "words": "peach plum pit stone corn cob perzik pruim pitten mais maiskolf",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "object",
+        "species": "both",
+        "level": "now",
+        "name": "Toy, sock, stone or other object",
+        "name_nl": "Speelgoed, sok, steen of ander voorwerp",
+        "note": "It can cause a dangerous blockage, even if your pet seems fine.",
+        "note_nl": "Het kan een gevaarlijke verstopping geven, ook als je dier er goed uitziet.",
+        "words": "toy sock stone ball string plastic object rope speelgoed sok sokken steen stenen bal touw elastiek voorwerp",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/first-aid-for-poisons-and-toxins"
+        ]
+      },
+      {
+        "id": "salt",
+        "species": "both",
+        "level": "now",
+        "name": "A lot of salt or sea water",
+        "name_nl": "Veel zout of zeewater",
+        "note": "Vomiting, diarrhoea or collapse after a day at the beach is urgent.",
+        "note_nl": "Braken, diarree of instorten na een dag aan zee is spoed.",
+        "words": "salt sea seawater zout zeewater zee strand",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "paracetamol",
+        "species": "both",
+        "level": "now",
+        "name": "Paracetamol",
+        "name_nl": "Paracetamol",
+        "note": "Very poisonous, above all for cats: swollen head and paws, trouble breathing.",
+        "note_nl": "Erg giftig, vooral voor katten: dikke kop en poten, moeite met ademen.",
+        "words": "paracetamol acetaminophen panadol tylenol pijnstiller painkiller",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf"
+        ]
+      },
+      {
+        "id": "ibuprofen",
+        "species": "both",
+        "level": "now",
+        "name": "Ibuprofen and aspirin",
+        "name_nl": "Ibuprofen en aspirine",
+        "note": "Find out how many tablets are missing and call.",
+        "note_nl": "Kijk hoeveel tabletten er weg zijn en bel.",
+        "words": "ibuprofen aspirin aspirine advil nurofen naproxen diclofenac pijnstiller painkiller",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf"
+        ]
+      },
+      {
+        "id": "medicine",
+        "species": "both",
+        "level": "now",
+        "name": "Other medicines, vitamins and supplements",
+        "name_nl": "Andere medicijnen, vitamines en supplementen",
+        "note": "Made for people is not safe for pets. Keep the box at hand when you call.",
+        "note_nl": "Wat voor mensen is, is niet veilig voor dieren. Houd het doosje bij de hand als je belt.",
+        "words": "medicine pill pills tablet vitamin supplement antidepressant medicijn medicijnen pil pillen vitamine vitamines zalf slaappil antidepressiva",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "cannabis",
+        "species": "both",
+        "level": "now",
+        "name": "Cannabis (weed, hash, edibles)",
+        "name_nl": "Cannabis (wiet, hasj, spacecake)",
+        "note": "Tell the vet honestly what it was: that speeds up the treatment.",
+        "note_nl": "Vertel de dierenarts eerlijk wat het was: dan kan die sneller helpen.",
+        "words": "cannabis weed marijuana hash joint edible wiet hasj hasjiesj spacecake drugs",
+        "sources": [
+          "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/marijuana"
+        ]
+      },
+      {
+        "id": "nicotine",
+        "species": "both",
+        "level": "now",
+        "name": "Vapes, cigarettes and nicotine",
+        "name_nl": "Vapes, sigaretten en nicotine",
+        "note": "Very poisonous, even in small amounts.",
+        "note_nl": "Erg giftig, ook in kleine hoeveelheden.",
+        "words": "vape cigarette nicotine tobacco sigaret sigaretten peuk tabak shag",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "permethrin",
+        "species": "cat",
+        "level": "now",
+        "name": "Flea product for dogs (permethrin)",
+        "name_nl": "Vlooienmiddel voor honden (permetrine)",
+        "note": "Very dangerous for cats. Wash it off with washing-up liquid and go to the vet straight away.",
+        "note_nl": "Heel gevaarlijk voor katten. Was het eraf met afwasmiddel en ga meteen naar de dierenarts.",
+        "words": "flea permethrin tick pipette vlo vlooien vlooienmiddel permetrine tekenmiddel pipet vlooienband",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "rat",
+        "species": "both",
+        "level": "now",
+        "name": "Rat or mouse poison",
+        "name_nl": "Ratten- of muizengif",
+        "note": "There is an antidote, but every hour counts. Take the packaging with you.",
+        "note_nl": "Er is een tegengif, maar snelheid telt. Neem de verpakking mee.",
+        "words": "rat mouse rodenticide poison rattengif muizengif ratten muizen gif",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "slug",
+        "species": "both",
+        "level": "now",
+        "name": "Slug pellets",
+        "name_nl": "Slakkenkorrels",
+        "note": "Some kinds can be fatal within hours.",
+        "note_nl": "Sommige soorten kunnen binnen enkele uren dodelijk zijn.",
+        "words": "slug snail pellets slak slakken slakkengif slakkenkorrels",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "antifreeze",
+        "species": "both",
+        "level": "now",
+        "name": "Antifreeze and screen wash",
+        "name_nl": "Antivries en ruitensproeiervloeistof",
+        "note": "Tastes sweet and can destroy the kidneys. Cats lick it off their paws.",
+        "note_nl": "Smaakt lekker en kan de nieren verwoesten. Katten likken het van hun poten.",
+        "words": "antifreeze coolant deicer screenwash antivries koelvloeistof ruitenvloeistof ruitensproeiervloeistof remvloeistof ontdooier",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "cleaning",
+        "species": "both",
+        "level": "now",
+        "name": "Cleaning products",
+        "name_nl": "Schoonmaakmiddelen",
+        "note": "They can burn the skin and mouth.",
+        "note_nl": "Ze kunnen huid en bek verbranden.",
+        "words": "cleaner bleach detergent dishwasher descaler schoonmaakmiddel bleek bleekmiddel chloor wasmiddel vaatwastablet ontstopper ontkalker",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "battery",
+        "species": "both",
+        "level": "now",
+        "name": "Battery",
+        "name_nl": "Batterij",
+        "note": "It can burn from the inside and make swallowing or breathing hard.",
+        "note_nl": "Kan van binnen brandwonden geven en slikken of ademen moeilijk maken.",
+        "words": "battery batteries batterij batterijen knoopcel accu",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "oils",
+        "species": "cat",
+        "level": "now",
+        "name": "Essential oils",
+        "name_nl": "Etherische olie",
+        "note": "Harmful to cats, above all undiluted: vomiting, trouble breathing, seizures.",
+        "note_nl": "Schadelijk voor katten, vooral onverdund: braken, moeite met ademen, aanvallen.",
+        "words": "essential oil diffuser teatree eucalyptus etherische olie geurolie geurverspreider tea",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "spirit",
+        "species": "both",
+        "level": "now",
+        "name": "White spirit and lighter fluid",
+        "name_nl": "Terpentine en aanmaakvloeistof",
+        "note": "Harmful if swallowed, licked, inhaled or on the skin.",
+        "note_nl": "Schadelijk bij inslikken, likken, inademen of op de huid.",
+        "words": "spirit turpentine lighter petrol terpentine terpentijn aanmaakvloeistof wasbenzine barbecue",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "weedkiller",
+        "species": "both",
+        "level": "now",
+        "name": "Weed killer and other pesticides",
+        "name_nl": "Onkruidverdelger en andere bestrijdingsmiddelen",
+        "note": "Harmful on the skin or if swallowed, also from treated plants.",
+        "note_nl": "Schadelijk op de huid of bij inslikken, ook via behandelde planten.",
+        "words": "weedkiller pesticide herbicide insecticide onkruidverdelger bestrijdingsmiddel mierenlokdoos",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "algae",
+        "species": "both",
+        "level": "now",
+        "name": "Blue-green algae",
+        "name_nl": "Blauwalg",
+        "note": "After swimming in or drinking green, smelly water.",
+        "note_nl": "Na zwemmen in of drinken van groen, stinkend water.",
+        "words": "algae bluegreen blauwalg blauwalgen algen",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf"
+        ]
+      },
+      {
+        "id": "toad",
+        "species": "both",
+        "level": "now",
+        "name": "Toad",
+        "name_nl": "Pad",
+        "note": "Drooling and foaming. Rinse the mouth with plenty of water and call.",
+        "note_nl": "Kwijlen en schuim op de bek. Spoel de bek met veel water en bel.",
+        "words": "toad pad padden",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisons-and-hazards-for-your-pets"
+        ]
+      },
+      {
+        "id": "lily",
+        "species": "cat",
+        "level": "now",
+        "name": "Lily",
+        "name_nl": "Lelie",
+        "note": "For cats one leaf can already damage the kidneys. The whole plant is dangerous.",
+        "note_nl": "Voor katten kan één blaadje de nieren al beschadigen. De hele plant is gevaarlijk.",
+        "words": "lily lilies lelie lelies bouquet boeket bloemen flowers",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisonous-plants"
+        ]
+      },
+      {
+        "id": "bulbs",
+        "species": "both",
+        "level": "now",
+        "name": "Bulb flowers: tulip, daffodil, crocus, amaryllis, hyacinth",
+        "name_nl": "Bolbloemen: tulp, narcis, krokus, amaryllis, hyacint",
+        "note": "The bulb is the most dangerous part.",
+        "note_nl": "De bol is het gevaarlijkst.",
+        "words": "tulip daffodil crocus amaryllis hyacinth snowdrop bulb tulp tulpen narcis narcissen krokus hyacint sneeuwklokje bloembol bol bollen boeket bloemen flowers",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisonous-plants"
+        ]
+      },
+      {
+        "id": "xmasplants",
+        "species": "both",
+        "level": "now",
+        "name": "Mistletoe and Christmas rose",
+        "name_nl": "Maretak en kerstroos",
+        "note": "A large amount can be fatal.",
+        "note_nl": "Een grote hoeveelheid kan dodelijk zijn.",
+        "words": "mistletoe hellebore maretak kerstroos helleborus kerstplant",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf"
+        ]
+      },
+      {
+        "id": "poinsettia",
+        "species": "both",
+        "level": "call",
+        "name": "Poinsettia and holly",
+        "name_nl": "Kerstster en hulst",
+        "note": "Usually vomiting, drooling, drowsiness or diarrhoea.",
+        "note_nl": "Meestal braken, kwijlen, sloomheid of diarree.",
+        "words": "poinsettia holly kerstster hulst kerstplant",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisonous-plants"
+        ]
+      },
+      {
+        "id": "mushroom",
+        "species": "both",
+        "level": "now",
+        "name": "Mushrooms and toadstools",
+        "name_nl": "Paddenstoelen",
+        "note": "Some kinds are fatal. Take a photo or a piece with you.",
+        "note_nl": "Sommige soorten zijn dodelijk. Neem een foto of een stukje mee.",
+        "words": "mushroom mushrooms toadstool fungi paddenstoel paddenstoelen",
+        "sources": [
+          "https://kids.licg.nl/media/4082/pas_op_giftig_voor_huisdieren_handig2_0t.pdf",
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisonous-plants"
+        ]
+      },
+      {
+        "id": "garden",
+        "species": "both",
+        "level": "now",
+        "name": "Yew, rhododendron, azalea, oleander, foxglove, laburnum",
+        "name_nl": "Taxus, rododendron, azalea, oleander, vingerhoedskruid, goudenregen",
+        "note": "Poisonous garden plants. Take a photo of the plant.",
+        "note_nl": "Giftige tuinplanten. Maak een foto van de plant.",
+        "words": "yew rhododendron azalea oleander foxglove laburnum cotoneaster ivy laurel hydrangea larkspur ragwort chrysanthemum taxus rododendron vingerhoedskruid goudenregen dwergmispel klimop laurier laurierkers hortensia ridderspoor jacobskruiskruid lelietje chrysant plant tuinplant",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisonous-plants"
+        ]
+      },
+      {
+        "id": "trees",
+        "species": "both",
+        "level": "now",
+        "name": "Acorns, oak and horse chestnuts",
+        "name_nl": "Eikels, eik en wilde kastanjes",
+        "note": "Common on autumn walks. Remove what is left lying around.",
+        "note_nl": "Liggen in de herfst overal. Haal weg wat er nog ligt.",
+        "words": "acorn oak chestnut conker eikel eikels eik kastanje kastanjes",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisonous-plants"
+        ]
+      },
+      {
+        "id": "house",
+        "species": "both",
+        "level": "now",
+        "name": "House plants: dieffenbachia, dracaena, philodendron, yucca, sago palm, aloe",
+        "name_nl": "Kamerplanten: dieffenbachia, dracaena, philodendron, yucca, sagopalm, aloë",
+        "note": "Poisonous house plants. Take a photo of the plant.",
+        "note_nl": "Giftige kamerplanten. Maak een foto van de plant.",
+        "words": "dieffenbachia dumbcane dracaena cordyline philodendron yucca sago aloe spathiphyllum lepelplant houseplant plant kamerplant drakenbloedboom sagopalm vredeslelie",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisonous-plants"
+        ]
+      },
+      {
+        "id": "hogweed",
+        "species": "both",
+        "level": "now",
+        "name": "Giant hogweed",
+        "name_nl": "Reuzenberenklauw",
+        "note": "The sap burns the skin and can damage the eyes. Do not touch it yourself.",
+        "note_nl": "Het sap verbrandt de huid en kan de ogen beschadigen. Raak het zelf ook niet aan.",
+        "words": "hogweed berenklauw reuzenberenklauw",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisonous-plants"
+        ]
+      },
+      {
+        "id": "rhubarb",
+        "species": "both",
+        "level": "now",
+        "name": "Rhubarb leaves, and the green parts of potato and tomato",
+        "name_nl": "Rabarberblad en het groen van aardappel en tomaat",
+        "note": "The leaves and unripe fruit are poisonous.",
+        "note_nl": "De bladeren en onrijpe vruchten zijn giftig.",
+        "words": "rhubarb potato tomato rabarber aardappel aardappelen tomaat tomaten",
+        "sources": [
+          "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/poisonous-plants"
+        ]
       }
     ]
   }

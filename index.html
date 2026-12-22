@@ -109,7 +109,11 @@ body.inview.v-mijndier .vsec.show>details.panel{padding-top:14px}
 .guide ol li{margin-bottom:6px}
 .call small{display:block;font-weight:500;font-size:13px}
 .guide .call{display:block;background:#b3361f;color:#fff;text-decoration:none;border-radius:999px;padding:12px 16px;text-align:center;font-weight:700;margin:8px 0}
-#findVet{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:auto;max-width:90%;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
+#findBar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--cream);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}#findBar button{display:block;max-width:528px;margin:0 auto}
+.seg{display:flex;gap:4px;background:#e3eee7;border-radius:999px;padding:4px}.seg button{flex:1;background:none;color:var(--g);padding:9px 6px;font-size:14px;font-weight:600;white-space:nowrap}.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.act{background:#fff;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:10px;padding:2px 12px 12px;margin:0 0 12px}.act.now{border-left-color:#b3361f}.act.soon{border-left-color:#d79a2b}.gcard .h-dont{color:#8a2a1c}.gcard .act ol{margin-bottom:0}
+.msgb{background:#fff;color:var(--g);border:1px solid var(--g);font-weight:600;margin-top:12px}.msgbox:not(:empty){background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}.msgbox label{display:block;font-size:14px;margin-top:10px}.msgbox input,.msgbox select,.msgbox textarea,.toxbox input{display:block;width:100%;padding:10px;border:1px solid #8b958e;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);margin-top:4px}.msgbox pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;background:#f3f7f4;border-radius:10px;padding:10px;margin:12px 0}
+.toxbox{border-top:1px solid var(--line);padding-top:14px}.toxbox>label{font-weight:700;font-size:15px}.tox{border-bottom:1px solid var(--line);padding:12px 0}.tox p{margin:4px 0 0;font-size:14px}.toxnone,.toxdont{font-size:14px;background:var(--warnbg);color:#6b4600;border-radius:10px;padding:10px;margin:12px 0}
 .pform{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;align-items:end}.pform input,.pform select{padding:7px 8px;font-size:14px}.pform label{font-size:12px;color:var(--mut)}.pform .full{grid-column:1/-1}.pform .chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)}.pform .chk input{width:auto}
 .addpet>summary{font-size:15px;padding:6px 0}
 .brandbox{text-align:center;padding:30px 16px 40px;margin-top:30px;border-top:1px solid var(--line)}#tBrand{font-size:13px;color:var(--mut)}.brandbox img{height:96px;width:auto}.brandbox p{margin:6px 0}.shoplink{font-weight:700;font-size:16px}.slogan{font-weight:700;color:var(--g)}.shopbtn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-weight:600;margin:6px 0}.social{font-size:14px}
@@ -236,11 +240,11 @@ body.inview.v-mijndier .cityrow,body.inview.v-mijndier #nearMsg,body.inview.v-hu
   </div>
 
 </div>
-<button id="findVet" hidden></button>
+<div id="findBar" hidden><button id="findVet"></button></div>
 <div id="printArea"></div>
 
-<script src="logo.js?v=46"></script>
-<script src="data.js?v=46"></script>
+<script src="logo.js?v=47"></script>
+<script src="data.js?v=47"></script>
 <script>
 const I18N = {
   en: {
@@ -321,7 +325,7 @@ const SRC_NAMES = [
   [/(^|\.)denhaag\.nl$/, "Gemeente Den Haag"], [/(^|\.)utrecht\.nl$/, "Gemeente Utrecht"], [/(^|\.)amsterdam\.nl$/, "Gemeente Amsterdam"],
   [/anicura\.nl/, "AniCura"], [/dierenziekenhuiseindhoven\.nl/, "Dierenziekenhuis Eindhoven"], [/diergeneeskunde\.nl/, "Diergeneeskunde.nl"],
   [/rvo\.nl/, "RVO (Rijksdienst voor Ondernemend Nederland)"], [/nhnieuws\.nl/, "NH Nieuws"],
-  [/pdsa\.org\.uk/, "PDSA"], [/amivedi\.nl/, "Amivedi"], [/bnnvara\.nl/, "BNNVARA Kassa"], [/bluecross\.org\.uk/, "Blue Cross"], [/dogstrust\.org\.uk/, "Dogs Trust"], [/icatcare\.org/, "International Cat Care"], [/natuurmonumenten\.nl/, "Natuurmonumenten"], [/rivm\.nl/, "RIVM"], [/vlaanderen\.be/, {en:"Flemish Government (vlaanderen.be)", nl:"Vlaamse overheid (vlaanderen.be)"}]
+  [/rvc\.ac\.uk/, "Royal Veterinary College"], [/licg\.nl/, "LICG"], [/aspca\.org/, "ASPCA"], [/pdsa\.org\.uk/, "PDSA"], [/amivedi\.nl/, "Amivedi"], [/bnnvara\.nl/, "BNNVARA Kassa"], [/bluecross\.org\.uk/, "Blue Cross"], [/dogstrust\.org\.uk/, "Dogs Trust"], [/icatcare\.org/, "International Cat Care"], [/natuurmonumenten\.nl/, "Natuurmonumenten"], [/rivm\.nl/, "RIVM"], [/vlaanderen\.be/, {en:"Flemish Government (vlaanderen.be)", nl:"Vlaamse overheid (vlaanderen.be)"}]
 ];
 const srcName = s => { let h; try { h = new URL(s).hostname; } catch(e) { return ""; }
   const m = SRC_NAMES.find(([re]) => re.test(re.source.includes("\\/") ? s : h)); const n = m ? m[1] : h.replace(/^www\./, "");
@@ -388,39 +392,107 @@ document.addEventListener("click", e => { if (!e.target.closest("[data-lostguide
 // "What's up with your companion?" guide: orientation cards, never a diagnosis. Find-a-vet button always visible while open.
 const GI = {
   en: { h: "What's up with your companion?", intro: "Find out when to get help and what to avoid. This guide does not diagnose and does not replace your vet.",
-        disc: "Guidance based on reference veterinary sources. Always contact your vet.", box: "When to get help and what to avoid. Guidance only, based on veterinary sources: no diagnosis. Always contact your vet. 🐕 = dogs, 🐈 = cats.", dog: "Dogs", cat: "Cats", urgent: "🚨 I need help urgently", home: "🏠 Something has changed at home", walk: "🦮 We have trouble on walks", lost: "🔍 My pet is lost (or I found one)",
-        see: "What you notice", when: "When to get help", do: "What you can do while you call", dont: "What not to do", tell: "What to tell the vet",
+        disc: "Guidance based on reference veterinary sources. Always contact your vet.", box: "When to get help and what to avoid. Guidance only, based on veterinary sources: no diagnosis. Always contact your vet.", dog: "Dogs", cat: "Cats", urgent: "🚨 I need help urgently", home: "🏠 Something has changed at home", walk: "🦮 We have trouble on walks", lost: "🔍 My pet is lost (or I found one)",
+        see: "What you notice", when: "When to get help", do: "What you can do", dont: "What not to do", tell: "What to tell the vet",
+        eat: "🍫 Did it eat something bad?", all: "Dog & cat", oDog: "🐕 Dog", oCat: "🐈 Cat", who: "Who is it about?",
+        toxL: "What did it eat or lick?", toxP: "For example chocolate, raisins, lily", toxNow: "Call now", toxCall: "Call for advice", toxNone: "Not in our list. That does not mean it is safe: call your vet if in doubt.", toxHint: "Our list is not complete. Not in it? Call your vet.", toxDont: "Do not make your pet vomit unless the vet tells you to. Keep the packaging, the leftovers or a photo.", toxAll: "Show the whole list", toxCat: "above all for cats", toxDog: "above all for dogs",
+        msgB: "📋 Prepare what to tell the vet", msgH: "For the vet", msgPet: "Pet", msgNoPet: "Without pet card", msgSince: "Since when?", msgSee: "What do you notice?", msgAte: "What, and how much?", msgAbout: "About", msgCopy: "Copy", msgCopied: "Copied ✓", msgShare: "Share", msgKeep: "This text stays on your phone until you share it.",
         now: "Emergency now", soon: "See a vet soon", planned: "Book a visit", find: "🔎 Find a vet", callVet: "Call the emergency vet", pick: "Choose what fits best:" },
   nl: { h: "Wat is er met je maatje?", intro: "Ontdek wanneer je hulp moet vragen en wat je beter niet doet. Deze gids stelt geen diagnose en vervangt je dierenarts niet.",
-        disc: "Informatie ter oriëntatie, gebaseerd op veterinaire bronnen. Neem altijd contact op met je dierenarts.", box: "Wanneer hulp vragen en wat je beter niet doet. Alleen ter oriëntatie, op basis van veterinaire bronnen: geen diagnose. Neem altijd contact op met je dierenarts. 🐕 = honden, 🐈 = katten.", dog: "Honden", cat: "Katten", urgent: "🚨 Ik heb dringend hulp nodig", home: "🏠 Er is iets veranderd in huis", walk: "🦮 We hebben moeite tijdens de wandeling", lost: "🔍 Mijn huisdier is kwijt (of ik vond er een)",
-        see: "Wat je ziet", when: "Wanneer hulp vragen", do: "Wat je kunt doen terwijl je belt", dont: "Wat je niet moet doen", tell: "Wat je de dierenarts vertelt",
+        disc: "Informatie ter oriëntatie, gebaseerd op veterinaire bronnen. Neem altijd contact op met je dierenarts.", box: "Wanneer hulp vragen en wat je beter niet doet. Alleen ter oriëntatie, op basis van veterinaire bronnen: geen diagnose. Neem altijd contact op met je dierenarts.", dog: "Honden", cat: "Katten", urgent: "🚨 Ik heb dringend hulp nodig", home: "🏠 Er is iets veranderd in huis", walk: "🦮 We hebben moeite tijdens de wandeling", lost: "🔍 Mijn huisdier is kwijt (of ik vond er een)",
+        see: "Wat je ziet", when: "Wanneer hulp vragen", do: "Wat je kunt doen", dont: "Wat je niet moet doen", tell: "Wat je de dierenarts vertelt",
+        eat: "🍫 Heeft je dier iets verkeerds gegeten?", all: "Hond & kat", oDog: "🐕 Hond", oCat: "🐈 Kat", who: "Om wie gaat het?",
+        toxL: "Wat heeft je dier gegeten of gelikt?", toxP: "Bijvoorbeeld chocolade, rozijnen, lelie", toxNow: "Bel nu", toxCall: "Bel voor advies", toxNone: "Staat niet in onze lijst. Dat betekent niet dat het veilig is: bel bij twijfel je dierenarts.", toxHint: "Onze lijst is niet compleet. Staat het er niet in? Bel je dierenarts.", toxDont: "Laat je dier niet braken, tenzij de dierenarts dat zegt. Bewaar de verpakking, de resten of een foto.", toxAll: "Toon de hele lijst", toxCat: "vooral voor katten", toxDog: "vooral voor honden",
+        msgB: "📋 Zet klaar wat je de dierenarts vertelt", msgH: "Voor de dierenarts", msgPet: "Huisdier", msgNoPet: "Zonder huisdierkaart", msgSince: "Sinds wanneer?", msgSee: "Wat merk je?", msgAte: "Wat, en hoeveel?", msgAbout: "Gaat over", msgCopy: "Kopiëren", msgCopied: "Gekopieerd ✓", msgShare: "Delen", msgKeep: "Deze tekst blijft op je telefoon tot je hem deelt.",
         now: "Nu spoed", soon: "Snel naar de dierenarts", planned: "Afspraak maken", find: "🔎 Zoek een dierenarts", callVet: "Bel de spoeddierenarts", pick: "Kies wat het beste past:" }
 };
 const gt = k => (GI[L] && GI[L][k]) || GI.en[k];
-let gCat = null;
+let gCat = null, gWho = "", gToxQ = "", gToxAll = false;
+try { gWho = localStorage.getItem("pe_who") || ""; } catch(e){}
+if (!["dog","cat"].includes(gWho)) gWho = "";
+const forWho = x => !gWho || x.species === "both" || x.species === gWho;
+const lst = (x, k) => (L === "nl" && x[k + "_nl"]) || x[k];
+const para = v => Array.isArray(v) ? `<ol>${v.map(z => `<li>${esc(z)}</li>`).join("")}</ol>` : `<p>${esc(v || "")}</p>`;
+const srcLine = u => `${t("source")}: ${u.map(x => esc(srcName(x))).filter((v,i,a) => a.indexOf(v) === i).join(" · ")}. ${gt("disc")}`;
+const msgBtn = id => `<button type="button" class="msgb" data-msg="${id}">${gt("msgB")}</button><div class="msgbox"></div>`;
+
+// "Did it eat something bad?": looks a word up in guide.toxins. It never says that something is safe.
+const plain = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function findTox(q){
+  const all = DATA.guide.toxins || [], words = plain(q).split(/[^a-z0-9]+/).filter(w => w.length > 1);
+  const hit = (w, k) => k === w || (w.length > 2 && k.startsWith(w)) || (k.length > 3 && w.startsWith(k)) || (k.length > 4 && w.includes(k));
+  const score = x => { const keys = x.words.split(" "); return Math.max(0, ...words.map(w => Math.max(0, ...keys.map(k => k === w ? 3 : hit(w, k) ? 1 : 0)))); };
+  return all.map(x => [score(x), x]).filter(r => r[0]).sort((a, b) => b[0] - a[0]).map(r => r[1]);
+}
+const toxRow = x => `<div class="tox"><b>${esc(tx(x,"name"))}</b> <span class="lvl ${x.level === "now" ? "now" : "soon"}">${gt(x.level === "now" ? "toxNow" : "toxCall")}</span>
+  <p>${esc(tx(x,"note"))}${x.species === "both" ? "" : ` <span class="lbl">(${gt(x.species === "cat" ? "toxCat" : "toxDog")})</span>`}</p></div>`;
+function toxResults(){
+  const box = $("toxRes"); if (!box) return;
+  const all = DATA.guide.toxins || [], q = gToxQ.trim(), found = q.length > 1 ? findTox(q) : [];
+  const shown = q.length > 1 ? found : gToxAll ? all.slice().sort((a, b) => tx(a,"name").localeCompare(tx(b,"name"), L)) : [];
+  box.innerHTML = q.length > 1 && !found.length ? `<p class="toxnone">${gt("toxNone")}</p>` : shown.map(toxRow).join("") + (shown.length ? `<p class="row lbl">${gt("toxHint")}</p>` : "");
+  $("toxAll").hidden = gToxAll || q.length > 1;
+}
+
 function renderGuide(c){
   const box = $("guide"); const g = DATA && DATA.guide; if (!g || !g.cards) { box.innerHTML = ""; return; }
   const wasOpen = !!(box.querySelector("details.guide") || {}).open || location.hash === "#hulp";
   const callBtn = c ? sosCalls(c)
     + `<a class="call alt" href="tel:144">${st("red")}</a><div class="row lbl">${t("source")}: Rijksoverheid (144)</div>` : "";
-  const chip = k => `<button type="button" data-cat="${k}" class="${k === "urgent" ? "urg " : ""}${gCat === k ? "on" : ""}">${gt(k)}</button>`;
-  const cards = g.cards.filter(x => x.cat === gCat).map(x => `
-    <details class="gcard"><summary>${esc(tx(x,"title"))} <span title="${x.species === "dog" ? gt("dog") : x.species === "cat" ? gt("cat") : gt("dog") + " · " + gt("cat")}">${x.species === "dog" ? "🐕" : x.species === "cat" ? "🐈" : "🐕🐈"}</span>${x.level ? `<span class="lvl ${x.level}">${gt(x.level)}</span>` : ""}</summary>
-      ${x.steps ? `<ol>${(L === "nl" && x.steps_nl ? x.steps_nl : x.steps).map(z => `<li>${esc(z)}</li>`).join("")}</ol>${x.id === "lost" ? `<button type="button" class="mkposter" data-lostguide>${pt("lostGuide")}</button>` : ""}` : ["see","when","do","dont","tell"].map(k => `<h4>${gt(k)}</h4><p>${esc(tx(x,k))}</p>`).join("")}
-      <div class="row lbl" style="margin:8px 0 12px">${t("source")}: ${x.sources.map(u => esc(srcName(u))).filter((v,i,a) => a.indexOf(v) === i).join(" · ")}. ${gt("disc")}</div>
+  const cats = ["urgent","eat","home","walk","lost"].filter(k => k === "eat" ? g.toxins : g.cards.some(x => x.cat === k && forWho(x)));
+  if (!cats.includes(gCat)) gCat = null;
+  const chip = k => `<button type="button" data-cat="${k}" aria-pressed="${gCat === k}" class="${k === "urgent" ? "urg " : ""}${gCat === k ? "on" : ""}">${gt(k)}</button>`;
+  const who = x => gWho ? "" : ` <span title="${x.species === "dog" ? gt("dog") : x.species === "cat" ? gt("cat") : gt("dog") + " · " + gt("cat")}">${x.species === "dog" ? "🐕" : x.species === "cat" ? "🐈" : "🐕🐈"}</span>`;
+  // What to do comes first; what you notice and the source follow.
+  const cards = g.cards.filter(x => x.cat === gCat && forWho(x)).map(x => `
+    <details class="gcard" data-id="${esc(x.id)}"><summary>${esc(tx(x,"title"))}${who(x)}${x.level ? `<span class="lvl ${x.level}">${gt(x.level)}</span>` : ""}</summary>
+      ${x.steps ? `${para(lst(x,"steps"))}${x.id === "lost" ? `<button type="button" class="mkposter" data-lostguide>${pt("lostGuide")}</button>` : ""}`
+        : `<div class="act ${x.level || ""}">${["when","do","dont"].map(k => `<h4 class="h-${k}">${gt(k)}</h4>${para(lst(x,k))}`).join("")}</div>
+      ${["see","tell"].map(k => `<h4>${gt(k)}</h4>${para(lst(x,k))}`).join("")}${msgBtn(esc(x.id))}`}
+      <div class="row lbl" style="margin:8px 0 12px">${srcLine(x.sources)}</div>
     </details>`).join("");
+  const eat = gCat !== "eat" ? "" : `<div class="toxbox"><label for="toxQ">${gt("toxL")}</label>
+      <input id="toxQ" type="search" autocomplete="off" maxlength="60" placeholder="${gt("toxP")}" value="${esc(gToxQ)}">
+      <div id="toxRes" aria-live="polite"></div><button type="button" id="toxAll" class="msgb">${gt("toxAll")}</button>
+      <p class="toxdont">${gt("toxDont")}</p>${c ? sosCalls(c) : ""}${msgBtn("eat")}
+      <div class="row lbl" style="margin:8px 0 12px">${srcLine(g.toxins.flatMap(x => x.sources))}</div></div>`;
   box.innerHTML = `<details class="panel guide"${wasOpen ? " open" : ""}><summary>🩺 ${gt("h")}</summary>
     <div class="legend">${gt("box")}</div>
-    <div class="lbl" style="font-size:14px">${gt("pick")}</div>
-    <div class="chips">${chip("urgent")}${chip("home")}${chip("walk")}${chip("lost")}</div>
-    ${gCat === "urgent" ? callBtn : ""}${cards}<div style="height:10px"></div></details>`;
+    <div class="seg" role="group" aria-label="${gt("who")}">${[["","all"],["dog","oDog"],["cat","oCat"]].map(([v, k]) => `<button type="button" data-who="${v}" aria-pressed="${gWho === v}">${gt(k)}</button>`).join("")}</div>
+    <div class="chips">${cats.map(chip).join("")}</div>
+    ${gCat === "urgent" ? callBtn : ""}${eat}${cards}<div style="height:10px"></div></details>`;
   const d = box.querySelector("details.guide");
-  box.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => { gCat = gCat === b.dataset.cat ? null : b.dataset.cat; renderGuide(c); }));
+  const again = sel => { renderGuide(c); const b = box.querySelector(sel); if (b) b.focus({ preventScroll: true }); };
+  box.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => { gCat = gCat === b.dataset.cat ? null : b.dataset.cat; again(`[data-cat="${b.dataset.cat}"]`); }));
+  box.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { gWho = b.dataset.who; try { localStorage.setItem("pe_who", gWho); } catch(e){} again(`[data-who="${gWho}"]`); }));
+  box.querySelectorAll("[data-msg]").forEach(b => b.addEventListener("click", () => vetMsg(b)));
+  if ($("toxQ")) { $("toxQ").addEventListener("input", e => { gToxQ = e.target.value; toxResults(); }); $("toxAll").addEventListener("click", () => { gToxAll = true; toxResults(); }); toxResults(); }
   d.addEventListener("toggle", findVetUI); findVetUI();
 }
+
+// Short message for the vet: the complaint, the owner's own words and the pet card. Nothing is stored or sent by the app.
+function vetMsg(b){
+  const box = b.nextElementSibling; if (box.innerHTML) { box.innerHTML = ""; return; }
+  const id = b.dataset.msg, eat = id === "eat", x = DATA.guide.cards.find(y => y.id === (eat ? "poison" : id));
+  const sp = x && x.species !== "both" ? x.species : gWho, pets = CARDS.filter(p => !sp || p.species === sp);
+  box.innerHTML = `<b>${gt("msgH")}</b>
+    ${pets.length ? `<label>${gt("msgPet")}<select data-f="pet">${pets.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}<option value="">${gt("msgNoPet")}</option></select></label>` : ""}
+    <label>${gt("msgSince")}<input data-f="since" maxlength="80"></label>
+    <label>${gt(eat ? "msgAte" : "msgSee")}<textarea data-f="see" rows="3" maxlength="500">${eat ? esc(gToxQ.trim()) : ""}</textarea></label>
+    <pre></pre><div class="pacts"><button type="button" class="small" data-do="copy">${gt("msgCopy")}</button>${navigator.share ? `<button type="button" class="small" data-do="share">${gt("msgShare")}</button>` : ""}</div>
+    <p class="row lbl">${gt("msgKeep")}</p>`;
+  const f = k => { const e = box.querySelector(`[data-f="${k}"]`); return e ? e.value.trim() : ""; };
+  const text = () => { const p = CARDS.find(y => y.id === f("pet"));
+    return [`${gt("msgAbout")}: ${tx(x,"title")}`, f("since") && `${gt("msgSince")} ${f("since")}`, f("see") && `${gt(eat ? "msgAte" : "msgSee")} ${f("see")}`,
+      p && `\n${p.name} (${pt(p.species === "cat" ? "cat" : "dog")})`, ...(p ? petRows(p).filter(r => r[0] !== "insurer").map(([k, v]) => `${pt(k)}: ${v}`) : []), p && p.chip && `${pt("chip")}: ${p.chip}`].filter(Boolean).join("\n"); };
+  const show = () => { box.querySelector("pre").textContent = text(); };
+  box.addEventListener("input", show); show();
+  box.querySelector('[data-do="copy"]').addEventListener("click", e => { const k = e.currentTarget; (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(() => { k.textContent = gt("msgCopied"); setTimeout(() => { k.textContent = gt("msgCopy"); }, 1500); }, () => {}); });
+  const sh = box.querySelector('[data-do="share"]'); if (sh) sh.addEventListener("click", () => navigator.share({ text: text() }).catch(() => {}));
+}
 function findVetUI(){
-  const d = document.querySelector("#guide details.guide"); const b = $("findVet");
-  b.textContent = gt("find"); b.hidden = !(d && d.open && curView() === "hulp"); document.body.style.paddingBottom = b.hidden ? "" : "70px";
+  const d = document.querySelector("#guide details.guide"); const on = !!(d && d.open && curView() === "hulp");
+  $("findVet").textContent = gt("find"); $("findBar").hidden = !on; document.body.style.paddingBottom = on ? "84px" : "";
 }
 $("findVet").addEventListener("click", () => { location.hash = "#dierenartsen"; });
 
