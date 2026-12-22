@@ -2,8 +2,8 @@
    Entries with "verified": false are shown with a "Not yet verified" badge.
    Cities with "demo": true are hidden from visitors unless the page is opened with ?demo=1. */
 window.PE_DATA = {
-  "version": "2026-12-20-4",
-  "updated": "2026-12-20",
+  "version": "2026-12-22-1",
+  "updated": "2026-12-22",
   "cities": [
     {
       "id": "tilburg",
@@ -766,6 +766,23 @@ window.PE_DATA = {
             "sa": [],
             "su": []
           }
+        },
+        {
+          "id": "evidensia-nieuwegein",
+          "name": "Evidensia Dierenziekenhuis Nieuwegein",
+          "address": "Nijverheidsweg 1b, 3433 NP Nieuwegein",
+          "phone": "+31 30 202 70 70",
+          "web": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/nieuwegein/",
+          "hours": "Emergency hospital, open 24/7 · in Nieuwegein, next to Utrecht",
+          "hours_nl": "Spoedkliniek, 24/7 open · in Nieuwegein, naast Utrecht",
+          "emergency": "24/7 emergency line: 030 202 70 70, if your own vet is closed. Always call before you go.",
+          "emergency_nl": "Spoedlijn 24/7: 030 202 70 70, als je eigen dierenarts gesloten is. Bel altijd eerst voordat je gaat.",
+          "verified": true,
+          "source": "https://evidensiadierenziekenhuis.nl/dierenziekenhuizen/nieuwegein/huisdiereigenaren/",
+          "reviewed": "2026-12-22",
+          "sosPhone": "030 202 70 70",
+          "lat": 52.0134,
+          "lng": 5.1005
         }
       ],
       "rules": [
@@ -893,7 +910,13 @@ window.PE_DATA = {
         }
       ],
       "rules": [],
-      "officialMap": "https://data.eindhoven.nl/explore/dataset/hondenlosloopterreinen/map/"
+      "officialMap": "https://data.eindhoven.nl/explore/dataset/hondenlosloopterreinen/map/",
+      "localTip": {
+        "text": "Since August 2025 dogs must always be on a leash in eight nature areas, to protect wildlife: De Klotputten, Landgoed de Wielewaal, the Ekkersrijt ecological zone, De Boktse Beemden, part of Wandelpark Eckart, the area between the Eisenhowerlaan and the railway, Urkhoven and the meadow-bird area Gijzenrooi.",
+        "text_nl": "Sinds augustus 2025 moeten honden in acht natuurgebieden altijd aan de lijn, om de natuur te beschermen: De Klotputten, Landgoed de Wielewaal, de ecologische verbindingszone Ekkersrijt, De Boktse Beemden, een deel van Wandelpark Eckart, het gebied tussen de Eisenhowerlaan en het spoor, Urkhoven en weidevogelgebied Gijzenrooi.",
+        "source": "https://lokaleregelgeving.overheid.nl/CVDR743197/1",
+        "reviewed": "2026-12-22"
+      }
     },
     {
       "id": "den-bosch",
@@ -936,13 +959,13 @@ window.PE_DATA = {
           "map": "mapas/diezemonding-orientativo.webp",
           "address": "Engelsedijk area, between Orthen, the A59 and the Ertveldplas, 's-Hertogenbosch",
           "address_nl": "Omgeving Engelsedijk, tussen Orthen, de A59 en de Ertveldplas, 's-Hertogenbosch",
-          "summary": "Wet nature area on the edge of the city, grazed by Konik horses and cattle.",
-          "summary_nl": "Nat natuurgebied aan de rand van de stad, begraasd door konikpaarden en runderen.",
-          "dogs": "Dogs are welcome on a leash. Keep a good distance from the grazing horses and cattle, and follow the signs on site.",
-          "dogs_nl": "Honden zijn welkom aan de lijn. Houd goed afstand van de grazende paarden en runderen en volg de borden ter plaatse.",
+          "summary": "Wet nature area on the edge of the city, between Orthen, the A59 and the Ertveldplas.",
+          "summary_nl": "Nat natuurgebied aan de rand van de stad, tussen Orthen, de A59 en de Ertveldplas.",
+          "dogs": "Dogs on a leash: in 's-Hertogenbosch dogs must be on a leash everywhere except designated off-leash areas. Follow the signs on site.",
+          "dogs_nl": "Honden aan de lijn: in 's-Hertogenbosch moeten honden overal aangelijnd zijn, behalve in aangewezen losloopgebieden. Volg de borden ter plaatse.",
           "verified": true,
           "source": "https://www.s-hertogenbosch.nl/product/dieren/",
-          "reviewed": "2026-12-20",
+          "reviewed": "2026-12-22",
           "lat": 51.7142,
           "lng": 5.2836
         }
