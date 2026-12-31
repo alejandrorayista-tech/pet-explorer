@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-31",
   "news": {
     "tilburg": [
       {
@@ -130,6 +130,20 @@
     ],
     "utrecht": [
       {
+        "id": "utrecht-dog-tax-abolished-2027",
+        "where": "Utrecht",
+        "date": "2026-11-18",
+        "kind": "dogs",
+        "title": "Dog tax ends in Utrecht",
+        "title_nl": "Geen hondenbelasting meer in Utrecht",
+        "text": "The city council has decided to abolish the dog tax from 1 January 2027. The tax still applies to the time before that date.",
+        "text_nl": "De gemeenteraad heeft besloten de hondenbelasting per 1 januari 2027 af te schaffen. Voor de tijd vóór die datum geldt de belasting nog wel.",
+        "source": "https://zoek.officielebekendmakingen.nl/gmb-2026-537265.html",
+        "reviewed": "2026-12-31",
+        "reviewBy": "2027-02-15",
+        "until": "2027-03-31"
+      },
+      {
         "id": "utrecht-heuvelrug-leash-wolves-2026",
         "where": "Utrechtse Heuvelrug",
         "date": "2026-02-24",
@@ -145,6 +159,40 @@
         "reviewed": "2026-12-22",
         "reviewBy": "2027-03-01",
         "until": "2027-09-15"
+      }
+    ],
+    "eindhoven": [
+      {
+        "id": "eindhoven-dog-tax-2027",
+        "where": "Eindhoven",
+        "date": "2026-11-19",
+        "kind": "dogs",
+        "title": "Dog tax 2027: €96 for the first dog",
+        "title_nl": "Hondenbelasting 2027: € 96 voor de eerste hond",
+        "text": "In 2027 Eindhoven charges €96 for the first dog and €192 for each additional dog. Some dogs are exempt, such as guide dogs and certain assistance dogs.",
+        "text_nl": "In 2027 betaal je in Eindhoven € 96 voor de eerste hond en € 192 voor elke volgende hond. Sommige honden zijn vrijgesteld, zoals blindengeleidehonden en bepaalde assistentiehonden.",
+        "source": "https://zoek.officielebekendmakingen.nl/gmb-2026-539662.pdf",
+        "reviewed": "2026-12-31",
+        "reviewBy": "2027-02-15",
+        "until": "2027-03-31"
+      }
+    ],
+    "nijmegen": [
+      {
+        "id": "nijmegen-valkhofpark-renovation-2026",
+        "where": "Valkhofpark",
+        "date": "2026-11-12",
+        "kind": "works",
+        "title": "Valkhofpark renovation has started",
+        "title_nl": "Vernieuwing van het Valkhofpark is begonnen",
+        "text": "Nijmegen is replacing the old shrubs in the Valkhofpark and repairing the paths. The new plants follow in autumn 2027, so the park will look barer until then. It stays open, but parts may be fenced off for a while.",
+        "text_nl": "Nijmegen vervangt de oude struiken in het Valkhofpark en knapt de paden op. De nieuwe planten komen in het najaar van 2027, dus tot die tijd oogt het park kaler. Het blijft open, maar delen kunnen tijdelijk zijn afgezet.",
+        "tip": "Follow the signs and keep your dog away from the fenced-off parts.",
+        "tip_nl": "Volg de borden en houd je hond weg bij de afgezette delen.",
+        "source": "https://www.nieuwsuitnijmegen.nl/Nieuws/22311/start-vernieuwing-valkhof.html",
+        "reviewed": "2026-12-31",
+        "reviewBy": "2027-02-15",
+        "until": "2027-06-30"
       }
     ]
   },
